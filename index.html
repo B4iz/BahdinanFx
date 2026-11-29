@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <!-- Basic Meta Tags & Mobile-First Viewport -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bahdinan FX • XAUUSD</title>
+
+  <!-- PWA & iOS Home Screen Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bahdinan FX" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b0e14" />
+
+  <!-- Official 4-Candlestick + Green Trendline SVG Apple Touch Icon & Favicon (No Base64) -->
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230b0e14'/%3E%3Crect x='8' y='8' width='164' height='164' rx='30' fill='%23111622' stroke='%23f5b82e' stroke-width='3.5' stroke-opacity='0.65'/%3E%3Cg transform='translate(14,22)'%3E%3Cline x1='31' y1='42' x2='31' y2='100' stroke='%23DC2626' stroke-width='4'/%3E%3Crect x='22' y='54' width='18' height='36' fill='%23DC2626'/%3E%3Cline x1='60' y1='22' x2='60' y2='94' stroke='%23009944' stroke-width='4'/%3E%3Crect x='51' y='37' width='18' height='44' fill='%23009944'/%3E%3Cline x1='89' y1='34' x2='89' y2='99' stroke='%23DC2626' stroke-width='4'/%3E%3Crect x='80' y='48' width='18' height='40' fill='%23DC2626'/%3E%3Cline x1='118' y1='6' x2='118' y2='90' stroke='%23009944' stroke-width='4'/%3E%3Crect x='109' y='24' width='18' height='52' fill='%23009944'/%3E%3Cpolyline points='10,110 60,99 89,105 142,88' fill='none' stroke='%23009944' stroke-width='6.5' stroke-linejoin='miter'/%3E%3C/g%3E%3C/svg%3E"
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230b0e14'/%3E%3Cg transform='translate(14,22)'%3E%3Cline x1='31' y1='42' x2='31' y2='100' stroke='%23DC2626' stroke-width='4.5'/%3E%3Crect x='22' y='54' width='18' height='36' fill='%23DC2626'/%3E%3Cline x1='60' y1='22' x2='60' y2='94' stroke='%23009944' stroke-width='4.5'/%3E%3Crect x='51' y='37' width='18' height='44' fill='%23009944'/%3E%3Cline x1='89' y1='34' x2='89' y2='99' stroke='%23DC2626' stroke-width='4.5'/%3E%3Crect x='80' y='48' width='18' height='40' fill='%23DC2626'/%3E%3Cline x1='118' y1='6' x2='118' y2='90' stroke='%23009944' stroke-width='4.5'/%3E%3Crect x='109' y='24' width='18' height='52' fill='%23009944'/%3E%3Cpolyline points='10,110 60,99 89,105 142,88' fill='none' stroke='%23009944' stroke-width='7' stroke-linejoin='miter'/%3E%3C/g%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Noto Sans Arabic, Cairo, Inter & Cinzel/Georgia fallback for Logo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Official TradingView Advanced Chart Library -->
+  <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+
+  <!-- Dark Luxury Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0b0e14',
+            card: '#111622',
+            surface: '#192030',
+            borderline: '#1e2638',
+            calDark: '#000000',
+            gold: {
+              DEFAULT: '#eab308',
+              bright: '#f5b82e',
+              light: '#fde047',
+              deep: '#a16207',
+            },
+            telegram: {
+              from: '#2AABEE',
+              to: '#1A84C2',
+            }
+          },
+          fontFamily: {
+            rtl: ['Noto Sans Arabic', 'Cairo', 'Inter', 'sans-serif'],
+            ltr: ['Inter', 'Noto Sans Arabic', 'sans-serif'],
+            num: ['Inter', 'Noto Sans Arabic', 'sans-serif'],
+          },
+          boxShadow: {
+            'luxury': '0 16px 36px -14px rgba(0, 0, 0, 0.9)',
+            'gold-glow': '0 0 28px -14px rgba(245, 184, 46, 0.22)',
+            'telegram': '0 10px 24px -8px rgba(42, 171, 238, 0.42)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Overflow Guard & Dark Investing.com Filter -->
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: #0b0e14;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Crisp dark-mode filter for Investing.com calendar: dark/black background, white text, natural red/green numbers */
+    .investing-dark-iframe {
+      filter: invert(0.92) hue-rotate(180deg) contrast(1.08);
+      background-color: #ffffff;
+    }
+  </style>
+</head>
+
+<body id="app-body" class="bg-obsidian text-slate-100 font-rtl antialiased min-h-screen w-full max-w-[100vw] overflow-x-hidden selection:bg-gold/30 selection:text-gold-bright relative">
+
+  <!-- Subtle Top Ambient Gold Glow -->
+  <div aria-hidden="true" class="fixed top-0 inset-x-0 h-52 max-w-[100vw] overflow-hidden bg-[radial-gradient(ellipse_at_top,rgba(245,184,46,0.09),transparent_70%)] pointer-events-none z-0"></div>
+
+  <!-- ================= MAIN CENTERED MOBILE-FIRST CONTAINER ================= -->
+  <main class="relative z-10 w-full max-w-[520px] mx-auto px-3 pt-3 pb-8 flex flex-col gap-3.5">
+
+    <!-- ================= 1. CLEAN & COMPACT STICKY HEADER ================= -->
+    <header class="sticky top-2 z-50 rounded-2xl bg-card/95 backdrop-blur-xl border border-borderline px-3 py-2.5 shadow-luxury flex flex-col gap-2">
+
+      <!-- Top Header Row: Official Bahdinan Forex 4-Candlestick Logo + Utility Buttons -->
+      <div class="flex items-center justify-between gap-2">
+
+        <!-- Prominent Bahdinan FX Brand Block with Exact 4-Candlestick + Trendline SVG -->
+        <div class="flex items-center gap-2.5 min-w-0" dir="ltr">
+          <div class="w-10 h-10 rounded-xl bg-obsidian border border-gold-bright/55 shadow-[0_0_16px_-4px_rgba(245,184,46,0.32)] flex items-center justify-center p-1 shrink-0">
+            <!-- Exact 4-Candlestick + Green Zig-Zag Trendline SVG Icon -->
+            <svg class="w-full h-full" viewBox="0 0 152 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Bahdinan Forex Logo">
+              <!-- Candle 1: Red (medium) -->
+              <line x1="31" y1="42" x2="31" y2="100" stroke="#DC2626" stroke-width="4" />
+              <rect x="22" y="54" width="18" height="36" fill="#DC2626" />
+              <!-- Candle 2: Green (taller, higher) -->
+              <line x1="60" y1="22" x2="60" y2="94" stroke="#009944" stroke-width="4" />
+              <rect x="51" y="37" width="18" height="44" fill="#009944" />
+              <!-- Candle 3: Red (medium, slightly higher than 1) -->
+              <line x1="89" y1="34" x2="89" y2="99" stroke="#DC2626" stroke-width="4" />
+              <rect x="80" y="48" width="18" height="40" fill="#DC2626" />
+              <!-- Candle 4: Green (tallest, highest) -->
+              <line x1="118" y1="6" x2="118" y2="90" stroke="#009944" stroke-width="4" />
+              <rect x="109" y="24" width="18" height="52" fill="#009944" />
+              <!-- Bold Green Upward Zig-Zag Trendline -->
+              <polyline points="10,110 60,99 89,105 142,88" stroke="#009944" stroke-width="6.5" stroke-linejoin="miter" fill="none" />
+            </svg>
+          </div>
+          <div class="flex flex-col leading-none min-w-0">
+            <h1 class="font-num text-[15px] sm:text-base font-black tracking-wide uppercase bg-gradient-to-b from-gold-light via-gold-bright to-gold bg-clip-text text-transparent truncate">
+              BAHDINAN FX
+            </h1>
+            <span class="font-num text-[10px] font-bold tracking-[0.18em] text-slate-400 mt-1">
+              XAUUSD • GOLD
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Controls: Compact Add-to-Home-Screen + Language Selector -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Compact Add to Home Screen Button -->
+          <button
+            id="a2hs-btn"
+            type="button"
+            title="زێدەکرن بۆ سەر شاشێ"
+            aria-label="Add to Home Screen"
+            class="w-9 h-9 rounded-xl bg-obsidian border border-borderline hover:border-gold-bright/50 hover:bg-white/[0.04] active:scale-95 flex items-center justify-center text-gold-bright transition-all duration-200 shrink-0"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+              <path d="M12 8v6"></path>
+              <path d="M9 11h6"></path>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </button>
+
+          <!-- 4-Language Selector Button -->
+          <div class="relative" id="lang-menu-wrapper">
+            <button
+              id="lang-gear-btn"
+              type="button"
+              aria-label="Language Settings"
+              aria-haspopup="true"
+              aria-expanded="false"
+              class="w-9 h-9 rounded-xl bg-obsidian border border-borderline hover:border-gold-bright/50 hover:bg-white/[0.04] active:scale-95 flex items-center justify-center text-gold-bright transition-all duration-200 shrink-0"
+            >
+              <svg id="lang-gear-icon" class="w-4 h-4 transition-transform duration-300 ease-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+
+            <!-- 4-Language Dropdown Menu (ONLY Badini, Sorani, English, Arabic) -->
+            <div
+              id="lang-dropdown"
+              role="menu"
+              class="hidden absolute top-11 end-0 w-48 rounded-2xl bg-card/95 backdrop-blur-2xl border border-gold-bright/30 shadow-2xl p-1.5 z-50 origin-top"
+            >
+              <div class="px-2.5 py-1.5 border-b border-borderline mb-1">
+                <span id="lang-menu-title" class="text-[11px] font-bold text-gold-bright">گوهۆڕینا زمانی</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <button type="button" role="menuitem" data-lang="ku_badini" class="lang-option w-full flex items-center justify-between gap-2 px-2.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 text-slate-200 hover:bg-white/[0.06]">
+                  <span class="font-rtl">کوردی (بادینی)</span>
+                  <span class="lang-check hidden text-gold-bright font-bold">✓</span>
+                </button>
+                <button type="button" role="menuitem" data-lang="ku_sorani" class="lang-option w-full flex items-center justify-between gap-2 px-2.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 text-slate-200 hover:bg-white/[0.06]">
+                  <span class="font-rtl">کوردی (سۆرانی)</span>
+                  <span class="lang-check hidden text-gold-bright font-bold">✓</span>
+                </button>
+                <button type="button" role="menuitem" data-lang="en" class="lang-option w-full flex items-center justify-between gap-2 px-2.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 text-slate-200 hover:bg-white/[0.06]">
+                  <span class="font-ltr">English</span>
+                  <span class="lang-check hidden text-gold-bright font-bold">✓</span>
+                </button>
+                <button type="button" role="menuitem" data-lang="ar" class="lang-option w-full flex items-center justify-between gap-2 px-2.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 text-slate-200 hover:bg-white/[0.06]">
+                  <span class="font-rtl">العربية</span>
+                  <span class="lang-check hidden text-gold-bright font-bold">✓</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simple Clean Market Status Pill Row (Green When Open, Red When Closed) -->
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-borderline/80">
+        <div
+          id="header-session-badge"
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold transition-all duration-200"
+          style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171;"
+        >
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span id="header-session-ping" class="hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-[#22c55e] opacity-75"></span>
+            <span id="header-session-dot" class="relative inline-flex rounded-full h-2 w-2 bg-rose-400"></span>
+          </span>
+          <span id="header-session-text">بازاڕ : داخستیە</span>
+        </div>
+
+        <span class="font-num text-[11px] font-semibold text-slate-400 px-2 py-0.5 rounded-md bg-obsidian border border-borderline tabular-nums" dir="ltr">
+          UTC+3
+        </span>
+      </div>
+    </header>
+
+    <!-- ================= 2. CLEAN LIVE GOLD CHART (OANDA:XAUUSD) ================= -->
+    <section class="w-full max-w-full overflow-hidden bg-card border border-borderline rounded-2xl p-3 shadow-luxury shadow-gold-glow">
+      <!-- Chart Header -->
+      <div class="flex items-center justify-between gap-2 mb-2.5 pb-2 border-b border-borderline">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-7 h-7 rounded-lg bg-gold-bright/15 border border-gold-bright/35 flex items-center justify-center text-gold-bright font-num text-xs font-extrabold shrink-0" dir="ltr">
+            Au
+          </span>
+          <h2 class="text-sm font-bold text-white tracking-tight flex items-center gap-1.5 truncate">
+            <span id="txt-gold-title">بازاڕێ زێڕی</span>
+            <span class="font-num text-gold-bright text-xs font-bold" dir="ltr">(XAUUSD)</span>
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#22c55e]/12 border border-[#22c55e]/35">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#22c55e] opacity-80"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#22c55e]"></span>
+            </span>
+            <span id="txt-live-badge" class="text-[11px] font-bold text-[#4ade80]">زیندی</span>
+          </span>
+
+          <button
+            id="chart-expand-btn"
+            type="button"
+            title="مەزنکرنا چارتی"
+            aria-label="Expand Chart"
+            class="w-7 h-7 rounded-lg bg-obsidian border border-borderline hover:border-gold-bright/40 text-slate-300 hover:text-gold-bright flex items-center justify-center transition-all duration-200"
+          >
+            <svg id="expand-icon-open" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <svg id="expand-icon-close" class="hidden w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 14 10 14 10 20"></polyline>
+              <polyline points="20 10 14 10 14 4"></polyline>
+              <line x1="14" y1="10" x2="21" y2="3"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- LTR Chart Box with Official BAHDINAN FOREX 4-Candlestick + Trendline + Stacked Text SVG Watermark -->
+      <div
+        id="chart-height-box"
+        dir="ltr"
+        class="relative w-full max-w-full h-[450px] rounded-xl bg-[#0f1420] border border-borderline overflow-hidden transition-all duration-300"
+      >
+        <div id="tv-gold-chart" class="w-full h-full max-w-full overflow-hidden"></div>
+
+        <!-- Non-Interactive Centered Official BAHDINAN FOREX Candlestick Logo Watermark (0.14 Opacity) -->
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 z-[5] pointer-events-none select-none flex items-center justify-center overflow-hidden p-6"
+          style="opacity: 0.14;"
+        >
+          <svg
+            class="w-[210px] sm:w-[250px] h-auto max-w-[72%]"
+            viewBox="0 0 220 185"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- Centered 4 Candlesticks + Green Zig-Zag Trendline -->
+            <g transform="translate(34, 4)">
+              <!-- Candle 1: Red (medium) -->
+              <line x1="31" y1="42" x2="31" y2="98" stroke="#DC2626" stroke-width="3.6" />
+              <rect x="22" y="54" width="18" height="34" fill="#DC2626" />
+              <!-- Candle 2: Green (taller, higher) -->
+              <line x1="60" y1="22" x2="60" y2="92" stroke="#009944" stroke-width="3.6" />
+              <rect x="51" y="37" width="18" height="42" fill="#009944" />
+              <!-- Candle 3: Red (medium, slightly higher than 1) -->
+              <line x1="89" y1="34" x2="89" y2="97" stroke="#DC2626" stroke-width="3.6" />
+              <rect x="80" y="48" width="18" height="38" fill="#DC2626" />
+              <!-- Candle 4: Green (tallest, highest) -->
+              <line x1="118" y1="6" x2="118" y2="88" stroke="#009944" stroke-width="3.6" />
+              <rect x="109" y="24" width="18" height="50" fill="#009944" />
+              <!-- Bold Green Upward Zig-Zag Trendline -->
+              <polyline points="10,108 60,97 89,103 142,86" stroke="#009944" stroke-width="6" stroke-linejoin="miter" fill="none" />
+            </g>
+
+            <!-- Stacked Bold Heavy Uppercase Text: BAHDINAN / FOREX -->
+            <text
+              x="110"
+              y="144"
+              text-anchor="middle"
+              fill="#ffffff"
+              font-family="Georgia, 'Times New Roman', serif"
+              font-size="31"
+              font-weight="900"
+              letter-spacing="1.5"
+            >BAHDINAN</text>
+            <text
+              x="110"
+              y="175"
+              text-anchor="middle"
+              fill="#ffffff"
+              font-family="Georgia, 'Times New Roman', serif"
+              font-size="31"
+              font-weight="900"
+              letter-spacing="2.2"
+            >FOREX</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. COLLAPSIBLE GOLD PROFIT CALCULATOR (COLLAPSED BY DEFAULT) ================= -->
+    <section class="w-full max-w-full overflow-hidden bg-card border border-borderline rounded-2xl shadow-luxury">
+      <button
+        id="calc-accordion-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="calc-accordion-body"
+        class="w-full flex items-center justify-between gap-3 px-3.5 py-3 hover:bg-white/[0.02] active:bg-white/[0.04] transition-colors duration-200"
+      >
+        <div class="flex items-center gap-2.5 min-w-0 text-start">
+          <span class="w-9 h-9 rounded-xl bg-gold-bright/12 border border-gold-bright/30 flex items-center justify-center text-gold-bright shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+              <line x1="8" y1="6" x2="16" y2="6"></line>
+              <line x1="16" y1="14" x2="16" y2="18"></line>
+              <line x1="8" y1="10" x2="8.01" y2="10"></line>
+              <line x1="12" y1="10" x2="12.01" y2="10"></line>
+              <line x1="16" y1="10" x2="16.01" y2="10"></line>
+              <line x1="8" y1="14" x2="8.01" y2="14"></line>
+              <line x1="12" y1="14" x2="12.01" y2="14"></line>
+              <line x1="8" y1="18" x2="8.01" y2="18"></line>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <h2 id="txt-calc-title" class="text-sm font-bold text-white leading-tight truncate">
+              حاسیبەیا قازانجێ زێڕی
+            </h2>
+            <span id="calc-accordion-subtitle" class="text-[11px] text-slate-400 mt-0.5 truncate">
+              کلیک بکە بۆ ڤەکرنێ
+            </span>
+          </div>
+        </div>
+
+        <span class="w-8 h-8 rounded-xl bg-obsidian border border-borderline flex items-center justify-center text-gold-bright shrink-0">
+          <svg id="calc-accordion-chevron" class="w-4 h-4 transition-transform duration-300 ease-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </button>
+
+      <div id="calc-accordion-body" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+        <div class="overflow-hidden">
+          <div class="px-3.5 pb-4 pt-3 border-t border-borderline">
+            <!-- Buy / Sell Toggle + Reset -->
+            <div class="flex items-center gap-2 mb-3">
+              <div class="flex-1 grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-obsidian border border-borderline" role="group">
+                <button id="dir-btn-buy" type="button" class="py-2 px-2 rounded-lg text-xs font-bold transition-all duration-200 bg-emerald-500/20 border border-emerald-400/50 text-emerald-300">
+                  کڕین / Buy
+                </button>
+                <button id="dir-btn-sell" type="button" class="py-2 px-2 rounded-lg text-xs font-semibold transition-all duration-200 border border-transparent text-slate-400 hover:text-slate-200">
+                  فرۆشتن / Sell
+                </button>
+              </div>
+              <button id="calc-reset-btn" type="button" title="ژێبرن" class="h-[42px] px-3 rounded-xl bg-obsidian border border-borderline hover:border-gold-bright/40 text-slate-400 hover:text-gold-bright flex items-center justify-center gap-1.5 text-xs font-semibold transition-all duration-200 shrink-0">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </svg>
+                <span id="txt-reset-btn" class="hidden sm:inline">ژێبرن</span>
+              </button>
+            </div>
+
+            <!-- Lot Size Input & Quick Presets -->
+            <div class="mb-3">
+              <label id="txt-lot-label" for="calc-lot" class="block text-[11px] font-semibold text-slate-300 mb-1.5">
+                قەبارێ لۆتی (Lot)
+              </label>
+              <input
+                id="calc-lot"
+                type="number"
+                inputmode="decimal"
+                min="0.01"
+                step="0.01"
+                value="0.10"
+                class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderline focus:border-gold-bright focus:outline-none font-num text-base font-bold text-white text-center tabular-nums mb-2"
+                dir="ltr"
+              />
+              <div class="grid grid-cols-5 gap-1.5" dir="ltr">
+                <button type="button" data-lot="0.01" class="lot-preset py-1.5 rounded-lg bg-obsidian border border-borderline text-[11px] font-num font-bold text-slate-300 transition">0.01</button>
+                <button type="button" data-lot="0.05" class="lot-preset py-1.5 rounded-lg bg-obsidian border border-borderline text-[11px] font-num font-bold text-slate-300 transition">0.05</button>
+                <button type="button" data-lot="0.10" class="lot-preset py-1.5 rounded-lg bg-gold-bright/20 border border-gold-bright/50 text-[11px] font-num font-bold text-gold-bright transition">0.10</button>
+                <button type="button" data-lot="0.50" class="lot-preset py-1.5 rounded-lg bg-obsidian border border-borderline text-[11px] font-num font-bold text-slate-300 transition">0.50</button>
+                <button type="button" data-lot="1.00" class="lot-preset py-1.5 rounded-lg bg-obsidian border border-borderline text-[11px] font-num font-bold text-slate-300 transition">1.00</button>
+              </div>
+            </div>
+
+            <!-- Entry & Exit Price -->
+            <div class="grid grid-cols-2 gap-2.5 mb-3">
+              <div class="flex flex-col gap-1.5">
+                <label id="txt-entry-label" for="calc-entry" class="text-[11px] font-semibold text-slate-300">نرخێ چوونەژوور</label>
+                <input
+                  id="calc-entry"
+                  type="number"
+                  inputmode="decimal"
+                  step="0.01"
+                  value="2650"
+                  class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderline focus:border-gold-bright focus:outline-none font-num text-sm font-bold text-white text-center tabular-nums"
+                  dir="ltr"
+                />
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label id="txt-exit-label" for="calc-exit" class="text-[11px] font-semibold text-slate-300">نرخێ دەرکەفتن</label>
+                <input
+                  id="calc-exit"
+                  type="number"
+                  inputmode="decimal"
+                  step="0.01"
+                  value="2660"
+                  class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-borderline focus:border-gold-bright focus:outline-none font-num text-sm font-bold text-white text-center tabular-nums"
+                  dir="ltr"
+                />
+              </div>
+            </div>
+
+            <!-- Profit / Loss & Pips Output -->
+            <div class="rounded-xl bg-obsidian border border-borderline p-3">
+              <div class="grid grid-cols-2 gap-2 mb-2.5">
+                <div class="flex flex-col items-center py-2 px-2 rounded-xl bg-card border border-borderline text-center">
+                  <span id="txt-move-label" class="text-[11px] text-slate-400 mb-0.5">جیاوازیا نرخی ($)</span>
+                  <span id="out-price-diff" class="font-num text-sm font-bold text-[#4ade80] tabular-nums" dir="ltr">+$10.00</span>
+                </div>
+                <div class="flex flex-col items-center py-2 px-2 rounded-xl bg-card border border-borderline text-center">
+                  <span id="txt-pips-label" class="text-[11px] text-slate-400 mb-0.5">خاڵ (Pips)</span>
+                  <span id="out-pips" class="font-num text-sm font-bold text-slate-100 tabular-nums" dir="ltr">+100 Pips</span>
+                </div>
+              </div>
+              <div id="profit-result-box" class="flex flex-col items-center justify-center py-3 px-4 rounded-xl bg-[#22c55e]/10 border border-[#22c55e]/35 text-center transition-all duration-200">
+                <span id="out-result-label" class="text-xs font-bold text-[#4ade80] mb-1">قازانجێ مەزەندەکری</span>
+                <span id="out-profit-usd" class="font-num text-2xl sm:text-3xl font-extrabold text-[#4ade80] tracking-tight tabular-nums" dir="ltr">+$100.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. GOLD NEWS SECTION ================= -->
+    <section class="w-full max-w-full overflow-hidden bg-card border border-borderline rounded-2xl p-3 shadow-luxury">
+      <!-- Header: Title + 12 / 2026 Pill -->
+      <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-borderline">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-8 h-8 rounded-xl bg-gold-bright/12 border border-gold-bright/30 flex items-center justify-center text-gold-bright shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </span>
+          <h2 id="txt-news-title" class="text-sm font-bold text-white tracking-tight truncate">
+            هەواڵێن زێڕی
+          </h2>
+        </div>
+
+        <span class="font-num inline-flex items-center px-2.5 py-1 rounded-full bg-gold-bright/12 border border-gold-bright/30 text-[11px] font-bold text-gold-bright shrink-0" dir="ltr">
+          12 / 2026
+        </span>
+      </div>
+
+      <!-- Two Equal-Width Tabs -->
+      <div class="grid grid-cols-2 gap-1.5 mb-3 p-1 rounded-xl bg-obsidian border border-borderline" role="tablist">
+        <button
+          id="news-tab-kurdish"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="py-2.5 px-2 rounded-lg text-xs font-bold transition-all duration-200 bg-gradient-to-b from-gold-bright to-gold text-obsidian shadow-sm"
+        >
+          هەواڵێن زێڕی
+        </button>
+        <button
+          id="news-tab-live"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="py-2.5 px-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/[0.05] transition-all duration-200"
+        >
+          خشتێ ڕاستەوخۆ
+        </button>
+      </div>
+
+      <!-- TAB 1: DECEMBER 2026 CURATED SCHEDULE (THIS WEEK / ALL DEC 2026) -->
+      <div id="news-panel-kurdish" class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-obsidian border border-borderline" role="group">
+            <button
+              id="range-week-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all duration-200 bg-gold-bright/20 border border-gold-bright/45 text-gold-bright"
+            >
+              ئەڤ حەفتیە
+            </button>
+            <button
+              id="range-all-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 border border-transparent text-slate-300 hover:text-white hover:bg-white/[0.04]"
+            >
+              هەمی هەیڤا ١٢
+            </button>
+          </div>
+
+          <span class="font-num text-[10px] font-semibold text-slate-400 px-2.5 py-1 rounded-lg bg-obsidian border border-borderline shrink-0" dir="ltr">
+            UTC+3
+          </span>
+        </div>
+
+        <!-- Clean Cards Container (Strictly 12-Hour AM/PM, NO Impact Badges) -->
+        <div id="december-news-list" class="flex flex-col gap-2.5"></div>
+      </div>
+
+      <!-- TAB 2: OFFICIAL INVESTING.COM LIVE CALENDAR (DARK MODE) -->
+      <div
+        id="news-panel-live"
+        dir="ltr"
+        class="hidden w-full max-w-full h-[520px] overflow-hidden rounded-xl bg-calDark border border-borderline"
+      >
+        <iframe
+          id="iframe-investing-live"
+          title="Investing.com Live Economic Calendar"
+          class="investing-dark-iframe w-full h-full border-0 block"
+          loading="lazy"
+          src=""
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- ================= 5. FOOTER SOCIAL & SHARE BUTTONS ================= -->
+    <section class="w-full max-w-full overflow-hidden flex flex-col gap-2.5" aria-label="Social Media">
+      <div class="grid grid-cols-2 gap-2.5">
+        <!-- Official Telegram -->
+        <a
+          href="https://t.me/bahdinanfx"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl bg-gradient-to-r from-telegram-from to-telegram-to hover:brightness-110 active:scale-[0.97] transition-all duration-200 shadow-telegram border border-sky-300/30 text-white font-bold text-xs sm:text-sm"
+        >
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+          </svg>
+          <span id="txt-telegram-btn">کەناڵێ تێلێگرام</span>
+        </a>
+
+        <!-- Official TikTok (Exact User URL) -->
+        <a
+          href="https://www.tiktok.com/@bahdinann?_r=1&_t=ZS-9BnN5YFuA9F"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="relative overflow-hidden flex items-center justify-center gap-2 py-3.5 px-3 rounded-2xl bg-card hover:bg-surface active:scale-[0.97] transition-all duration-200 border border-borderline hover:border-[#25F4EE]/50 shadow-[0_10px_24px_-10px_rgba(254,44,85,0.3)] text-white font-bold text-xs sm:text-sm"
+        >
+          <span aria-hidden="true" class="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#25F4EE] via-gold-bright/60 to-[#FE2C55] opacity-90"></span>
+          <svg class="w-4 h-4 shrink-0 text-white drop-shadow-[-1.2px_-0.8px_0px_#25F4EE] [filter:drop-shadow(1.2px_0.8px_0px_#FE2C55)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+          </svg>
+          <span id="txt-tiktok-btn">تیکتۆکێ فەرمی</span>
+        </a>
+      </div>
+
+      <!-- Full-Width Share Link Button -->
+      <button
+        id="share-link-btn"
+        type="button"
+        class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-card/85 hover:bg-surface active:scale-[0.98] border border-borderline hover:border-gold-bright/35 text-slate-300 hover:text-gold-bright text-xs font-semibold transition-all duration-200"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span id="txt-share-btn">بەلاڤکرنا لینکی</span>
+      </button>
+    </section>
+
+    <!-- Minimal Copyright Footer -->
+    <footer class="pt-1 text-center">
+      <p class="font-num text-[11px] text-slate-500 tracking-wider" dir="ltr">
+        © 2026 Bahdinan FX
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- ================= COMPACT ADD-TO-HOME-SCREEN MODAL ================= -->
+  <div
+    id="a2hs-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="a2hs-modal-title"
+    class="hidden fixed inset-0 z-[9998] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+  >
+    <div class="w-full max-w-[360px] rounded-2xl bg-card border border-gold-bright/35 shadow-2xl p-4 relative">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-borderline">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-gold-bright/15 border border-gold-bright/35 flex items-center justify-center text-gold-bright shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+              <path d="M12 8v6"></path>
+              <path d="M9 11h6"></path>
+            </svg>
+          </span>
+          <h3 id="a2hs-modal-title" class="text-sm font-bold text-white">زێدەکرن بۆ سەر شاشێ</h3>
+        </div>
+        <button
+          id="a2hs-close-btn"
+          type="button"
+          aria-label="Close"
+          class="w-7 h-7 rounded-lg bg-obsidian border border-borderline hover:border-gold-bright/40 text-slate-400 hover:text-white flex items-center justify-center transition"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Native Install Button (Shown automatically on supported Android browsers) -->
+      <button
+        id="a2hs-native-install-btn"
+        type="button"
+        class="hidden w-full mb-3 py-2.5 px-4 rounded-xl bg-gradient-to-b from-gold-bright to-gold text-obsidian font-bold text-xs shadow-sm active:scale-[0.98] transition"
+      >
+        دابەزاندنا ڕاستەوخۆ وەک ئەپ
+      </button>
+
+      <!-- Platform Guides -->
+      <div class="flex flex-col gap-2.5">
+        <!-- iPhone (Safari) -->
+        <div class="rounded-xl bg-obsidian border border-borderline p-3">
+          <div class="flex items-center gap-1.5 mb-1.5">
+            <span class="text-xs font-bold text-gold-bright" id="a2hs-ios-title">ئایفۆن (Safari)</span>
+          </div>
+          <ol class="text-xs text-slate-300 space-y-1.5 leading-relaxed list-decimal list-inside">
+            <li id="a2hs-ios-step1">کلیک ل سەر دوگمەیا بەلاڤکرنێ (Share ⬆️) ل بنێ شاشێ بکە.</li>
+            <li id="a2hs-ios-step2">کلیک ل سەر «Add to Home Screen ➕» بکە و پاشی «Add».</li>
+          </ol>
+        </div>
+
+        <!-- Android (Chrome) -->
+        <div class="rounded-xl bg-obsidian border border-borderline p-3">
+          <div class="flex items-center gap-1.5 mb-1.5">
+            <span class="text-xs font-bold text-[#4ade80]" id="a2hs-android-title">ئەندرۆید (Chrome)</span>
+          </div>
+          <ol class="text-xs text-slate-300 space-y-1.5 leading-relaxed list-decimal list-inside">
+            <li id="a2hs-android-step1">کلیک ل سەر لیستا سێ خالان (⋮) ل گۆشەیا سەرێ بکە.</li>
+            <li id="a2hs-android-step2">کلیک ل سەر «Add to Home screen» بکە و پاشی «Add».</li>
+          </ol>
+        </div>
+      </div>
+
+      <button
+        id="a2hs-done-btn"
+        type="button"
+        class="w-full mt-3.5 py-2.5 rounded-xl bg-surface hover:bg-borderline border border-borderline text-xs font-bold text-slate-200 transition"
+      >
+        باشە
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= NON-BLOCKING TOAST NOTIFICATION ================= -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[10000] pointer-events-none opacity-0 translate-y-3 transition-all duration-300 px-4 py-2.5 rounded-full bg-card/95 backdrop-blur-xl border border-gold-bright/40 shadow-2xl flex items-center gap-2 text-xs font-bold text-gold-bright whitespace-nowrap max-w-[90vw] truncate"
+  >
+    <span class="w-2 h-2 rounded-full bg-[#22c55e] shrink-0"></span>
+    <span id="toast-message">لینک ب سەرکەفتی هاتە کۆپیکرن</span>
+  </div>
+
+  <!-- ================= APPLICATION LOGIC ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------------
+       * 1. 4-LANGUAGE TRANSLATION DICTIONARY (ku_badini DEFAULT, ku_sorani, en, ar)
+       * -------------------------------------------------------------------------- */
+      const TRANSLATIONS = {
+        ku_badini: {
+          dir: 'rtl',
+          htmlLang: 'ku',
+          tvLocale: 'en',
+          langMenuTitle: 'گوهۆڕینا زمانی',
+          a2hsBtnTitle: 'زێدەکرن بۆ سەر شاشێ',
+          a2hsTitle: 'زێدەکرن بۆ سەر شاشێ',
+          a2hsInstallNow: 'دابەزاندنا ڕاستەوخۆ وەک ئەپ',
+          a2hsIosTitle: 'ئایفۆن (Safari)',
+          a2hsIos1: 'کلیک ل سەر دوگمەیا بەلاڤکرنێ (Share ⬆️) ل بنێ شاشێ بکە.',
+          a2hsIos2: 'کلیک ل سەر «Add to Home Screen ➕» بکە و پاشی «Add».',
+          a2hsAndTitle: 'ئەندرۆید (Chrome)',
+          a2hsAnd1: 'کلیک ل سەر لیستا سێ خالان (⋮) ل گۆشەیا سەرێ بکە.',
+          a2hsAnd2: 'کلیک ل سەر «Add to Home screen» بکە و پاشی «Add».',
+          a2hsDone: 'باشە',
+          sessionClosed: 'بازاڕ : داخستیە',
+          sessionAsia: 'بازاڕ : ئاسیا',
+          sessionLondon: 'بازاڕ : لەندەن',
+          sessionNY: 'بازاڕ : نیویۆرک',
+          sessionOverlap: 'بازاڕ : لەندەن و نیویۆرک',
+          goldTitle: 'بازاڕێ زێڕی',
+          liveBadge: 'زیندی',
+          expandTitle: 'مەزنکرنا چارتی',
+          collapseTitle: 'بچووککرنا چارتی',
+          calcTitle: 'حاسیبەیا قازانجێ زێڕی',
+          calcOpenHint: 'کلیک بکە بۆ ڤەکرنێ',
+          calcCloseHint: 'کلیک بکە بۆ داخستنێ',
+          buyBtn: 'کڕین / Buy',
+          sellBtn: 'فرۆشتن / Sell',
+          resetBtn: 'ژێبرن',
+          entryLabel: 'نرخێ چوونەژوور',
+          exitLabel: 'نرخێ دەرکەفتن',
+          lotLabel: 'قەبارێ لۆتی (Lot)',
+          moveLabel: 'جیاوازیا نرخی ($)',
+          pipsLabel: 'خاڵ (Pips)',
+          profitLabel: 'قازانجێ مەزەندەکری',
+          lossLabel: 'زەرەرا مەزەندەکری',
+          newsTitle: 'هەواڵێن زێڕی',
+          tabGoldNews: 'هەواڵێن زێڕی',
+          tabLiveCal: 'خشتێ ڕاستەوخۆ',
+          rangeWeek: 'ئەڤ حەفتیە',
+          rangeAll: 'هەمی هەیڤا ١٢',
+          noWeekEvents: 'د ڤێ حەفتیێ دا چ هەواڵێن دۆلاری نەماینە.',
+          telegramBtn: 'کەناڵێ تێلێگرام',
+          tiktokBtn: 'تیکتۆکێ فەرمی',
+          shareBtn: 'بەلاڤکرنا لینکی',
+          toastCopied: 'لینک ب سەرکەفتی هاتە کۆپیکرن',
+          toastLangChanged: 'زمان هاتە گوهۆڕین بۆ بادینی',
+          toastReset: 'ژمارە هاتنە ژێبرن',
+          shareTitle: 'Bahdinan FX • بازاڕێ زێڕی'
+        },
+        ku_sorani: {
+          dir: 'rtl',
+          htmlLang: 'ckb',
+          tvLocale: 'en',
+          langMenuTitle: 'گۆڕینی زمان',
+          a2hsBtnTitle: 'زیادکردن بۆ سەر شاشە',
+          a2hsTitle: 'زیادکردن بۆ سەر شاشە',
+          a2hsInstallNow: 'دابەزاندنی ڕاستەوخۆ وەک ئەپ',
+          a2hsIosTitle: 'ئایفۆن (Safari)',
+          a2hsIos1: 'کلیک لەسەر دوگمەی هاوبەشکردن (Share ⬆️) لە خوارەوەی شاشە بکە.',
+          a2hsIos2: 'کلیک لەسەر «Add to Home Screen ➕» بکە و پاشان «Add».',
+          a2hsAndTitle: 'ئەندرۆید (Chrome)',
+          a2hsAnd1: 'کلیک لەسەر لیستی سێ خاڵ (⋮) لە سەرەوەی شاشە بکە.',
+          a2hsAnd2: 'کلیک لەسەر «Add to Home screen» بکە و پاشان «Add».',
+          a2hsDone: 'باشە',
+          sessionClosed: 'بازاڕ : داخراوە',
+          sessionAsia: 'بازاڕ : ئاسیا',
+          sessionLondon: 'بازاڕ : لەندەن',
+          sessionNY: 'بازاڕ : نیویۆرک',
+          sessionOverlap: 'بازاڕ : لەندەن و نیویۆرک',
+          goldTitle: 'بازاڕی زێڕ',
+          liveBadge: 'ڕاستەوخۆ',
+          expandTitle: 'گەورەکردنی چارت',
+          collapseTitle: 'بچووککردنەوەی چارت',
+          calcTitle: 'حاسیبەی قازانجی زێڕ',
+          calcOpenHint: 'کلیک بکە بۆ کردنەوە',
+          calcCloseHint: 'کلیک بکە بۆ داخستن',
+          buyBtn: 'کڕین / Buy',
+          sellBtn: 'فرۆشتن / Sell',
+          resetBtn: 'سڕینەوە',
+          entryLabel: 'نرخی چوونەژوورەوە',
+          exitLabel: 'نرخی دەرچوون',
+          lotLabel: 'قەبارەی لۆت (Lot)',
+          moveLabel: 'جیاوازیی نرخ ($)',
+          pipsLabel: 'خاڵ (Pips)',
+          profitLabel: 'قازانجی پێشبینیکراو',
+          lossLabel: 'زەرەری پێشبینیکراو',
+          newsTitle: 'هەواڵەکانی زێڕ',
+          tabGoldNews: 'هەواڵەکانی زێڕ',
+          tabLiveCal: 'خشتەی ڕاستەوخۆ',
+          rangeWeek: 'ئەم هەفتەیە',
+          rangeAll: 'هەموو مانگی ١٢',
+          noWeekEvents: 'لەم هەفتەیەدا هیچ هەواڵێکی دۆلار نەماوە.',
+          telegramBtn: 'کەناڵی تێلێگرام',
+          tiktokBtn: 'تیکتۆکی فەرمی',
+          shareBtn: 'هاوبەشکردنی لینک',
+          toastCopied: 'لینک بە سەرکەوتوویی کۆپی کرا',
+          toastLangChanged: 'زمان گۆڕدرا بۆ سۆرانی',
+          toastReset: 'ژمارەکان سڕانەوە',
+          shareTitle: 'Bahdinan FX • بازاڕی زێڕ'
+        },
+        en: {
+          dir: 'ltr',
+          htmlLang: 'en',
+          tvLocale: 'en',
+          langMenuTitle: 'Language',
+          a2hsBtnTitle: 'Add to Home Screen',
+          a2hsTitle: 'Add to Home Screen',
+          a2hsInstallNow: 'Install App Directly',
+          a2hsIosTitle: 'iPhone (Safari)',
+          a2hsIos1: 'Tap the Share button (⬆️) at the bottom of Safari.',
+          a2hsIos2: 'Scroll down, tap "Add to Home Screen ➕", then tap "Add".',
+          a2hsAndTitle: 'Android (Chrome)',
+          a2hsAnd1: 'Tap the Menu icon (⋮) at the top-right corner.',
+          a2hsAnd2: 'Tap "Add to Home screen", then tap "Add".',
+          a2hsDone: 'Got it',
+          sessionClosed: 'Market: Closed',
+          sessionAsia: 'Market: Asia',
+          sessionLondon: 'Market: London',
+          sessionNY: 'Market: New York',
+          sessionOverlap: 'Market: London & NY',
+          goldTitle: 'Gold Market',
+          liveBadge: 'Live',
+          expandTitle: 'Expand Chart',
+          collapseTitle: 'Collapse Chart',
+          calcTitle: 'Gold Profit Calculator',
+          calcOpenHint: 'Tap to open',
+          calcCloseHint: 'Tap to close',
+          buyBtn: 'Buy',
+          sellBtn: 'Sell',
+          resetBtn: 'Reset',
+          entryLabel: 'Entry Price',
+          exitLabel: 'Exit Price',
+          lotLabel: 'Lot Size',
+          moveLabel: 'Price Difference ($)',
+          pipsLabel: 'Pips',
+          profitLabel: 'Estimated Profit',
+          lossLabel: 'Estimated Loss',
+          newsTitle: 'Gold News',
+          tabGoldNews: 'Gold News',
+          tabLiveCal: 'Live Calendar',
+          rangeWeek: 'This Week',
+          rangeAll: 'All Dec 2026',
+          noWeekEvents: 'No USD events remaining for this week.',
+          telegramBtn: 'Telegram Channel',
+          tiktokBtn: 'Official TikTok',
+          shareBtn: 'Share Link',
+          toastCopied: 'Link copied to clipboard',
+          toastLangChanged: 'Language switched to English',
+          toastReset: 'Calculator reset',
+          shareTitle: 'Bahdinan FX • Live Gold Market'
+        },
+        ar: {
+          dir: 'rtl',
+          htmlLang: 'ar',
+          tvLocale: 'ar_AE',
+          langMenuTitle: 'تغيير اللغة',
+          a2hsBtnTitle: 'إضافة إلى الشاشة الرئيسية',
+          a2hsTitle: 'إضافة إلى الشاشة الرئيسية',
+          a2hsInstallNow: 'تثبيت التطبيق مباشرة',
+          a2hsIosTitle: 'آيفون (Safari)',
+          a2hsIos1: 'اضغط على زر المشاركة (Share ⬆️) في أسفل الشاشة.',
+          a2hsIos2: 'اختر «إضافة إلى الصفحة الرئيسية ➕» ثم اضغط «إضافة».',
+          a2hsAndTitle: 'أندرويد (Chrome)',
+          a2hsAnd1: 'اضغط على القائمة (⋮) في الزاوية العلوية.',
+          a2hsAnd2: 'اختر «الإضافة إلى الشاشة الرئيسية» ثم «إضافة».',
+          a2hsDone: 'حسناً',
+          sessionClosed: 'السوق : مغلق',
+          sessionAsia: 'السوق : آسيا',
+          sessionLondon: 'السوق : لندن',
+          sessionNY: 'السوق : نيويورك',
+          sessionOverlap: 'السوق : لندن ونيويورك',
+          goldTitle: 'سوق الذهب',
+          liveBadge: 'مباشر',
+          expandTitle: 'توسيع الشارت',
+          collapseTitle: 'تصغير الشارت',
+          calcTitle: 'حاسبة أرباح الذهب',
+          calcOpenHint: 'اضغط للفتح',
+          calcCloseHint: 'اضغط للإغلاق',
+          buyBtn: 'شراء / Buy',
+          sellBtn: 'بيع / Sell',
+          resetBtn: 'إعادة ضبط',
+          entryLabel: 'سعر الدخول',
+          exitLabel: 'سعر الخروج',
+          lotLabel: 'حجم اللوت (Lot)',
+          moveLabel: 'فرق السعر ($)',
+          pipsLabel: 'النقاط (Pips)',
+          profitLabel: 'الربح المتوقع',
+          lossLabel: 'الخسارة المتوقعة',
+          newsTitle: 'أخبار الذهب',
+          tabGoldNews: 'أخبار الذهب',
+          tabLiveCal: 'الجدول المباشر',
+          rangeWeek: 'هذا الأسبوع',
+          rangeAll: 'كل شهر 12',
+          noWeekEvents: 'لا توجد أخبار دولار أمريكي متبقية لهذا الأسبوع.',
+          telegramBtn: 'قناة تيليجرام',
+          tiktokBtn: 'تيك توك الرسمي',
+          shareBtn: 'مشاركة الرابط',
+          toastCopied: 'تم نسخ الرابط بنجاح',
+          toastLangChanged: 'تم تغيير اللغة إلى العربية',
+          toastReset: 'تمت إعادة الضبط',
+          shareTitle: 'Bahdinan FX • سوق الذهب المباشر'
+        }
+      };
+
+      /* --------------------------------------------------------------------------
+       * 2. ALL 21 OFFICIAL DECEMBER 2026 USD/GOLD EVENTS (12-HR AM/PM, UTC+3)
+       * -------------------------------------------------------------------------- */
+      const DAY_NAMES = {
+        Tue: { ku_badini: 'سێ شەمب', ku_sorani: 'سێشەممە', en: 'Tue', ar: 'الثلاثاء' },
+        Wed: { ku_badini: 'چوار شەمب', ku_sorani: 'چوارشەممە', en: 'Wed', ar: 'الأربعاء' },
+        Thu: { ku_badini: 'پێنج شەمب', ku_sorani: 'پێنجشەممە', en: 'Thu', ar: 'الخميس' },
+        Fri: { ku_badini: 'ئەینی', ku_sorani: 'هەینی', en: 'Fri', ar: 'الجمعة' }
+      };
+
+      const DECEMBER_2026_EVENTS = [
+        {
+          iso: '2026-12-01', date: '01/12/2026', dayKey: 'Tue', time: '6:00 PM',
+          title: {
+            ku_badini: 'پیڤەرێ پیشەسازیا ئەمریکا (ISM Manufacturing PMI)',
+            ku_sorani: 'پێنوێنی پیشەسازیی ئەمریکا (ISM Manufacturing PMI)',
+            en: 'ISM Manufacturing PMI',
+            ar: 'مؤشر مديري المشتريات الصناعي (ISM)'
+          }
+        },
+        {
+          iso: '2026-12-01', date: '01/12/2026', dayKey: 'Tue', time: '6:00 PM',
+          title: {
+            ku_badini: 'دەرفەتێن کاری ل ئەمریکا (JOLTS Job Openings)',
+            ku_sorani: 'هەلی کارەکانی ئەمریکا (JOLTS Job Openings)',
+            en: 'JOLTS Job Openings',
+            ar: 'فرص العمل الأمريكية (JOLTS)'
+          }
+        },
+        {
+          iso: '2026-12-02', date: '02/12/2026', dayKey: 'Wed', time: '4:15 PM',
+          title: {
+            ku_badini: 'گوهۆڕینا کارمەندێن کەرتێ تایبەت (ADP)',
+            ku_sorani: 'گۆڕانکاریی کارمەندانی کەرتی تایبەت (ADP)',
+            en: 'ADP Non-Farm Employment Change',
+            ar: 'التغير في التوظيف بالقطاع الخاص (ADP)'
+          }
+        },
+        {
+          iso: '2026-12-03', date: '03/12/2026', dayKey: 'Thu', time: '4:30 PM',
+          title: {
+            ku_badini: 'داخوازێن بێکاریێ ل ئەمریکا (Initial Jobless Claims)',
+            ku_sorani: 'داواکارییەکانی بێکاریی ئەمریکا (Initial Jobless Claims)',
+            en: 'Initial Jobless Claims',
+            ar: 'طلبات إعانة البطالة الأمريكية (Jobless Claims)'
+          }
+        },
+        {
+          iso: '2026-12-03', date: '03/12/2026', dayKey: 'Thu', time: '6:00 PM',
+          title: {
+            ku_badini: 'پیڤەرێ خزمەتگوزاریا ئەمریکا (ISM Services PMI)',
+            ku_sorani: 'پێنوێنی خزمەتگوزاریی ئەمریکا (ISM Services PMI)',
+            en: 'ISM Services PMI',
+            ar: 'مؤشر مديري المشتريات الخدمي (ISM)'
+          }
+        },
+        {
+          iso: '2026-12-04', date: '04/12/2026', dayKey: 'Fri', time: '4:30 PM',
+          title: {
+            ku_badini: 'ڕاپۆرتا کارێ ئەمریکا (NFP) و ڕێژا بێکاریێ',
+            ku_sorani: 'ڕاپۆرتی کاری ئەمریکا (NFP) و ڕێژەی بێکاری',
+            en: 'Non-Farm Payrolls (NFP) & Unemployment Rate',
+            ar: 'تقرير الوظائف غير الزراعية (NFP) ومعدل البطالة'
+          }
+        },
+        {
+          iso: '2026-12-09', date: '09/12/2026', dayKey: 'Wed', time: '10:00 PM',
+          title: {
+            ku_badini: 'بڕیارا ڕێژا سوودێ یا بانکا فیدرالی (FOMC)',
+            ku_sorani: 'بڕیاری ڕێژەی سوودی بانکی فیدراڵی (FOMC)',
+            en: 'FOMC Interest Rate Decision (Federal Reserve)',
+            ar: 'قرار سعر الفائدة الفيدرالي الأمريكي (FOMC)'
+          }
+        },
+        {
+          iso: '2026-12-09', date: '09/12/2026', dayKey: 'Wed', time: '10:30 PM',
+          title: {
+            ku_badini: 'کۆنگرێ ڕۆژنامەڤانی یێ بانکا فیدرالی (Jerome Powell)',
+            ku_sorani: 'کۆنگرەی ڕۆژنامەوانیی بانکی فیدراڵی (Jerome Powell)',
+            en: 'FOMC Press Conference (Jerome Powell)',
+            ar: 'المؤتمر الصحفي للاحتياطي الفيدرالي (جيروم باول)'
+          }
+        },
+        {
+          iso: '2026-12-10', date: '10/12/2026', dayKey: 'Thu', time: '4:30 PM',
+          title: {
+            ku_badini: 'پیڤەرێ هەڵاوسانا ئەمریکا (CPI)',
+            ku_sorani: 'پێنوێنی هەڵاوسانی ئەمریکا (CPI)',
+            en: 'Consumer Price Index (CPI)',
+            ar: 'مؤشر أسعار المستهلكين الأمريكي (CPI)'
+          }
+        },
+        {
+          iso: '2026-12-10', date: '10/12/2026', dayKey: 'Thu', time: '4:30 PM',
+          title: {
+            ku_badini: 'داخوازێن بێکاریێ ل ئەمریکا (Initial Jobless Claims)',
+            ku_sorani: 'داواکارییەکانی بێکاریی ئەمریکا (Initial Jobless Claims)',
+            en: 'Initial Jobless Claims',
+            ar: 'طلبات إعانة البطالة الأمريكية (Jobless Claims)'
+          }
+        },
+        {
+          iso: '2026-12-11', date: '11/12/2026', dayKey: 'Fri', time: '4:30 PM',
+          title: {
+            ku_badini: 'پیڤەرێ نرخێن بەرهەمهێنەران (PPI)',
+            ku_sorani: 'پێنوێنی نرخی بەرهەمهێنەران (PPI)',
+            en: 'Producer Price Index (PPI)',
+            ar: 'مؤشر أسعار المنتجين الأمريكي (PPI)'
+          }
+        },
+        {
+          iso: '2026-12-15', date: '15/12/2026', dayKey: 'Tue', time: '4:30 PM',
+          title: {
+            ku_badini: 'فرۆتنا تاکفرۆشی ل ئەمریکا (US Retail Sales)',
+            ku_sorani: 'فرۆشی تاکفرۆشیی ئەمریکا (US Retail Sales)',
+            en: 'US Retail Sales',
+            ar: 'مبيعات التجزئة الأمريكية (Retail Sales)'
+          }
+        },
+        {
+          iso: '2026-12-16', date: '16/12/2026', dayKey: 'Wed', time: '5:45 PM',
+          title: {
+            ku_badini: 'پیڤەرێ سەرەتایی یێ پیشەسازی و خزمەتگوزاری (Flash PMI)',
+            ku_sorani: 'پێنوێنی سەرەتایی پیشەسازی و خزمەتگوزاری (Flash PMI)',
+            en: 'S&P Global Flash PMI',
+            ar: 'مؤشر مديري المشتريات الأولي (S&P Global Flash PMI)'
+          }
+        },
+        {
+          iso: '2026-12-17', date: '17/12/2026', dayKey: 'Thu', time: '4:30 PM',
+          title: {
+            ku_badini: 'داخوازێن بێکاریێ ل ئەمریکا (Initial Jobless Claims)',
+            ku_sorani: 'داواکارییەکانی بێکاریی ئەمریکا (Initial Jobless Claims)',
+            en: 'Initial Jobless Claims',
+            ar: 'طلبات إعانة البطالة الأمريكية (Jobless Claims)'
+          }
+        },
+        {
+          iso: '2026-12-22', date: '22/12/2026', dayKey: 'Tue', time: '6:00 PM',
+          title: {
+            ku_badini: 'باوەریا بکارهێنەرێن ئەمریکا (CB Consumer Confidence)',
+            ku_sorani: 'متمانەی بەکاربەرانی ئەمریکا (CB Consumer Confidence)',
+            en: 'CB Consumer Confidence',
+            ar: 'ثقة المستهلك الأمريكي (CB Consumer Confidence)'
+          }
+        },
+        {
+          iso: '2026-12-23', date: '23/12/2026', dayKey: 'Wed', time: '4:30 PM',
+          title: {
+            ku_badini: 'گەشەیا ئابووری یا ئەمریکا (Final GDP Q3)',
+            ku_sorani: 'گەشەی ئابووریی ئەمریکا (Final GDP Q3)',
+            en: 'Final GDP (Q3)',
+            ar: 'الناتج المحلي الإجمالي النهائي (Q3 GDP)'
+          }
+        },
+        {
+          iso: '2026-12-23', date: '23/12/2026', dayKey: 'Wed', time: '4:30 PM',
+          title: {
+            ku_badini: 'پیڤەرێ هەڵاوسانا فیدرالی (Core PCE Price Index)',
+            ku_sorani: 'پێنوێنی هەڵاوسانی فیدراڵی (Core PCE Price Index)',
+            en: 'Core PCE Price Index',
+            ar: 'مؤشر أسعار نفقات الاستهلاك الشخصي (Core PCE)'
+          }
+        },
+        {
+          iso: '2026-12-23', date: '23/12/2026', dayKey: 'Wed', time: '4:30 PM',
+          title: {
+            ku_badini: 'داخوازێن کەلوپەلێن دومدرێژ (Durable Goods Orders)',
+            ku_sorani: 'داواکاریی کەلوپەلی خۆڕاگر (Durable Goods Orders)',
+            en: 'Durable Goods Orders',
+            ar: 'طلبات السلع المعمرة الأمريكية (Durable Goods)'
+          }
+        },
+        {
+          iso: '2026-12-24', date: '24/12/2026', dayKey: 'Thu', time: '4:30 PM',
+          title: {
+            ku_badini: 'داخوازێن بێکاریێ ل ئەمریکا (Initial Jobless Claims)',
+            ku_sorani: 'داواکارییەکانی بێکاریی ئەمریکا (Initial Jobless Claims)',
+            en: 'Initial Jobless Claims',
+            ar: 'طلبات إعانة البطالة الأمريكية (Jobless Claims)'
+          }
+        },
+        {
+          iso: '2026-12-30', date: '30/12/2026', dayKey: 'Wed', time: '10:00 PM',
+          title: {
+            ku_badini: 'کۆنووسی کۆمبوونا بانکا فیدرالی (FOMC Meeting Minutes)',
+            ku_sorani: 'کۆنووسی کۆبوونەوەی بانکی فیدراڵی (FOMC Meeting Minutes)',
+            en: 'FOMC Meeting Minutes',
+            ar: 'محضر اجتماع الاحتياطي الفيدرالي (FOMC Minutes)'
+          }
+        },
+        {
+          iso: '2026-12-31', date: '31/12/2026', dayKey: 'Thu', time: '4:30 PM',
+          title: {
+            ku_badini: 'داخوازێن بێکاریێ ل ئەمریکا (Initial Jobless Claims)',
+            ku_sorani: 'داواکارییەکانی بێکاریی ئەمریکا (Initial Jobless Claims)',
+            en: 'Initial Jobless Claims',
+            ar: 'طلبات إعانة البطالة الأمريكية (Jobless Claims)'
+          }
+        }
+      ];
+
+      /* --------------------------------------------------------------------------
+       * 3. APPLICATION STATE
+       * -------------------------------------------------------------------------- */
+      const STORAGE_KEY = 'bahdinan_fx_lang_v11';
+      let currentLang = 'ku_badini'; // Default: Kurdish Badini
+      let currentTvLocale = 'en';
+      let activeNewsTab = 'kurdish';
+      let newsViewMode = 'week'; // 'week' (default) | 'all'
+      let isLiveCalendarLoaded = false;
+      let isChartExpanded = false;
+      let isCalcOpen = false;
+      let tradeType = 'buy';
+      let toastTimer = null;
+      let deferredInstallPrompt = null;
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved && TRANSLATIONS[saved]) {
+          currentLang = saved;
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+
+      /* --------------------------------------------------------------------------
+       * 4. TOAST NOTIFICATION HELPER
+       * -------------------------------------------------------------------------- */
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+
+      function showToast(text) {
+        if (!toastBanner || !toastMessage) return;
+        toastMessage.textContent = text;
+        toastBanner.classList.remove('opacity-0', 'translate-y-3');
+        toastBanner.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('opacity-100', 'translate-y-0');
+          toastBanner.classList.add('opacity-0', 'translate-y-3');
+        }, 2500);
+      }
+
+      /* --------------------------------------------------------------------------
+       * 5. CLEAN MARKET SESSION STATUS PILL (UTC+3 WINTER HOURS, GREEN WHEN OPEN)
+       * -------------------------------------------------------------------------- */
+      function getUtc3Date() {
+        return new Date(Date.now() + 3 * 60 * 60 * 1000);
+      }
+
+      function updateMarketSessionPill() {
+        try {
+          const t = TRANSLATIONS[currentLang];
+          const nowUtc3 = getUtc3Date();
+          const day = nowUtc3.getUTCDay(); // 0=Sun, 1=Mon, ..., 5=Fri, 6=Sat
+          const hour = nowUtc3.getUTCHours();
+          const minute = nowUtc3.getUTCMinutes();
+          const totalMin = hour * 60 + minute;
+
+          // Market Closed:
+          // - Friday after 11:59 PM UTC+3
+          // - Saturday (all day)
+          // - Sunday (all day, Gold opens Monday 2:00 AM UTC+3)
+          // - Monday before 2:00 AM UTC+3
+          // - Daily Gold rollover break: 01:00 AM - 02:00 AM UTC+3
+          const isClosed =
+            (day === 5 && totalMin >= 23 * 60 + 59) ||
+            day === 6 ||
+            day === 0 ||
+            (day === 1 && totalMin < 120) ||
+            (totalMin >= 60 && totalMin < 120);
+
+          let sessionLabel = t.sessionClosed;
+
+          if (!isClosed) {
+            if (totalMin >= 120 && totalMin < 660) {
+              sessionLabel = t.sessionAsia;
+            } else if (totalMin >= 660 && totalMin < 960) {
+              sessionLabel = t.sessionLondon;
+            } else if (totalMin >= 960 && totalMin < 1200) {
+              sessionLabel = t.sessionOverlap;
+            } else {
+              sessionLabel = t.sessionNY;
+            }
+          }
+
+          const badge = document.getElementById('header-session-badge');
+          const ping = document.getElementById('header-session-ping');
+          const dot = document.getElementById('header-session-dot');
+          const textEl = document.getElementById('header-session-text');
+
+          if (badge && ping && dot && textEl) {
+            textEl.textContent = sessionLabel;
+            if (isClosed) {
+              badge.style.background = 'rgba(239, 68, 68, 0.12)';
+              badge.style.border = '1px solid rgba(239, 68, 68, 0.30)';
+              badge.style.color = '#f87171';
+              ping.classList.add('hidden');
+              dot.className = 'relative inline-flex rounded-full h-2 w-2 bg-rose-400';
+            } else {
+              badge.style.background = 'rgba(34, 197, 94, 0.12)';
+              badge.style.border = '1px solid rgba(34, 197, 94, 0.35)';
+              badge.style.color = '#4ade80';
+              ping.classList.remove('hidden');
+              dot.className = 'relative inline-flex rounded-full h-2 w-2 bg-[#22c55e]';
+            }
+          }
+        } catch (err) {
+          console.error('Market session pill update error:', err);
+        }
+      }
+
+      /* --------------------------------------------------------------------------
+       * 6. CLEAN LIVE GOLD CHART (OANDA:XAUUSD, 1m, NO INDICATORS / NO VOLUME)
+       * -------------------------------------------------------------------------- */
+      const chartContainerId = 'tv-gold-chart';
+
+      function initCleanGoldChart(tvLocale) {
+        const container = document.getElementById(chartContainerId);
+        if (!container) return;
+
+        try {
+          container.innerHTML = '';
+
+          if (typeof TradingView !== 'undefined' && typeof TradingView.widget === 'function') {
+            new TradingView.widget({
+              autosize: true,
+              symbol: 'OANDA:XAUUSD',
+              interval: '1',
+              timezone: 'Asia/Baghdad',
+              theme: 'dark',
+              style: '1',
+              locale: tvLocale || 'en',
+              backgroundColor: '#0f1420',
+              gridColor: 'rgba(255, 255, 255, 0.03)',
+              hide_top_toolbar: false,
+              hide_side_toolbar: true,
+              hide_legend: true,
+              hide_volume: true,
+              withdateranges: false,
+              allow_symbol_change: false,
+              save_image: false,
+              details: false,
+              hotlist: false,
+              calendar: false,
+              studies: [],
+              container_id: chartContainerId
+            });
+          } else {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'tradingview-widget-container w-full h-full';
+            const inner = document.createElement('div');
+            inner.className = 'tradingview-widget-container__widget w-full h-full';
+            wrapper.appendChild(inner);
+
+            const script = document.createElement('script');
+            script.type = 'text/javascript';
+            script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+            script.async = true;
+            script.textContent = JSON.stringify({
+              autosize: true,
+              symbol: 'OANDA:XAUUSD',
+              interval: '1',
+              timezone: 'Asia/Baghdad',
+              theme: 'dark',
+              style: '1',
+              locale: tvLocale || 'en',
+              backgroundColor: '#0f1420',
+              gridColor: 'rgba(255, 255, 255, 0.03)',
+              hide_top_toolbar: false,
+              hide_side_toolbar: true,
+              hide_legend: true,
+              hide_volume: true,
+              allow_symbol_change: false,
+              save_image: false,
+              studies: [],
+              support_host: 'https://www.tradingview.com'
+            });
+            wrapper.appendChild(script);
+            container.appendChild(wrapper);
+          }
+        } catch (err) {
+          console.error('TradingView chart error:', err);
+        }
+      }
+
+      // Expand / Collapse Chart Height
+      const chartExpandBtn = document.getElementById('chart-expand-btn');
+      const chartHeightBox = document.getElementById('chart-height-box');
+      const expandIconOpen = document.getElementById('expand-icon-open');
+      const expandIconClose = document.getElementById('expand-icon-close');
+
+      chartExpandBtn?.addEventListener('click', () => {
+        isChartExpanded = !isChartExpanded;
+        chartHeightBox?.classList.toggle('h-[450px]', !isChartExpanded);
+        chartHeightBox?.classList.toggle('h-[620px]', isChartExpanded);
+        expandIconOpen?.classList.toggle('hidden', isChartExpanded);
+        expandIconClose?.classList.toggle('hidden', !isChartExpanded);
+
+        const t = TRANSLATIONS[currentLang];
+        chartExpandBtn.setAttribute('title', isChartExpanded ? t.collapseTitle : t.expandTitle);
+      });
+
+      /* --------------------------------------------------------------------------
+       * 7. ADD TO HOME SCREEN MODAL & NATIVE ANDROID PROMPT
+       * -------------------------------------------------------------------------- */
+      const a2hsBtn = document.getElementById('a2hs-btn');
+      const a2hsModal = document.getElementById('a2hs-modal');
+      const a2hsCloseBtn = document.getElementById('a2hs-close-btn');
+      const a2hsDoneBtn = document.getElementById('a2hs-done-btn');
+      const a2hsNativeBtn = document.getElementById('a2hs-native-install-btn');
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        a2hsNativeBtn?.classList.remove('hidden');
+      });
+
+      function openA2hsModal() {
+        a2hsModal?.classList.remove('hidden');
+      }
+
+      function closeA2hsModal() {
+        a2hsModal?.classList.add('hidden');
+      }
+
+      a2hsBtn?.addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          try {
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            a2hsNativeBtn?.classList.add('hidden');
+            return;
+          } catch (err) {
+            // Fall back to guide modal
+          }
+        }
+        openA2hsModal();
+      });
+
+      a2hsNativeBtn?.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        try {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          a2hsNativeBtn.classList.add('hidden');
+          closeA2hsModal();
+        } catch (err) {
+          console.error('Install prompt error:', err);
+        }
+      });
+
+      a2hsCloseBtn?.addEventListener('click', closeA2hsModal);
+      a2hsDoneBtn?.addEventListener('click', closeA2hsModal);
+      a2hsModal?.addEventListener('click', (e) => {
+        if (e.target === a2hsModal) closeA2hsModal();
+      });
+
+      /* --------------------------------------------------------------------------
+       * 8. COLLAPSIBLE GOLD PROFIT CALCULATOR
+       * -------------------------------------------------------------------------- */
+      const accordionBtn = document.getElementById('calc-accordion-btn');
+      const accordionBody = document.getElementById('calc-accordion-body');
+      const accordionChevron = document.getElementById('calc-accordion-chevron');
+      const accordionSubtitle = document.getElementById('calc-accordion-subtitle');
+
+      accordionBtn?.addEventListener('click', () => {
+        isCalcOpen = !isCalcOpen;
+        accordionBtn.setAttribute('aria-expanded', String(isCalcOpen));
+        accordionBody?.classList.toggle('grid-rows-[1fr]', isCalcOpen);
+        accordionBody?.classList.toggle('grid-rows-[0fr]', !isCalcOpen);
+        accordionChevron?.classList.toggle('rotate-180', isCalcOpen);
+
+        if (accordionSubtitle) {
+          const t = TRANSLATIONS[currentLang];
+          accordionSubtitle.textContent = isCalcOpen ? t.calcCloseHint : t.calcOpenHint;
+        }
+      });
+
+      const dirBtnBuy = document.getElementById('dir-btn-buy');
+      const dirBtnSell = document.getElementById('dir-btn-sell');
+      const calcResetBtn = document.getElementById('calc-reset-btn');
+      const calcEntryEl = document.getElementById('calc-entry');
+      const calcExitEl = document.getElementById('calc-exit');
+      const calcLotEl = document.getElementById('calc-lot');
+      const lotPresetBtns = document.querySelectorAll('.lot-preset');
+      const outPriceDiff = document.getElementById('out-price-diff');
+      const outPips = document.getElementById('out-pips');
+      const profitResultBox = document.getElementById('profit-result-box');
+      const outResultLabel = document.getElementById('out-result-label');
+      const outProfitUsd = document.getElementById('out-profit-usd');
+
+      function updateDirectionButtons() {
+        if (!dirBtnBuy || !dirBtnSell) return;
+        const inactiveCls = 'py-2 px-2 rounded-lg text-xs font-semibold transition-all duration-200 border border-transparent text-slate-400 hover:text-slate-200';
+        if (tradeType === 'buy') {
+          dirBtnBuy.className = 'py-2 px-2 rounded-lg text-xs font-bold transition-all duration-200 bg-[#22c55e]/20 border border-[#22c55e]/50 text-[#4ade80]';
+          dirBtnSell.className = inactiveCls;
+        } else {
+          dirBtnSell.className = 'py-2 px-2 rounded-lg text-xs font-bold transition-all duration-200 bg-rose-500/20 border border-rose-400/50 text-rose-300';
+          dirBtnBuy.className = inactiveCls;
+        }
+      }
+
+      function highlightActiveLotPreset(currentLotVal) {
+        const numVal = parseFloat(currentLotVal);
+        lotPresetBtns.forEach((btn) => {
+          const presetVal = parseFloat(btn.getAttribute('data-lot') || '0');
+          if (!isNaN(numVal) && Math.abs(numVal - presetVal) < 0.0001) {
+            btn.className = 'lot-preset py-1.5 rounded-lg bg-gold-bright/20 border border-gold-bright/50 text-[11px] font-num font-bold text-gold-bright transition';
+          } else {
+            btn.className = 'lot-preset py-1.5 rounded-lg bg-obsidian border border-borderline text-[11px] font-num font-bold text-slate-300 transition';
+          }
+        });
+      }
+
+      function calculateGoldProfit() {
+        try {
+          const t = TRANSLATIONS[currentLang];
+          const entry = parseFloat(calcEntryEl?.value || '0') || 0;
+          const exit = parseFloat(calcExitEl?.value || '0') || 0;
+          const lot = Math.max(0, parseFloat(calcLotEl?.value || '0') || 0);
+
+          const priceDiff = tradeType === 'buy' ? (exit - entry) : (entry - exit);
+          const pips = Math.round(priceDiff * 10);
+          const profit = priceDiff * lot * 100;
+
+          const diffSign = priceDiff > 0 ? '+' : priceDiff < 0 ? '-' : '';
+          const profitSign = profit > 0 ? '+' : profit < 0 ? '-' : '';
+
+          if (outPriceDiff) {
+            outPriceDiff.textContent = `${diffSign}$${Math.abs(priceDiff).toFixed(2)}`;
+            outPriceDiff.className = priceDiff >= 0
+              ? 'font-num text-sm font-bold text-[#4ade80] tabular-nums'
+              : 'font-num text-sm font-bold text-rose-400 tabular-nums';
+          }
+          if (outPips) {
+            outPips.textContent = `${pips > 0 ? '+' : ''}${pips} Pips`;
+          }
+          if (profitResultBox && outResultLabel && outProfitUsd) {
+            if (profit < 0) {
+              profitResultBox.className = 'flex flex-col items-center justify-center py-3 px-4 rounded-xl bg-rose-500/10 border border-rose-500/35 text-center transition-all duration-200';
+              outResultLabel.className = 'text-xs font-bold text-rose-300 mb-1';
+              outResultLabel.textContent = t.lossLabel;
+              outProfitUsd.className = 'font-num text-2xl sm:text-3xl font-extrabold text-rose-400 tracking-tight tabular-nums';
+              outProfitUsd.textContent = `-$${Math.abs(profit).toFixed(2)}`;
+            } else {
+              profitResultBox.className = 'flex flex-col items-center justify-center py-3 px-4 rounded-xl bg-[#22c55e]/10 border border-[#22c55e]/35 text-center transition-all duration-200';
+              outResultLabel.className = 'text-xs font-bold text-[#4ade80] mb-1';
+              outResultLabel.textContent = t.profitLabel;
+              outProfitUsd.className = 'font-num text-2xl sm:text-3xl font-extrabold text-[#4ade80] tracking-tight tabular-nums';
+              outProfitUsd.textContent = `${profitSign}$${Math.abs(profit).toFixed(2)}`;
+            }
+          }
+        } catch (err) {
+          console.error('Calculator error:', err);
+        }
+      }
+
+      dirBtnBuy?.addEventListener('click', () => {
+        tradeType = 'buy';
+        updateDirectionButtons();
+        calculateGoldProfit();
+      });
+      dirBtnSell?.addEventListener('click', () => {
+        tradeType = 'sell';
+        updateDirectionButtons();
+        calculateGoldProfit();
+      });
+      calcResetBtn?.addEventListener('click', () => {
+        tradeType = 'buy';
+        if (calcEntryEl) calcEntryEl.value = '2650';
+        if (calcExitEl) calcExitEl.value = '2660';
+        if (calcLotEl) calcLotEl.value = '0.10';
+        updateDirectionButtons();
+        highlightActiveLotPreset('0.10');
+        calculateGoldProfit();
+        showToast(TRANSLATIONS[currentLang].toastReset);
+      });
+      lotPresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-lot') || '0.10';
+          if (calcLotEl) calcLotEl.value = val;
+          highlightActiveLotPreset(val);
+          calculateGoldProfit();
+        });
+      });
+      calcLotEl?.addEventListener('input', () => {
+        highlightActiveLotPreset(calcLotEl.value);
+        calculateGoldProfit();
+      });
+      calcEntryEl?.addEventListener('input', calculateGoldProfit);
+      calcExitEl?.addEventListener('input', calculateGoldProfit);
+
+      /* --------------------------------------------------------------------------
+       * 9. GOLD NEWS SECTION (WEEKLY FILTER + ALL DEC 2026 + DARK INVESTING.COM)
+       * -------------------------------------------------------------------------- */
+      const newsTabKurdish = document.getElementById('news-tab-kurdish');
+      const newsTabLive = document.getElementById('news-tab-live');
+      const newsPanelKurdish = document.getElementById('news-panel-kurdish');
+      const newsPanelLive = document.getElementById('news-panel-live');
+      const iframeInvestingLive = document.getElementById('iframe-investing-live');
+      const decemberNewsList = document.getElementById('december-news-list');
+      const rangeWeekBtn = document.getElementById('range-week-btn');
+      const rangeAllBtn = document.getElementById('range-all-btn');
+
+      // Investing.com USD Economic Calendar (UTC+3 / timeZone=63)
+      const INVESTING_LIVE_URL =
+        'https://sslecal2.investing.com?columns=exc_flags,exc_currency,exc_importance,exc_actual,exc_forecast,exc_previous&features=datepicker,timezone&countries=5&calType=week&timeZone=63&lang=1';
+
+      function getActiveDecemberWeekRange() {
+        const nowUtc3 = getUtc3Date();
+        const yyyy = nowUtc3.getUTCFullYear();
+        const mm = String(nowUtc3.getUTCMonth() + 1).padStart(2, '0');
+        const dd = String(nowUtc3.getUTCDate()).padStart(2, '0');
+        const todayIso = `${yyyy}-${mm}-${dd}`;
+
+        if (todayIso <= '2026-12-06') return { startIso: '2026-12-01', endIso: '2026-12-04' };
+        if (todayIso <= '2026-12-13') return { startIso: '2026-12-07', endIso: '2026-12-11' };
+        if (todayIso <= '2026-12-20') return { startIso: '2026-12-14', endIso: '2026-12-18' };
+        if (todayIso <= '2026-12-27') return { startIso: '2026-12-21', endIso: '2026-12-25' };
+        return { startIso: '2026-12-28', endIso: '2026-12-31' };
+      }
+
+      function renderDecemberNews() {
+        if (!decemberNewsList) return;
+        const t = TRANSLATIONS[currentLang];
+
+        let visibleEvents = DECEMBER_2026_EVENTS;
+        if (newsViewMode === 'week') {
+          const { startIso, endIso } = getActiveDecemberWeekRange();
+          visibleEvents = DECEMBER_2026_EVENTS.filter(
+            (ev) => ev.iso >= startIso && ev.iso <= endIso
+          );
+        }
+
+        if (visibleEvents.length === 0) {
+          decemberNewsList.innerHTML = `
+            <div class="rounded-xl bg-obsidian border border-borderline px-4 py-6 text-center text-xs font-medium text-slate-400">
+              ${t.noWeekEvents}
+            </div>
+          `;
+          return;
+        }
+
+        decemberNewsList.innerHTML = visibleEvents.map((ev) => {
+          const dayLabel = DAY_NAMES[ev.dayKey][currentLang];
+          const eventTitle = ev.title[currentLang];
+          return `
+            <article class="rounded-xl bg-obsidian border border-borderline hover:border-gold-bright/30 p-3 transition-colors duration-200">
+              <div class="flex items-start gap-2 mb-2.5">
+                <span class="text-sm leading-none mt-0.5 shrink-0" aria-label="USD">🇺🇸</span>
+                <h3 class="text-[13px] font-bold text-slate-100 leading-snug">
+                  ${eventTitle}
+                </h3>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-card border border-borderline text-[11px] font-bold text-gold-bright">
+                  <span class="font-num tabular-nums" dir="ltr">${ev.date}</span>
+                  <span>${dayLabel}</span>
+                </span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-card border border-borderline font-num text-[11px] font-bold text-slate-200 tabular-nums" dir="ltr">
+                  ${ev.time}
+                </span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function updateRangeButtons() {
+        const isWeek = newsViewMode === 'week';
+        const activeCls = 'px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all duration-200 bg-gold-bright/20 border border-gold-bright/45 text-gold-bright';
+        const inactiveCls = 'px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 border border-transparent text-slate-300 hover:text-white hover:bg-white/[0.04]';
+        if (rangeWeekBtn) rangeWeekBtn.className = isWeek ? activeCls : inactiveCls;
+        if (rangeAllBtn) rangeAllBtn.className = !isWeek ? activeCls : inactiveCls;
+      }
+
+      rangeWeekBtn?.addEventListener('click', () => {
+        newsViewMode = 'week';
+        updateRangeButtons();
+        renderDecemberNews();
+      });
+
+      rangeAllBtn?.addEventListener('click', () => {
+        newsViewMode = 'all';
+        updateRangeButtons();
+        renderDecemberNews();
+      });
+
+      function switchNewsTab(tab) {
+        activeNewsTab = tab;
+        const isKurdish = tab === 'kurdish';
+        const activeCls = 'py-2.5 px-2 rounded-lg text-xs font-bold transition-all duration-200 bg-gradient-to-b from-gold-bright to-gold text-obsidian shadow-sm';
+        const inactiveCls = 'py-2.5 px-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/[0.05] transition-all duration-200';
+
+        if (newsTabKurdish && newsTabLive) {
+          newsTabKurdish.className = isKurdish ? activeCls : inactiveCls;
+          newsTabKurdish.setAttribute('aria-selected', String(isKurdish));
+          newsTabLive.className = !isKurdish ? activeCls : inactiveCls;
+          newsTabLive.setAttribute('aria-selected', String(!isKurdish));
+        }
+
+        newsPanelKurdish?.classList.toggle('hidden', !isKurdish);
+        newsPanelLive?.classList.toggle('hidden', isKurdish);
+
+        if (!isKurdish && !isLiveCalendarLoaded && iframeInvestingLive) {
+          iframeInvestingLive.src = INVESTING_LIVE_URL;
+          isLiveCalendarLoaded = true;
+        }
+      }
+
+      newsTabKurdish?.addEventListener('click', () => switchNewsTab('kurdish'));
+      newsTabLive?.addEventListener('click', () => switchNewsTab('live'));
+
+      /* --------------------------------------------------------------------------
+       * 10. 4-LANGUAGE SWITCHER ENGINE
+       * -------------------------------------------------------------------------- */
+      const langGearBtn = document.getElementById('lang-gear-btn');
+      const langGearIcon = document.getElementById('lang-gear-icon');
+      const langDropdown = document.getElementById('lang-dropdown');
+      const langMenuWrapper = document.getElementById('lang-menu-wrapper');
+      const langOptionBtns = document.querySelectorAll('.lang-option');
+      let isLangMenuOpen = false;
+
+      function setLangMenuState(open) {
+        isLangMenuOpen = open;
+        langGearBtn?.setAttribute('aria-expanded', String(open));
+        langDropdown?.classList.toggle('hidden', !open);
+        langGearIcon?.classList.toggle('rotate-90', open);
+      }
+
+      langGearBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setLangMenuState(!isLangMenuOpen);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (isLangMenuOpen && langMenuWrapper && !langMenuWrapper.contains(e.target)) {
+          setLangMenuState(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (isLangMenuOpen) setLangMenuState(false);
+          closeA2hsModal();
+        }
+      });
+
+      function applyLanguage(langCode, options = { notify: false, reloadChart: true }) {
+        if (!TRANSLATIONS[langCode]) langCode = 'ku_badini';
+        currentLang = langCode;
+        const t = TRANSLATIONS[langCode];
+
+        try {
+          localStorage.setItem(STORAGE_KEY, langCode);
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+
+        document.documentElement.dir = t.dir;
+        document.documentElement.lang = t.htmlLang;
+
+        const bodyEl = document.getElementById('app-body');
+        if (bodyEl) {
+          bodyEl.classList.toggle('font-rtl', t.dir === 'rtl');
+          bodyEl.classList.toggle('font-ltr', t.dir === 'ltr');
+        }
+
+        const setTxt = (id, value) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = value;
+        };
+
+        setTxt('lang-menu-title', t.langMenuTitle);
+        setTxt('a2hs-modal-title', t.a2hsTitle);
+        setTxt('a2hs-native-install-btn', t.a2hsInstallNow);
+        setTxt('a2hs-ios-title', t.a2hsIosTitle);
+        setTxt('a2hs-ios-step1', t.a2hsIos1);
+        setTxt('a2hs-ios-step2', t.a2hsIos2);
+        setTxt('a2hs-android-title', t.a2hsAndTitle);
+        setTxt('a2hs-android-step1', t.a2hsAnd1);
+        setTxt('a2hs-android-step2', t.a2hsAnd2);
+        setTxt('a2hs-done-btn', t.a2hsDone);
+
+        setTxt('txt-gold-title', t.goldTitle);
+        setTxt('txt-live-badge', t.liveBadge);
+
+        setTxt('txt-calc-title', t.calcTitle);
+        setTxt('calc-accordion-subtitle', isCalcOpen ? t.calcCloseHint : t.calcOpenHint);
+        setTxt('dir-btn-buy', t.buyBtn);
+        setTxt('dir-btn-sell', t.sellBtn);
+        setTxt('txt-reset-btn', t.resetBtn);
+        setTxt('txt-entry-label', t.entryLabel);
+        setTxt('txt-exit-label', t.exitLabel);
+        setTxt('txt-lot-label', t.lotLabel);
+        setTxt('txt-move-label', t.moveLabel);
+        setTxt('txt-pips-label', t.pipsLabel);
+
+        setTxt('txt-news-title', t.newsTitle);
+        setTxt('news-tab-kurdish', t.tabGoldNews);
+        setTxt('news-tab-live', t.tabLiveCal);
+        setTxt('range-week-btn', t.rangeWeek);
+        setTxt('range-all-btn', t.rangeAll);
+
+        setTxt('txt-telegram-btn', t.telegramBtn);
+        setTxt('txt-tiktok-btn', t.tiktokBtn);
+        setTxt('txt-share-btn', t.shareBtn);
+
+        if (a2hsBtn) a2hsBtn.setAttribute('title', t.a2hsBtnTitle);
+        if (chartExpandBtn) {
+          chartExpandBtn.setAttribute('title', isChartExpanded ? t.collapseTitle : t.expandTitle);
+        }
+
+        // Highlight active language option
+        langOptionBtns.forEach((btn) => {
+          const code = btn.getAttribute('data-lang');
+          const check = btn.querySelector('.lang-check');
+          const isActive = code === langCode;
+          btn.classList.toggle('bg-gold-bright/15', isActive);
+          btn.classList.toggle('text-gold-bright', isActive);
+          btn.classList.toggle('text-slate-200', !isActive);
+          check?.classList.toggle('hidden', !isActive);
+        });
+
+        // Immediately refresh Header Market Status Pill, Calculator & News
+        updateMarketSessionPill();
+        calculateGoldProfit();
+        renderDecemberNews();
+
+        if (options.reloadChart && t.tvLocale !== currentTvLocale) {
+          currentTvLocale = t.tvLocale;
+          initCleanGoldChart(currentTvLocale);
+        }
+
+        if (options.notify) {
+          showToast(t.toastLangChanged);
+        }
+      }
+
+      langOptionBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-lang') || 'ku_badini';
+          setLangMenuState(false);
+          if (selected !== currentLang) {
+            applyLanguage(selected, { notify: true, reloadChart: true });
+          }
+        });
+      });
+
+      /* --------------------------------------------------------------------------
+       * 11. SHARE LINK BUTTON (WEB SHARE API + EXEC-COMMAND CLIPBOARD FALLBACK)
+       * -------------------------------------------------------------------------- */
+      const shareBtn = document.getElementById('share-link-btn');
+
+      function copyUrlFallback(url) {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = url;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast(TRANSLATIONS[currentLang].toastCopied);
+        } catch (err) {
+          console.error('Copy fallback error:', err);
+        }
+      }
+
+      shareBtn?.addEventListener('click', async () => {
+        const shareUrl = window.location.href;
+        const shareTitle = TRANSLATIONS[currentLang].shareTitle;
+
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: shareTitle, url: shareUrl });
+            return;
+          } catch (err) {
+            // Fall back to clipboard copy
+          }
+        }
+        copyUrlFallback(shareUrl);
+      });
+
+      /* --------------------------------------------------------------------------
+       * 12. INITIALIZATION
+       * -------------------------------------------------------------------------- */
+      updateDirectionButtons();
+      updateRangeButtons();
+      currentTvLocale = TRANSLATIONS[currentLang].tvLocale;
+      applyLanguage(currentLang, { notify: false, reloadChart: false });
+      setInterval(updateMarketSessionPill, 60000);
+
+      window.addEventListener('load', () => {
+        initCleanGoldChart(currentTvLocale);
+      });
+    })();
+  </script>
+</body>
+</html>
