@@ -556,38 +556,47 @@ function calcBfxLot() {
 }
 </script>
 <!-- ========================================================= -->
-<!-- Bahdinan FX — Live Gold Indicator (Python 100% + TV Style) -->
+<!-- Bahdinan FX — Collapsible Live Gold Indicator (100% Exact) -->
 <!-- ========================================================= -->
-<section id="bfx-indicator-section" style="background:#0b0e14; padding:16px; font-family:system-ui,-apple-system,sans-serif; direction:rtl; color:#ffffff;">
-  <div style="max-width:500px; margin:0 auto; background:#141923; border:1.5px solid #d4af37; border-radius:18px; padding:16px; box-shadow:0 10px 28px rgba(0,0,0,0.5);">
+<section id="bfx-indicator-section" style="background:#0b0e14; padding:10px 16px; font-family:system-ui,-apple-system,sans-serif; direction:rtl; color:#ffffff;">
+  <div style="max-width:500px; margin:0 auto; background:#141923; border:1.5px solid #d4af37; border-radius:16px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,0.45);">
 
-    <!-- سەرێ کارتێ -->
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
-      <div>
-        <h2 style="color:#d4af37; margin:0; font-size:17px; font-weight:800; letter-spacing:0.3px;">Bahdinan FX — XAUUSD</h2>
-        <div id="bfx-live-price" style="font-size:12px; color:#94a3b8; margin-top:4px;">نرخێ زیندی: چاڤەڕێ بە...</div>
+    <!-- سەرێ گرتی وەک حاسیبەیا لۆت سایزی (کلیک بکە بۆ مەزنکرنێ) -->
+    <button id="bfx-toggle-btn" type="button" style="width:100%; background:transparent; border:none; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; color:#d4af37; font-family:inherit;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-size:17px;">📈</span>
+        <span style="font-size:16px; font-weight:800; color:#d4af37;">Bahdinan FX — XAUUSD</span>
       </div>
-      <div style="display:flex; align-items:center; gap:6px;">
-        <button id="bfx-refresh-btn" type="button" title="نویکرن" style="background:#1e293b; color:#d4af37; border:1px solid #334155; border-radius:10px; padding:5px 9px; font-size:12px; cursor:pointer;">🔄</button>
-        <span id="bfx-live-badge" style="font-size:11px; background:#25D36622; color:#25D366; padding:5px 10px; border-radius:20px; border:1px solid #25D366; font-weight:700; white-space:nowrap;">● LIVE M5</span>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:11px; background:#25D36622; color:#25D366; padding:3px 9px; border-radius:20px; border:1px solid #25D366; font-weight:700; white-space:nowrap;">● LIVE M5</span>
+        <span id="bfx-toggle-arrow" style="font-size:14px; color:#d4af37; transition:transform 0.25s ease; display:inline-block;">▼</span>
       </div>
+    </button>
+
+    <!-- ناڤەرۆکا ڤەکری (ل دەستپێکێ گرتی یە) -->
+    <div id="bfx-collapsible-body" style="display:none; padding:0 16px 16px 16px; border-top:1px solid #232c3d;">
+
+      <!-- نرخێ زیندی + دوگمەیا نویکرنێ -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin:12px 0;">
+        <div id="bfx-live-price" style="font-size:13px; color:#94a3b8;">نرخێ زیندی: چاڤەڕێ بە...</div>
+        <button id="bfx-refresh-btn" type="button" title="نویکرن" style="background:#1e293b; color:#d4af37; border:1px solid #334155; border-radius:10px; padding:5px 10px; font-size:12px; cursor:pointer;">🔄 نویکرن</button>
+      </div>
+
+      <!-- کارتا سیگنالا سەرەکی -->
+      <div id="bfx-main-signal" style="background:#0b0e14; border:1px solid #2d3748; border-radius:14px; padding:14px; margin-bottom:12px; text-align:center; color:#94a3b8; font-size:13px;">
+        داتا دهێنە خاندن...
+      </div>
+
+      <!-- چارتێ زێڕی و هێلا ترێندێ + Cloud + TP/SL -->
+      <div style="background:#070a0f; border:1px solid #1e293b; border-radius:12px; padding:6px; margin-bottom:12px; position:relative;">
+        <canvas id="bfx-gold-chart" style="width:100%; height:245px; display:block;"></canvas>
+      </div>
+
+      <!-- سیگنالێن بەرێ -->
+      <div style="font-size:13px; color:#d4af37; font-weight:700; margin-bottom:8px;">📜 دوماهیک سیگنالێن بەرێ</div>
+      <div id="bfx-history-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+
     </div>
-
-    <!-- کارتا سیگنالا سەرەکی -->
-    <div id="bfx-main-signal" style="background:#0b0e14; border:1px solid #2d3748; border-radius:14px; padding:14px; margin-bottom:12px; text-align:center; color:#94a3b8; font-size:13px;">
-      داتا دهێنە خاندن...
-    </div>
-
-    <!-- چارتێ زێڕی و هێلا ترێندێ + Cloud + TP/SL -->
-    <div style="background:#070a0f; border:1px solid #1e293b; border-radius:12px; padding:6px; margin-bottom:12px; position:relative;">
-      <canvas id="bfx-gold-chart" style="width:100%; height:245px; display:block;"></canvas>
-      <div id="bfx-last-update" style="font-size:10px; color:#64748b; text-align:left; padding:4px 4px 0 4px;" dir="ltr"></div>
-    </div>
-
-    <!-- سیگنالێن بەرێ -->
-    <div style="font-size:13px; color:#d4af37; font-weight:700; margin-bottom:8px;">📜 دوماهیک سیگنالێن بەرێ</div>
-    <div id="bfx-history-list" style="display:flex; flex-direction:column; gap:8px;"></div>
-
   </div>
 </section>
 
@@ -595,11 +604,6 @@ function calcBfxLot() {
 (function() {
   const TWELVE_API_KEY = "771ab3f008a94a42aa1024bed553cec2";
 
-  // =========================================================
-  // هەلبژارتنا سیستەمی:
-  // "PYTHON" = ١٠٠٪ وەک کۆدێ تە یێ Python (ATR 26, Mult 3, TP: 2.5 / 6 / 10, SL: 2 * ATR)
-  // "TV"     = ١٠٠٪ وەک ئیندیکەیتەرێ TradingView (ATR 25, Mult 3, TP: 1x / 2x / 3x, SL: 1.5x)
-  // =========================================================
   const ENGINE_MODE = "PYTHON";
 
   const CFG = ENGINE_MODE === "TV"
@@ -608,8 +612,27 @@ function calcBfxLot() {
 
   let lastRenderState = null;
   let isFetching = false;
+  let isOpen = false;
 
-  // گوهۆڕینا دەمژمێرێ ژ 24 سەعاتی بۆ AM / PM
+  const toggleBtn = document.getElementById('bfx-toggle-btn');
+  const toggleArrow = document.getElementById('bfx-toggle-arrow');
+  const collapsibleBody = document.getElementById('bfx-collapsible-body');
+
+  if (toggleBtn && collapsibleBody) {
+    toggleBtn.addEventListener('click', () => {
+      isOpen = !isOpen;
+      collapsibleBody.style.display = isOpen ? 'block' : 'none';
+      if (toggleArrow) toggleArrow.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      if (isOpen) {
+        if (lastRenderState) {
+          requestAnimationFrame(() => drawChart(lastRenderState));
+        } else {
+          runBaizIndicator();
+        }
+      }
+    });
+  }
+
   function formatToAMPM(dtStr) {
     if (!dtStr) return "";
     const timePart = dtStr.includes(' ') ? dtStr.split(' ')[1] : dtStr;
@@ -623,7 +646,6 @@ function calcBfxLot() {
     return `${hour}:${minute} ${period}`;
   }
 
-  // حیسابکرنا ATR ب شێوەیێ Wilder's RMA (وەک pandas_ta و TradingView)
   function calcATR(highs, lows, closes, period) {
     const n = closes.length;
     const tr = new Array(n).fill(0);
@@ -652,7 +674,6 @@ function calcBfxLot() {
     return atr;
   }
 
-  // حیسابکرنا هێلا سپی (EMA 200) بۆ چارتی
   function calcEMA(closes, period) {
     const n = closes.length;
     const ema = new Array(n).fill(NaN);
@@ -667,7 +688,6 @@ function calcBfxLot() {
     return ema;
   }
 
-  // چێکرنا TP و SL و پشکنینا گەهشتنا وان وەک لۆجیکا Python
   function evaluateSignal(sig, candles, endIdx) {
     let tp1Hit = false, tp2Hit = false, tp3Hit = false, slHit = false;
     let locked = true;
@@ -691,7 +711,6 @@ function calcBfxLot() {
     return { tp1Hit, tp2Hit, tp3Hit, slHit, isActive: locked };
   }
 
-  // کێشانا چارتی ب دیزاینا TradingView (مۆم + ترێند + Cloud + EMA200 + TP/SL)
   function drawChart(state) {
     if (!state) return;
     const { candles, upBand, dnBand, trend, ema200, signals, latest } = state;
@@ -748,7 +767,6 @@ function calcBfxLot() {
 
     ctx.clearRect(0, 0, w, h);
 
-    // هێلێن گریدێ و نرخێن لایێ ڕاستێ
     const gridSteps = 5;
     ctx.font = '10px system-ui, sans-serif';
     ctx.textAlign = 'left';
@@ -766,7 +784,6 @@ function calcBfxLot() {
       ctx.fillText(pVal.toFixed(2), chartW + 5, y + 3);
     }
 
-    // Cloud (ڕەنگێ سڤک د ناڤبەرا نرخ و هێلا ترێندێ دا)
     for (let i = start + 1; i < candles.length; i++) {
       const prevLine = trend[i - 1] === 1 ? upBand[i - 1] : dnBand[i - 1];
       const currLine = trend[i] === 1 ? upBand[i] : dnBand[i];
@@ -784,7 +801,6 @@ function calcBfxLot() {
       ctx.fill();
     }
 
-    // هێلا سپی (EMA 200)
     ctx.strokeStyle = 'rgba(255,255,255,0.65)';
     ctx.lineWidth = 1.3;
     ctx.beginPath();
@@ -798,7 +814,6 @@ function calcBfxLot() {
     }
     ctx.stroke();
 
-    // کێشانا مۆمان
     slice.forEach((c, idx) => {
       const x = idx * stepX + stepX / 2;
       const isUp = c.close >= c.open;
@@ -818,7 +833,6 @@ function calcBfxLot() {
       ctx.fillRect(x - bodyW / 2, bodyTop, bodyW, Math.max(1.5, bodyBot - bodyTop));
     });
 
-    // هێلا ترێندێ (کەسک و سۆر وەک TradingView)
     ctx.lineWidth = 2;
     for (let i = start + 1; i < candles.length; i++) {
       const prevLine = trend[i - 1] === 1 ? upBand[i - 1] : dnBand[i - 1];
@@ -832,17 +846,16 @@ function calcBfxLot() {
       ctx.stroke();
     }
 
-    // کێشانا هێلێن Entry و SL و TP1/2/3 بۆ دوماهیک سیگنال
     if (latest) {
       const sigStartIdx = Math.max(0, latest.index - start);
       const startX = sigStartIdx * stepX;
 
       const levels = [
-        { price: latest.sl,    color: '#ef4444', tag: 'SL' },
-        { price: latest.entry, color: '#d4af37', tag: latest.type === 'BUY' ? 'BUY' : 'SELL' },
-        { price: latest.tp1,   color: '#22c55e', tag: 'TP1' },
-        { price: latest.tp2,   color: '#06b6d4', tag: 'TP2' },
-        { price: latest.tp3,   color: '#eab308', tag: 'TP3' }
+        { price: latest.sl,    color: '#ef4444' },
+        { price: latest.entry, color: '#d4af37' },
+        { price: latest.tp1,   color: '#22c55e' },
+        { price: latest.tp2,   color: '#06b6d4' },
+        { price: latest.tp3,   color: '#eab308' }
       ];
 
       ctx.save();
@@ -858,7 +871,6 @@ function calcBfxLot() {
       });
       ctx.restore();
 
-      // نرخێن لایێ ڕاستێ بۆ SL و TP
       levels.forEach(lv => {
         const y = getY(lv.price);
         ctx.fillStyle = lv.color;
@@ -870,7 +882,6 @@ function calcBfxLot() {
       });
     }
 
-    // نیشانا BUY و SELL ل سەر چارتی
     signals.forEach(s => {
       if (s.index >= start && s.index < candles.length) {
         const x = (s.index - start) * stepX + stepX / 2;
@@ -884,7 +895,6 @@ function calcBfxLot() {
       }
     });
 
-    // هێلا نرخێ زیندی یێ نۆکە
     const liveP = candles[candles.length - 1].close;
     const liveY = getY(liveP);
     ctx.save();
@@ -922,7 +932,6 @@ function calcBfxLot() {
         throw new Error(data.message || 'API Error');
       }
 
-      // values[0] مۆما نۆکە یا ڤەکری یە، values[1] دوماهیک مۆما گرتی یە (وەک iloc[-2] د Python دا)
       const candles = data.values.slice().reverse().map(k => ({
         rawTime: k.datetime,
         time: formatToAMPM(k.datetime),
@@ -972,7 +981,6 @@ function calcBfxLot() {
           continue;
         }
 
-        // ڕێک وەک لۆجیکا Python:
         upBand[i] = (closes[i - 1] > upBand[i - 1])
           ? Math.max(upRaw[i], upBand[i - 1])
           : upRaw[i];
@@ -982,27 +990,24 @@ function calcBfxLot() {
           : dnRaw[i];
 
         if (closes[i] > dnBand[i - 1]) {
-          trend[i] = 1; // BUY
+          trend[i] = 1;
         } else if (closes[i] < upBand[i - 1]) {
-          trend[i] = -1; // SELL
+          trend[i] = -1;
         } else {
           trend[i] = trend[i - 1];
         }
 
-        // تۆمارکرنا سیگنالێ بتنێ ل سەر مۆمێن گرتی (هەتا n - 2، وەک trend[-2] د Python دا)
         if (i <= n - 2 && trend[i] !== trend[i - 1]) {
           const entry = closes[i];
           const isBuy = trend[i] === 1;
           let tp1, tp2, tp3, sl;
 
           if (CFG.fixedTP) {
-            // شێوازێ Python (100% Exact)
             tp1 = isBuy ? entry + CFG.fixedTP[0] : entry - CFG.fixedTP[0];
             tp2 = isBuy ? entry + CFG.fixedTP[1] : entry - CFG.fixedTP[1];
             tp3 = isBuy ? entry + CFG.fixedTP[2] : entry - CFG.fixedTP[2];
             sl  = isBuy ? entry - (CFG.slMult * atr[i]) : entry + (CFG.slMult * atr[i]);
           } else {
-            // شێوازێ TradingView (Mohamed Indicator 100% Exact)
             const unit = CFG.atrMult * atr[i];
             tp1 = isBuy ? entry + (CFG.tpMult[0] * unit) : entry - (CFG.tpMult[0] * unit);
             tp2 = isBuy ? entry + (CFG.tpMult[1] * unit) : entry - (CFG.tpMult[1] * unit);
@@ -1023,11 +1028,7 @@ function calcBfxLot() {
 
       const latest = signals.length > 0 ? signals[signals.length - 1] : null;
       lastRenderState = { candles, upBand, dnBand, trend, ema200, signals, latest };
-      drawChart(lastRenderState);
-
-      const nowStr = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-      const updEl = document.getElementById('bfx-last-update');
-      if (updEl) updEl.textContent = `Updated: ${nowStr} | Mode: ${ENGINE_MODE}`;
+      if (isOpen) drawChart(lastRenderState);
 
       if (!latest) {
         document.getElementById('bfx-main-signal').innerHTML = "چاڤەڕێی سیگنالا داهاتی یە...";
@@ -1037,12 +1038,9 @@ function calcBfxLot() {
       const isBuy = latest.type === 'BUY';
       const color = isBuy ? '#25D366' : '#ef4444';
       const icon = isBuy ? '🟢' : '🔴';
-      const typeKu = isBuy ? 'کرین (BUY)' : 'فروتن (SELL)';
+      const entryLabel = isBuy ? 'Buy' : 'Sell';
 
       const st = evaluateSignal(latest, candles, n - 1);
-      const pipsDiff = isBuy ? (livePrice - latest.entry) * 10 : (latest.entry - livePrice) * 10;
-      const pipsText = `${pipsDiff >= 0 ? '+' : ''}${pipsDiff.toFixed(0)} Pips`;
-      const pipsColor = pipsDiff >= 0 ? '#25D366' : '#ef4444';
 
       let statusLabel = 'چالاکە ●';
       let statusBg = '#25D36622';
@@ -1052,10 +1050,17 @@ function calcBfxLot() {
       else if (st.tp2Hit) { statusLabel = 'TP2 گەهشت ✅'; }
       else if (st.tp1Hit) { statusLabel = 'TP1 گەهشت ✅'; }
 
+      // چوارگۆشەیا کەسک دەمێ تیبەک دهێتە لێدان
+      const tpHitStyle = "background:#16a34a; border:1.5px solid #4ade80; color:#ffffff; box-shadow:0 0 12px rgba(34,197,94,0.45);";
+      const tp1Style = st.tp1Hit ? tpHitStyle : "background:#141923; border:1px solid #1e293b; color:#86efac;";
+      const tp2Style = st.tp2Hit ? tpHitStyle : "background:#141923; border:1px solid #1e293b; color:#67e8f9;";
+      const tp3Style = st.tp3Hit ? tpHitStyle : "background:#141923; border:1px solid #1e293b; color:#fde047;";
+
       document.getElementById('bfx-main-signal').innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:6px; flex-wrap:wrap;">
-          <div style="font-weight:800; font-size:14px; color:#ffffff;">
-            ${icon} GOLD ${typeKu} <span style="font-size:11px; color:#94a3b8; font-weight:500;" dir="ltr">(${latest.time})</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-weight:800; font-size:15px; color:#ffffff;">${icon} GOLD ${latest.type}</span>
+            <span style="font-size:14px; color:#e2e8f0; font-weight:700; background:#1e293b; padding:2px 8px; border-radius:6px;" dir="ltr">${latest.time}</span>
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
             <span style="background:${statusBg}; color:${statusColor}; padding:3px 9px; border-radius:8px; font-weight:700; font-size:11px;">${statusLabel}</span>
@@ -1065,34 +1070,32 @@ function calcBfxLot() {
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; font-size:13px;">
           <div style="background:#141923; border:1px solid #d4af37; border-radius:10px; padding:9px; color:#f8fafc;">
-            💰 خالا چوونێ (Entry)
+            <div style="font-weight:700;">💰 ${entryLabel}</div>
             <div style="font-size:15px; font-weight:800; margin-top:2px;" dir="ltr">${latest.entry.toFixed(2)}</div>
             <div style="font-size:11px; color:#94a3b8; margin-top:2px;" dir="ltr">Range: ${latest.entry.toFixed(2)} — ${latest.rLimit.toFixed(2)}</div>
           </div>
-          <div style="background:#141923; border:1px solid #ef4444; border-radius:10px; padding:9px; color:#fca5a5;">
-            🛑 ڕاوەستاندنا زیانێ (SL)
-            <div style="font-size:15px; font-weight:800; margin-top:2px;" dir="ltr">${latest.sl.toFixed(2)}</div>
-            <div style="font-size:11px; color:${pipsColor}; font-weight:700; margin-top:2px;" dir="ltr">${pipsText}</div>
+          <div style="background:#141923; border:1px solid #ef4444; border-radius:10px; padding:9px; color:#fca5a5; display:flex; flex-direction:column; justify-content:center;">
+            <div style="font-weight:700;">🛑 Stop</div>
+            <div style="font-size:15px; font-weight:800; margin-top:4px;" dir="ltr">${latest.sl.toFixed(2)}</div>
           </div>
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; font-size:12px;">
-          <div style="background:#141923; border:1px solid ${st.tp1Hit ? '#22c55e' : '#1e293b'}; border-radius:10px; padding:8px; color:#86efac;">
-            🎯 ئارمانجا 1 ${st.tp1Hit ? '✅' : ''}<br>
+          <div style="${tp1Style} border-radius:10px; padding:8px; transition:all 0.25s;">
+            🎯 TP1 ${st.tp1Hit ? '✅' : ''}<br>
             <b style="font-size:13px;" dir="ltr">${latest.tp1.toFixed(2)}</b>
           </div>
-          <div style="background:#141923; border:1px solid ${st.tp2Hit ? '#06b6d4' : '#1e293b'}; border-radius:10px; padding:8px; color:#67e8f9;">
-            🎯 ئارمانجا 2 ${st.tp2Hit ? '✅' : ''}<br>
+          <div style="${tp2Style} border-radius:10px; padding:8px; transition:all 0.25s;">
+            🎯 TP2 ${st.tp2Hit ? '✅' : ''}<br>
             <b style="font-size:13px;" dir="ltr">${latest.tp2.toFixed(2)}</b>
           </div>
-          <div style="background:#141923; border:1px solid ${st.tp3Hit ? '#eab308' : '#1e293b'}; border-radius:10px; padding:8px; color:#fde047;">
-            🎯 ئارمانجا 3 ${st.tp3Hit ? '🏆' : ''}<br>
+          <div style="${tp3Style} border-radius:10px; padding:8px; transition:all 0.25s;">
+            🎯 TP3 ${st.tp3Hit ? '🏆' : ''}<br>
             <b style="font-size:13px;" dir="ltr">${latest.tp3.toFixed(2)}</b>
           </div>
         </div>
       `;
 
-      // لیستا دوماهیک 4 سیگنالێن بەرێ دگەل ئەنجامێن وان
       const prevSignals = signals.slice(0, -1).reverse().slice(0, 4);
       document.getElementById('bfx-history-list').innerHTML = prevSignals.map((s, idx) => {
         const origIdx = signals.length - 2 - idx;
@@ -1113,7 +1116,7 @@ function calcBfxLot() {
               <span style="color:#94a3b8; font-size:11px;" dir="ltr">(${s.time})</span>
             </div>
             <div style="color:#cbd5e1;" dir="ltr">
-              Entry: <b>${s.entry.toFixed(2)}</b> | TP1: <b style="color:#25D366;">${s.tp1.toFixed(2)}</b>
+              ${s.type === 'BUY' ? 'Buy' : 'Sell'}: <b>${s.entry.toFixed(2)}</b> | TP1: <b style="color:#25D366;">${s.tp1.toFixed(2)}</b>
             </div>
             <div style="font-size:11px; min-width:46px; text-align:left;">${resTag}</div>
           </div>
@@ -1121,7 +1124,6 @@ function calcBfxLot() {
       }).join('');
 
     } catch (err) {
-      // ئەگەر بەرێ داتا هەبن، شاشێ خەراب نەکەت و بتنێ ئاگەهدارییا بچووک نیشان بدەت
       if (!lastRenderState) {
         document.getElementById('bfx-main-signal').innerHTML =
           "کێشەیەک د وەرگرتنا نرخێ زێڕی دا چێبوو، خولەکەکێ دی دێ خۆ نووکەتەڤە.";
@@ -1133,7 +1135,7 @@ function calcBfxLot() {
   }
 
   document.getElementById('bfx-refresh-btn')?.addEventListener('click', runBaizIndicator);
-  window.addEventListener('resize', () => drawChart(lastRenderState));
+  window.addEventListener('resize', () => { if (isOpen) drawChart(lastRenderState); });
 
   runBaizIndicator();
   setInterval(runBaizIndicator, 60000);
