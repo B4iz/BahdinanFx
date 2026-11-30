@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
-<head>
+  <head>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "67f242fa-ec98-49c0-a17c-4a03faee5b28",
+    });
+  });
+</script>
   <!-- Basic Meta Tags & Mobile-First Viewport -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
