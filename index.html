@@ -556,13 +556,13 @@ function calcBfxLot() {
 }
 </script>
 <!-- ========================================================= -->
-<!-- Bahdinan FX — VIP Server-Locked Gold Indicator (100% Safe) -->
+<!-- Bahdinan FX — VIP Server-Locked Gold Indicator (100% Fixed) -->
 <!-- ========================================================= -->
 <section id="bfx-indicator-section" style="background:#0b0e14; padding:10px 16px; font-family:system-ui,-apple-system,sans-serif; direction:rtl; color:#ffffff;">
   <div style="max-width:500px; margin:0 auto; background:#141923; border:1.5px solid #d4af37; border-radius:16px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,0.45);">
 
     <!-- سەرێ گرتی وەک حاسیبەیێ -->
-    <button id="bfx-toggle-btn" type="button" style="width:100%; background:transparent; border:none; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; color:#d4af37; font-family:inherit;">
+    <button id="bfx-toggle-btn" type="button" style="width:100%; background:transparent; border:none; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; color:#d4af37; font-family:inherit; -webkit-tap-highlight-color:transparent;">
       <div style="display:flex; align-items:center; gap:8px;">
         <span style="font-size:17px;">📈</span>
         <span style="font-size:16px; font-weight:800; color:#d4af37;">Bahdinan FX — XAUUSD</span>
@@ -595,7 +595,7 @@ function calcBfxLot() {
         </a>
       </div>
 
-      <!-- ناڤەرۆکا سیگنالان (بتنێ پشتی پاسۆردێ دروست ڤەدبیت) -->
+      <!-- ناڤەرۆکا سیگنالان -->
       <div id="bfx-content-area" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin:12px 0;">
           <div id="bfx-live-price" style="font-size:13px; color:#94a3b8;">نرخێ زیندی: چاڤەڕێ بە...</div>
@@ -623,16 +623,24 @@ function calcBfxLot() {
 
 <script>
 (function() {
-  // لینکێ سێرڤەرێ خۆ یێ Cloudflare Workers ل ڤێرێ دانێ:
-  const WORKER_URL = "const WORKER_URL = "https://bfx-vip.b-zakho200.workers.dev";";
-
+  const WORKER_URL = "https://bfx-vip.b-zakho200.workers.dev";
   const CFG = { atrPeriod: 26, atrMult: 3.0, slMult: 2.0, fixedTP: [3.0, 7.0, 12.0], rangeOffset: 5.0 };
   const STORAGE_KEY = "bfx_vip_pass_v1";
+
+  function safeGet(key) {
+    try { return localStorage.getItem(key) || ""; } catch (e) { return ""; }
+  }
+  function safeSet(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+  function safeRemove(key) {
+    try { localStorage.removeItem(key); } catch (e) {}
+  }
 
   let lastRenderState = null;
   let isFetching = false;
   let isOpen = false;
-  let activePassword = localStorage.getItem(STORAGE_KEY) || "";
+  let activePassword = safeGet(STORAGE_KEY);
   let refreshTimer = null;
 
   const toggleBtn = document.getElementById('bfx-toggle-btn');
@@ -643,29 +651,31 @@ function calcBfxLot() {
   const passInput = document.getElementById('bfx-pass-input');
   const unlockBtn = document.getElementById('bfx-unlock-btn');
   const passError = document.getElementById('bfx-pass-error');
+  const refreshBtn = document.getElementById('bfx-refresh-btn');
+  const logoutBtn = document.getElementById('bfx-logout-btn');
 
   function showLock(errMsg) {
     activePassword = "";
-    localStorage.removeItem(STORAGE_KEY);
+    safeRemove(STORAGE_KEY);
     if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
-    lockScreen.style.display = 'block';
-    contentArea.style.display = 'none';
-    passError.textContent = errMsg || "";
+    if (lockScreen) lockScreen.style.display = 'block';
+    if (contentArea) contentArea.style.display = 'none';
+    if (passError) passError.textContent = errMsg || "";
   }
 
   function showContent() {
-    lockScreen.style.display = 'none';
-    contentArea.style.display = 'block';
-    passError.textContent = "";
+    if (lockScreen) lockScreen.style.display = 'none';
+    if (contentArea) contentArea.style.display = 'block';
+    if (passError) passError.textContent = "";
     if (!refreshTimer) {
-      refreshTimer = setInterval(() => {
-        if (activePassword && isOpen) runBaizIndicator();
+      refreshTimer = setInterval(function() {
+        if (activePassword && isOpen) runBaizIndicator(false);
       }, 60000);
     }
   }
 
   if (toggleBtn && collapsibleBody) {
-    toggleBtn.addEventListener('click', () => {
+    toggleBtn.addEventListener('click', function() {
       isOpen = !isOpen;
       collapsibleBody.style.display = isOpen ? 'block' : 'none';
       if (toggleArrow) toggleArrow.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
@@ -673,8 +683,11 @@ function calcBfxLot() {
       if (isOpen) {
         if (activePassword) {
           showContent();
-          if (lastRenderState) requestAnimationFrame(() => drawChart(lastRenderState));
-          else runBaizIndicator();
+          if (lastRenderState) {
+            requestAnimationFrame(function() { drawChart(lastRenderState); });
+          } else {
+            runBaizIndicator(false);
+          }
         } else {
           showLock("");
         }
@@ -683,33 +696,47 @@ function calcBfxLot() {
   }
 
   async function tryUnlock() {
-    const val = (passInput.value || "").trim();
+    const val = (passInput ? passInput.value : "").trim();
     if (!val) {
-      passError.textContent = "تکایە پاسۆردی بنڤیسە!";
+      if (passError) passError.textContent = "تکایە پاسۆردی بنڤیسە!";
       return;
     }
-    unlockBtn.disabled = true;
-    unlockBtn.textContent = "چاڤەڕێ بە...";
-    passError.textContent = "";
+    if (unlockBtn) {
+      unlockBtn.disabled = true;
+      unlockBtn.textContent = "چاڤەڕێ بە...";
+    }
+    if (passError) passError.textContent = "";
 
     activePassword = val;
     const ok = await runBaizIndicator(true);
-    unlockBtn.disabled = false;
-    unlockBtn.textContent = "🔓 ڤەکرنا سیگنالان";
+
+    if (unlockBtn) {
+      unlockBtn.disabled = false;
+      unlockBtn.textContent = "🔓 ڤەکرنا سیگنالان";
+    }
 
     if (ok) {
-      localStorage.setItem(STORAGE_KEY, val);
-      passInput.value = "";
+      safeSet(STORAGE_KEY, val);
+      if (passInput) passInput.value = "";
     }
   }
 
-  unlockBtn?.addEventListener('click', tryUnlock);
-  passInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlock(); });
-  document.getElementById('bfx-logout-btn')?.addEventListener('click', () => showLock(""));
+  if (unlockBtn) unlockBtn.addEventListener('click', tryUnlock);
+  if (passInput) {
+    passInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') tryUnlock();
+    });
+  }
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', function() { showLock(""); });
+  }
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', function() { runBaizIndicator(false); });
+  }
 
   function formatToAMPM(dtStr) {
     if (!dtStr) return "";
-    const timePart = dtStr.includes(' ') ? dtStr.split(' ')[1] : dtStr;
+    const timePart = dtStr.indexOf(' ') !== -1 ? dtStr.split(' ')[1] : dtStr;
     const parts = timePart.split(':');
     let hour = parseInt(parts[0], 10);
     const minute = parts[1] || "00";
@@ -717,7 +744,7 @@ function calcBfxLot() {
     const period = hour >= 12 ? "PM" : "AM";
     hour = hour % 12;
     if (hour === 0) hour = 12;
-    return `${hour}:${minute} ${period}`;
+    return hour + ":" + minute + " " + period;
   }
 
   function calcATR(highs, lows, closes, period) {
@@ -767,12 +794,18 @@ function calcBfxLot() {
         if (c.high >= sig.sl) { slHit = true;  locked = false; break; }
       }
     }
-    return { tp1Hit, tp2Hit, tp3Hit, slHit, isActive: locked };
+    return { tp1Hit: tp1Hit, tp2Hit: tp2Hit, tp3Hit: tp3Hit, slHit: slHit, isActive: locked };
   }
 
   function drawChart(state) {
     if (!state) return;
-    const { candles, upBand, dnBand, trend, ema200, signals, latest } = state;
+    const candles = state.candles;
+    const upBand = state.upBand;
+    const dnBand = state.dnBand;
+    const trend = state.trend;
+    const ema200 = state.ema200;
+    const signals = state.signals;
+    const latest = state.latest;
     const canvas = document.getElementById('bfx-gold-chart');
     if (!canvas) return;
 
@@ -809,7 +842,7 @@ function calcBfxLot() {
     const pad = (maxP - minP) * 0.1 || 1;
     minP -= pad; maxP += pad;
 
-    const getY = p => topPad + usableH - ((p - minP) / (maxP - minP)) * usableH;
+    function getY(p) { return topPad + usableH - ((p - minP) / (maxP - minP)) * usableH; }
     const stepX = chartW / slice.length;
 
     ctx.clearRect(0, 0, w, h);
@@ -852,7 +885,7 @@ function calcBfxLot() {
     }
     ctx.stroke();
 
-    slice.forEach((c, idx) => {
+    slice.forEach(function(c, idx) {
       const x = idx * stepX + stepX / 2;
       const col = c.close >= c.open ? '#089981' : '#f23645';
       ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1;
@@ -885,14 +918,14 @@ function calcBfxLot() {
         { price: latest.tp3,   color: '#eab308' }
       ];
       ctx.save(); ctx.setLineDash([4, 3]);
-      levels.forEach(lv => {
+      levels.forEach(function(lv) {
         const y = getY(lv.price);
         ctx.strokeStyle = lv.color; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(startX, y); ctx.lineTo(chartW, y); ctx.stroke();
       });
       ctx.restore();
 
-      levels.forEach(lv => {
+      levels.forEach(function(lv) {
         const y = getY(lv.price);
         ctx.fillStyle = lv.color;
         ctx.fillRect(chartW + 2, y - 7, rightAxisW - 4, 14);
@@ -903,7 +936,7 @@ function calcBfxLot() {
       });
     }
 
-    signals.forEach(s => {
+    signals.forEach(function(s) {
       if (s.index >= start && s.index < candles.length) {
         const x = (s.index - start) * stepX + stepX / 2;
         const isBuy = s.type === 'BUY';
@@ -930,12 +963,11 @@ function calcBfxLot() {
     ctx.fillText(liveP.toFixed(2), chartW + rightAxisW / 2, liveY + 3.5);
   }
 
-  async function runBaizIndicator(fromUnlock = false) {
+  async function runBaizIndicator(fromUnlock) {
     if (isFetching || !activePassword) return false;
     isFetching = true;
 
-    const btn = document.getElementById('bfx-refresh-btn');
-    if (btn) btn.style.opacity = '0.5';
+    if (refreshBtn) refreshBtn.style.opacity = '0.5';
 
     try {
       const res = await fetch(WORKER_URL, {
@@ -953,23 +985,27 @@ function calcBfxLot() {
 
       showContent();
 
-      const candles = data.values.slice().reverse().map(k => ({
-        rawTime: k.datetime,
-        time: formatToAMPM(k.datetime),
-        open: parseFloat(k.open),
-        high: parseFloat(k.high),
-        low: parseFloat(k.low),
-        close: parseFloat(k.close)
-      }));
+      const candles = data.values.slice().reverse().map(function(k) {
+        return {
+          rawTime: k.datetime,
+          time: formatToAMPM(k.datetime),
+          open: parseFloat(k.open),
+          high: parseFloat(k.high),
+          low: parseFloat(k.low),
+          close: parseFloat(k.close)
+        };
+      });
 
       const n = candles.length;
-      const highs = candles.map(c => c.high);
-      const lows = candles.map(c => c.low);
-      const closes = candles.map(c => c.close);
+      const highs = candles.map(function(c) { return c.high; });
+      const lows = candles.map(function(c) { return c.low; });
+      const closes = candles.map(function(c) { return c.close; });
       const livePrice = closes[n - 1];
 
-      document.getElementById('bfx-live-price').innerHTML =
-        `نرخێ زیندی: <b style="color:#ffffff;" dir="ltr">${livePrice.toFixed(2)}</b>`;
+      const livePriceEl = document.getElementById('bfx-live-price');
+      if (livePriceEl) {
+        livePriceEl.innerHTML = 'نرخێ زیندی: <b style="color:#ffffff;" dir="ltr">' + livePrice.toFixed(2) + '</b>';
+      }
 
       const atr = calcATR(highs, lows, closes, CFG.atrPeriod);
       const ema200 = calcEMA(closes, 200);
@@ -1010,7 +1046,7 @@ function calcBfxLot() {
           signals.push({
             index: i,
             type: isBuy ? 'BUY' : 'SELL',
-            entry,
+            entry: entry,
             rLimit: isBuy ? entry - CFG.rangeOffset : entry + CFG.rangeOffset,
             tp1: isBuy ? entry + CFG.fixedTP[0] : entry - CFG.fixedTP[0],
             tp2: isBuy ? entry + CFG.fixedTP[1] : entry - CFG.fixedTP[1],
@@ -1022,11 +1058,12 @@ function calcBfxLot() {
       }
 
       const latest = signals.length > 0 ? signals[signals.length - 1] : null;
-      lastRenderState = { candles, upBand, dnBand, trend, ema200, signals, latest };
-      requestAnimationFrame(() => drawChart(lastRenderState));
+      lastRenderState = { candles: candles, upBand: upBand, dnBand: dnBand, trend: trend, ema200: ema200, signals: signals, latest: latest };
+      requestAnimationFrame(function() { drawChart(lastRenderState); });
 
+      const mainSigEl = document.getElementById('bfx-main-signal');
       if (!latest) {
-        document.getElementById('bfx-main-signal').innerHTML = "چاڤەڕێی سیگنالا داهاتی یە...";
+        if (mainSigEl) mainSigEl.innerHTML = "چاڤەڕێی سیگنالا داهاتی یە...";
         return true;
       }
 
@@ -1047,91 +1084,80 @@ function calcBfxLot() {
       const tp2Style = st.tp2Hit ? tpHitStyle : "background:#141923; border:1px solid #1e293b; color:#67e8f9;";
       const tp3Style = st.tp3Hit ? tpHitStyle : "background:#141923; border:1px solid #1e293b; color:#fde047;";
 
-      document.getElementById('bfx-main-signal').innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:6px; flex-wrap:wrap;">
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span style="font-weight:800; font-size:15px; color:#ffffff;">${icon} GOLD ${latest.type}</span>
-            <span style="font-size:14px; color:#e2e8f0; font-weight:700; background:#1e293b; padding:2px 8px; border-radius:6px;" dir="ltr">${latest.time}</span>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <span style="background:${statusBg}; color:${statusColor}; padding:3px 9px; border-radius:8px; font-weight:700; font-size:11px;">${statusLabel}</span>
-            <span style="background:${color}; color:#ffffff; padding:3px 10px; border-radius:8px; font-weight:800; font-size:12px;">${latest.type}</span>
-          </div>
-        </div>
+      if (mainSigEl) {
+        mainSigEl.innerHTML =
+          '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:6px; flex-wrap:wrap;">' +
+            '<div style="display:flex; align-items:center; gap:8px;">' +
+              '<span style="font-weight:800; font-size:15px; color:#ffffff;">' + icon + ' GOLD ' + latest.type + '</span>' +
+              '<span style="font-size:14px; color:#e2e8f0; font-weight:700; background:#1e293b; padding:2px 8px; border-radius:6px;" dir="ltr">' + latest.time + '</span>' +
+            '</div>' +
+            '<div style="display:flex; align-items:center; gap:6px;">' +
+              '<span style="background:' + statusBg + '; color:' + statusColor + '; padding:3px 9px; border-radius:8px; font-weight:700; font-size:11px;">' + statusLabel + '</span>' +
+              '<span style="background:' + color + '; color:#ffffff; padding:3px 10px; border-radius:8px; font-weight:800; font-size:12px;">' + latest.type + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; font-size:13px;">' +
+            '<div style="background:#141923; border:1px solid #d4af37; border-radius:10px; padding:9px; color:#f8fafc;">' +
+              '<div style="font-weight:700;">💰 ' + entryLabel + '</div>' +
+              '<div style="font-size:15px; font-weight:800; margin-top:2px;" dir="ltr">' + latest.entry.toFixed(2) + '</div>' +
+              '<div style="font-size:11px; color:#94a3b8; margin-top:2px;" dir="ltr">Range: ' + latest.entry.toFixed(2) + ' — ' + latest.rLimit.toFixed(2) + '</div>' +
+            '</div>' +
+            '<div style="background:#141923; border:1px solid #ef4444; border-radius:10px; padding:9px; color:#fca5a5; display:flex; flex-direction:column; justify-content:center;">' +
+              '<div style="font-weight:700;">🛑 Stop</div>' +
+              '<div style="font-size:15px; font-weight:800; margin-top:4px;" dir="ltr">' + latest.sl.toFixed(2) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; font-size:12px;">' +
+            '<div style="' + tp1Style + ' border-radius:10px; padding:8px; transition:all 0.25s;">🎯 TP1 ' + (st.tp1Hit ? '✅' : '') + '<br><b style="font-size:13px;" dir="ltr">' + latest.tp1.toFixed(2) + '</b></div>' +
+            '<div style="' + tp2Style + ' border-radius:10px; padding:8px; transition:all 0.25s;">🎯 TP2 ' + (st.tp2Hit ? '✅' : '') + '<br><b style="font-size:13px;" dir="ltr">' + latest.tp2.toFixed(2) + '</b></div>' +
+            '<div style="' + tp3Style + ' border-radius:10px; padding:8px; transition:all 0.25s;">🎯 TP3 ' + (st.tp3Hit ? '🏆' : '') + '<br><b style="font-size:13px;" dir="ltr">' + latest.tp3.toFixed(2) + '</b></div>' +
+          '</div>';
+      }
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; font-size:13px;">
-          <div style="background:#141923; border:1px solid #d4af37; border-radius:10px; padding:9px; color:#f8fafc;">
-            <div style="font-weight:700;">💰 ${entryLabel}</div>
-            <div style="font-size:15px; font-weight:800; margin-top:2px;" dir="ltr">${latest.entry.toFixed(2)}</div>
-            <div style="font-size:11px; color:#94a3b8; margin-top:2px;" dir="ltr">Range: ${latest.entry.toFixed(2)} — ${latest.rLimit.toFixed(2)}</div>
-          </div>
-          <div style="background:#141923; border:1px solid #ef4444; border-radius:10px; padding:9px; color:#fca5a5; display:flex; flex-direction:column; justify-content:center;">
-            <div style="font-weight:700;">🛑 Stop</div>
-            <div style="font-size:15px; font-weight:800; margin-top:4px;" dir="ltr">${latest.sl.toFixed(2)}</div>
-          </div>
-        </div>
+      const histEl = document.getElementById('bfx-history-list');
+      if (histEl) {
+        const prevSignals = signals.slice(0, -1).reverse().slice(0, 4);
+        histEl.innerHTML = prevSignals.map(function(s, idx) {
+          const origIdx = signals.length - 2 - idx;
+          const nextSigIdx = (origIdx + 1 < signals.length) ? signals[origIdx + 1].index : n - 1;
+          const hSt = evaluateSignal(s, candles, nextSigIdx);
+          const c = s.type === 'BUY' ? '#25D366' : '#ef4444';
 
-        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; font-size:12px;">
-          <div style="${tp1Style} border-radius:10px; padding:8px; transition:all 0.25s;">
-            🎯 TP1 ${st.tp1Hit ? '✅' : ''}<br>
-            <b style="font-size:13px;" dir="ltr">${latest.tp1.toFixed(2)}</b>
-          </div>
-          <div style="${tp2Style} border-radius:10px; padding:8px; transition:all 0.25s;">
-            🎯 TP2 ${st.tp2Hit ? '✅' : ''}<br>
-            <b style="font-size:13px;" dir="ltr">${latest.tp2.toFixed(2)}</b>
-          </div>
-          <div style="${tp3Style} border-radius:10px; padding:8px; transition:all 0.25s;">
-            🎯 TP3 ${st.tp3Hit ? '🏆' : ''}<br>
-            <b style="font-size:13px;" dir="ltr">${latest.tp3.toFixed(2)}</b>
-          </div>
-        </div>
-      `;
+          let resTag = '';
+          if (hSt.tp3Hit) resTag = '<span style="color:#facc15; font-weight:700;">TP3 🏆</span>';
+          else if (hSt.tp2Hit) resTag = '<span style="color:#67e8f9; font-weight:700;">TP2 ✅</span>';
+          else if (hSt.tp1Hit) resTag = '<span style="color:#25D366; font-weight:700;">TP1 ✅</span>';
+          else if (hSt.slHit) resTag = '<span style="color:#94a3b8;">داخستی</span>';
 
-      const prevSignals = signals.slice(0, -1).reverse().slice(0, 4);
-      document.getElementById('bfx-history-list').innerHTML = prevSignals.map((s, idx) => {
-        const origIdx = signals.length - 2 - idx;
-        const nextSigIdx = (origIdx + 1 < signals.length) ? signals[origIdx + 1].index : n - 1;
-        const hSt = evaluateSignal(s, candles, nextSigIdx);
-        const c = s.type === 'BUY' ? '#25D366' : '#ef4444';
-
-        let resTag = '';
-        if (hSt.tp3Hit) resTag = '<span style="color:#facc15; font-weight:700;">TP3 🏆</span>';
-        else if (hSt.tp2Hit) resTag = '<span style="color:#67e8f9; font-weight:700;">TP2 ✅</span>';
-        else if (hSt.tp1Hit) resTag = '<span style="color:#25D366; font-weight:700;">TP1 ✅</span>';
-        else if (hSt.slHit) resTag = '<span style="color:#94a3b8;">داخستی</span>';
-
-        return `
-          <div style="background:#0b0e14; border:1px solid #1e293b; border-right:3px solid ${c}; border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:12px;">
-            <div>
-              <b style="color:${c};">${s.type}</b>
-              <span style="color:#94a3b8; font-size:11px;" dir="ltr">(${s.time})</span>
-            </div>
-            <div style="color:#cbd5e1;" dir="ltr">
-              ${s.type === 'BUY' ? 'Buy' : 'Sell'}: <b>${s.entry.toFixed(2)}</b> | TP1: <b style="color:#25D366;">${s.tp1.toFixed(2)}</b>
-            </div>
-            <div style="font-size:11px; min-width:46px; text-align:left;">${resTag}</div>
-          </div>
-        `;
-      }).join('');
+          return (
+            '<div style="background:#0b0e14; border:1px solid #1e293b; border-right:3px solid ' + c + '; border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:12px;">' +
+              '<div><b style="color:' + c + ';">' + s.type + '</b> <span style="color:#94a3b8; font-size:11px;" dir="ltr">(' + s.time + ')</span></div>' +
+              '<div style="color:#cbd5e1;" dir="ltr">' + (s.type === 'BUY' ? 'Buy' : 'Sell') + ': <b>' + s.entry.toFixed(2) + '</b> | TP1: <b style="color:#25D366;">' + s.tp1.toFixed(2) + '</b></div>' +
+              '<div style="font-size:11px; min-width:46px; text-align:left;">' + resTag + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
 
       return true;
     } catch (err) {
-      if (fromUnlock) passError.textContent = "کێشەیەک د پەیوەندیا سێرڤەری دا هەیە!";
+      if (fromUnlock && passError) passError.textContent = "کێشەیەک د پەیوەندیا سێرڤەری دا هەیە!";
       else if (!lastRenderState) {
-        document.getElementById('bfx-main-signal').innerHTML = "کێشەیەک د وەرگرتنا نرخێ زێڕی دا چێبوو.";
+        const m = document.getElementById('bfx-main-signal');
+        if (m) m.innerHTML = "کێشەیەک د وەرگرتنا نرخێ زێڕی دا چێبوو.";
       }
       return false;
     } finally {
       isFetching = false;
-      if (btn) btn.style.opacity = '1';
+      if (refreshBtn) refreshBtn.style.opacity = '1';
     }
   }
 
-  document.getElementById('bfx-refresh-btn')?.addEventListener('click', () => runBaizIndicator(false));
-  window.addEventListener('resize', () => { if (isOpen && activePassword) drawChart(lastRenderState); });
+  window.addEventListener('resize', function() {
+    if (isOpen && activePassword) drawChart(lastRenderState);
+  });
 })();
 </script>
-
     <!-- ================= 4. GOLD NEWS SECTION ================= -->
     <section class="w-full max-w-full overflow-hidden bg-card border border-borderline rounded-2xl p-3 shadow-luxury">
       <!-- Header: Title + 12 / 2026 Pill -->
