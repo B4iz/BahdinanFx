@@ -556,7 +556,7 @@ function calcBfxLot() {
 }
 </script>
 <!-- ========================================================= -->
-<!-- Bahdinan FX — Live Gold Indicator (100% Real XAU/USD)     -->
+<!-- Bahdinan FX — Live Gold Indicator (100% Exact + AM/PM)    -->
 <!-- ========================================================= -->
 <section id="bfx-indicator-section" style="background:#0b0e14; padding:16px; font-family:sans-serif; direction:rtl; color:#ffffff;">
   <div style="max-width:480px; margin:0 auto; background:#141923; border:1.5px solid #d4af37; border-radius:18px; padding:18px; box-shadow:0 8px 24px rgba(0,0,0,0.45);">
@@ -591,11 +591,25 @@ function calcBfxLot() {
 (function() {
   const TWELVE_API_KEY = "771ab3f008a94a42aa1024bed553cec2";
 
-  // هەمان سێتینگا TradingView (Sensitivity: 3, Smoothing: 25, TP: 1/2/3, SL: 1.5)
+  // سێتینگا ئیندیکەیتەری (Sensitivity: 3, Smoothing: 25, TP: 1/2/3, SL: 1.5)
   const ATR_PERIOD = 25;
   const ATR_MULTIPLIER = 3.0;
   const SL_MULTIPLIER = 1.5;
   const TP_MULT = [1.0, 2.0, 3.0];
+
+  // گوهۆڕینا دەمژمێرێ ژ 24 سەعاتی بۆ AM / PM
+  function formatToAMPM(dtStr) {
+    if (!dtStr) return "";
+    const timePart = dtStr.includes(' ') ? dtStr.split(' ')[1] : dtStr;
+    const parts = timePart.split(':');
+    let hour = parseInt(parts[0], 10);
+    const minute = parts[1] || "00";
+    if (isNaN(hour)) return dtStr;
+    const period = hour >= 12 ? "PM" : "AM";
+    hour = hour % 12;
+    if (hour === 0) hour = 12;
+    return `${hour}:${minute} ${period}`;
+  }
 
   // حیسابکرنا ATR ب شێوەیێ Wilder's Smoothing
   function calcATR(highs, lows, closes, period) {
@@ -713,9 +727,8 @@ function calcBfxLot() {
         throw new Error(data.message || 'Data Error');
       }
 
-      // TwelveData ژ نووترینێ بۆ کەڤنترینێ دهنێریت، لەوما دزڤڕینین (reverse)
       const candles = data.values.slice().reverse().map(k => ({
-        time: k.datetime.includes(' ') ? k.datetime.split(' ')[1].slice(0, 5) : k.datetime,
+        time: formatToAMPM(k.datetime),
         open: parseFloat(k.open),
         high: parseFloat(k.high),
         low: parseFloat(k.low),
@@ -790,7 +803,6 @@ function calcBfxLot() {
       const color = isBuy ? '#25D366' : '#ef4444';
       const icon = isBuy ? '🟢' : '🔴';
 
-      // پشکنینا TP1, TP2, TP3 و SL
       let tp1Hit = false, tp2Hit = false, tp3Hit = false, slHit = false;
       for (let j = latest.index + 1; j < candles.length; j++) {
         if (slHit || tp3Hit) break;
@@ -828,7 +840,6 @@ function calcBfxLot() {
         </div>
       `;
 
-      // سیگنالێن بەرێ (دوماهیک ٣ سیگنالان)
       const prevSignals = signals.slice(0, -1).reverse().slice(0, 3);
       document.getElementById('bfx-history-list').innerHTML = prevSignals.map(s => {
         const c = s.type === 'BUY' ? '#25D366' : '#ef4444';
@@ -846,9 +857,10 @@ function calcBfxLot() {
   }
 
   runBaizIndicator();
-  setInterval(runBaizIndicator, 60000); // هەر خولەکەکێ خۆ نووکەتەڤە دا کرێدیتێ ڕۆژانە (800) زوو نەقەتیێت
+  setInterval(runBaizIndicator, 60000);
 })();
 </script>
+
 
 
     <!-- ================= 4. GOLD NEWS SECTION ================= -->
