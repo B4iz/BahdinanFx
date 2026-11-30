@@ -556,16 +556,16 @@ function calcBfxLot() {
 }
 </script>
 <!-- ========================================================= -->
-<!-- Bahdinan FX — Collapsible Live Gold Indicator (100% Exact) -->
+<!-- Bahdinan FX — VIP Server-Locked Gold Indicator (100% Safe) -->
 <!-- ========================================================= -->
 <section id="bfx-indicator-section" style="background:#0b0e14; padding:10px 16px; font-family:system-ui,-apple-system,sans-serif; direction:rtl; color:#ffffff;">
   <div style="max-width:500px; margin:0 auto; background:#141923; border:1.5px solid #d4af37; border-radius:16px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,0.45);">
 
-    <!-- سەرێ گرتی وەک حاسیبەیا لۆت سایزی (کلیک بکە بۆ مەزنکرنێ) -->
+    <!-- سەرێ گرتی وەک حاسیبەیێ -->
     <button id="bfx-toggle-btn" type="button" style="width:100%; background:transparent; border:none; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; color:#d4af37; font-family:inherit;">
       <div style="display:flex; align-items:center; gap:8px;">
         <span style="font-size:17px;">📈</span>
-        <span style="font-size:16px; font-weight:800; color:#d4af37;">Bahdinan FX — Signal </span>
+        <span style="font-size:16px; font-weight:800; color:#d4af37;">Bahdinan FX — XAUUSD</span>
       </div>
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="font-size:11px; background:#25D36622; color:#25D366; padding:3px 9px; border-radius:20px; border:1px solid #25D366; font-weight:700; white-space:nowrap;">● LIVE M5</span>
@@ -573,28 +573,49 @@ function calcBfxLot() {
       </div>
     </button>
 
-    <!-- ناڤەرۆکا ڤەکری (ل دەستپێکێ گرتی یە) -->
+    <!-- ناڤەرۆکا ڤەکری -->
     <div id="bfx-collapsible-body" style="display:none; padding:0 16px 16px 16px; border-top:1px solid #232c3d;">
 
-      <!-- نرخێ زیندی + دوگمەیا نویکرنێ -->
-      <div style="display:flex; justify-content:space-between; align-items:center; margin:12px 0;">
-        <div id="bfx-live-price" style="font-size:13px; color:#94a3b8;">نرخێ زیندی: چاڤەڕێ بە...</div>
-        <button id="bfx-refresh-btn" type="button" title="نویکرن" style="background:#1e293b; color:#d4af37; border:1px solid #334155; border-radius:10px; padding:5px 10px; font-size:12px; cursor:pointer;">🔄 نویکرن</button>
+      <!-- شاشەیا قفڵێ پاسۆردی (VIP Lock Screen) -->
+      <div id="bfx-lock-screen" style="padding:20px 8px; text-align:center;">
+        <div style="font-size:34px; margin-bottom:8px;">🔒</div>
+        <div style="font-size:16px; font-weight:800; color:#d4af37; margin-bottom:6px;">بەشێ تایبەت یێ سیگنالان (VIP)</div>
+        <div style="font-size:12px; color:#94a3b8; margin-bottom:14px;">بۆ دیتنا سیگنالێن زیندی یێن زێڕی پاسۆردێ خۆ بنڤیسە</div>
+
+        <input id="bfx-pass-input" type="password" placeholder="پاسۆردێ VIP بنڤیسە..." style="width:100%; box-sizing:border-box; background:#0b0e14; border:1px solid #334155; border-radius:10px; padding:12px; color:#ffffff; font-size:14px; text-align:center; outline:none; margin-bottom:10px;" />
+
+        <button id="bfx-unlock-btn" type="button" style="width:100%; background:#d4af37; color:#0b0e14; border:none; border-radius:10px; padding:12px; font-size:14px; font-weight:800; cursor:pointer; margin-bottom:8px;">
+          🔓 ڤەکرنا سیگنالان
+        </button>
+
+        <div id="bfx-pass-error" style="font-size:12px; color:#ef4444; min-height:18px; margin-bottom:10px; font-weight:700;"></div>
+
+        <a href="https://t.me/BahdinanFX" target="_blank" rel="noopener" style="display:inline-block; font-size:12px; color:#38bdf8; text-decoration:none; background:#0b0e14; border:1px solid #1e293b; padding:8px 14px; border-radius:10px;">
+          📩 پاسۆرد نینە؟ پەیوەندیێ ب تیلیگرامێ بکە
+        </a>
       </div>
 
-      <!-- کارتا سیگنالا سەرەکی -->
-      <div id="bfx-main-signal" style="background:#0b0e14; border:1px solid #2d3748; border-radius:14px; padding:14px; margin-bottom:12px; text-align:center; color:#94a3b8; font-size:13px;">
-        داتا دهێنە خاندن...
-      </div>
+      <!-- ناڤەرۆکا سیگنالان (بتنێ پشتی پاسۆردێ دروست ڤەدبیت) -->
+      <div id="bfx-content-area" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin:12px 0;">
+          <div id="bfx-live-price" style="font-size:13px; color:#94a3b8;">نرخێ زیندی: چاڤەڕێ بە...</div>
+          <div style="display:flex; gap:6px;">
+            <button id="bfx-refresh-btn" type="button" title="نویکرن" style="background:#1e293b; color:#d4af37; border:1px solid #334155; border-radius:10px; padding:5px 10px; font-size:12px; cursor:pointer;">🔄 نویکرن</button>
+            <button id="bfx-logout-btn" type="button" title="قفڵکرن" style="background:#1e293b; color:#94a3b8; border:1px solid #334155; border-radius:10px; padding:5px 9px; font-size:12px; cursor:pointer;">🔒</button>
+          </div>
+        </div>
 
-      <!-- چارتێ زێڕی و هێلا ترێندێ + Cloud + TP/SL -->
-      <div style="background:#070a0f; border:1px solid #1e293b; border-radius:12px; padding:6px; margin-bottom:12px; position:relative;">
-        <canvas id="bfx-gold-chart" style="width:100%; height:245px; display:block;"></canvas>
-      </div>
+        <div id="bfx-main-signal" style="background:#0b0e14; border:1px solid #2d3748; border-radius:14px; padding:14px; margin-bottom:12px; text-align:center; color:#94a3b8; font-size:13px;">
+          داتا دهێنە خاندن...
+        </div>
 
-      <!-- سیگنالێن بەرێ -->
-      <div style="font-size:13px; color:#d4af37; font-weight:700; margin-bottom:8px;">📜 دوماهیک سیگنالێن بەرێ</div>
-      <div id="bfx-history-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div style="background:#070a0f; border:1px solid #1e293b; border-radius:12px; padding:6px; margin-bottom:12px; position:relative;">
+          <canvas id="bfx-gold-chart" style="width:100%; height:245px; display:block;"></canvas>
+        </div>
+
+        <div style="font-size:13px; color:#d4af37; font-weight:700; margin-bottom:8px;">📜 دوماهیک سیگنالێن بەرێ</div>
+        <div id="bfx-history-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
 
     </div>
   </div>
@@ -602,36 +623,89 @@ function calcBfxLot() {
 
 <script>
 (function() {
-  const TWELVE_API_KEY = "771ab3f008a94a42aa1024bed553cec2";
+  // لینکێ سێرڤەرێ خۆ یێ Cloudflare Workers ل ڤێرێ دانێ:
+  const WORKER_URL = "const WORKER_URL = "https://bfx-vip.b-zakho200.workers.dev";";
 
-  const ENGINE_MODE = "PYTHON";
-
-  const CFG = ENGINE_MODE === "TV"
-    ? { atrPeriod: 25, atrMult: 3.0, slMult: 1.5, tpMult: [1.0, 2.0, 3.0], fixedTP: null, rangeOffset: 5.0 }
-    : { atrPeriod: 26, atrMult: 3.0, slMult: 2.0, tpMult: null, fixedTP: [3.0, 7.0, 12.0], rangeOffset: 5.0 };
+  const CFG = { atrPeriod: 26, atrMult: 3.0, slMult: 2.0, fixedTP: [3.0, 7.0, 12.0], rangeOffset: 5.0 };
+  const STORAGE_KEY = "bfx_vip_pass_v1";
 
   let lastRenderState = null;
   let isFetching = false;
   let isOpen = false;
+  let activePassword = localStorage.getItem(STORAGE_KEY) || "";
+  let refreshTimer = null;
 
   const toggleBtn = document.getElementById('bfx-toggle-btn');
   const toggleArrow = document.getElementById('bfx-toggle-arrow');
   const collapsibleBody = document.getElementById('bfx-collapsible-body');
+  const lockScreen = document.getElementById('bfx-lock-screen');
+  const contentArea = document.getElementById('bfx-content-area');
+  const passInput = document.getElementById('bfx-pass-input');
+  const unlockBtn = document.getElementById('bfx-unlock-btn');
+  const passError = document.getElementById('bfx-pass-error');
+
+  function showLock(errMsg) {
+    activePassword = "";
+    localStorage.removeItem(STORAGE_KEY);
+    if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
+    lockScreen.style.display = 'block';
+    contentArea.style.display = 'none';
+    passError.textContent = errMsg || "";
+  }
+
+  function showContent() {
+    lockScreen.style.display = 'none';
+    contentArea.style.display = 'block';
+    passError.textContent = "";
+    if (!refreshTimer) {
+      refreshTimer = setInterval(() => {
+        if (activePassword && isOpen) runBaizIndicator();
+      }, 60000);
+    }
+  }
 
   if (toggleBtn && collapsibleBody) {
     toggleBtn.addEventListener('click', () => {
       isOpen = !isOpen;
       collapsibleBody.style.display = isOpen ? 'block' : 'none';
       if (toggleArrow) toggleArrow.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+
       if (isOpen) {
-        if (lastRenderState) {
-          requestAnimationFrame(() => drawChart(lastRenderState));
+        if (activePassword) {
+          showContent();
+          if (lastRenderState) requestAnimationFrame(() => drawChart(lastRenderState));
+          else runBaizIndicator();
         } else {
-          runBaizIndicator();
+          showLock("");
         }
       }
     });
   }
+
+  async function tryUnlock() {
+    const val = (passInput.value || "").trim();
+    if (!val) {
+      passError.textContent = "تکایە پاسۆردی بنڤیسە!";
+      return;
+    }
+    unlockBtn.disabled = true;
+    unlockBtn.textContent = "چاڤەڕێ بە...";
+    passError.textContent = "";
+
+    activePassword = val;
+    const ok = await runBaizIndicator(true);
+    unlockBtn.disabled = false;
+    unlockBtn.textContent = "🔓 ڤەکرنا سیگنالان";
+
+    if (ok) {
+      localStorage.setItem(STORAGE_KEY, val);
+      passInput.value = "";
+    }
+  }
+
+  unlockBtn?.addEventListener('click', tryUnlock);
+  passInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlock(); });
+  document.getElementById('bfx-logout-btn')?.addEventListener('click', () => showLock(""));
 
   function formatToAMPM(dtStr) {
     if (!dtStr) return "";
@@ -650,27 +724,16 @@ function calcBfxLot() {
     const n = closes.length;
     const tr = new Array(n).fill(0);
     const atr = new Array(n).fill(NaN);
-
     for (let i = 0; i < n; i++) {
-      if (i === 0) {
-        tr[i] = highs[i] - lows[i];
-      } else {
-        tr[i] = Math.max(
-          highs[i] - lows[i],
-          Math.abs(highs[i] - closes[i - 1]),
-          Math.abs(lows[i] - closes[i - 1])
-        );
-      }
+      tr[i] = i === 0
+        ? highs[i] - lows[i]
+        : Math.max(highs[i] - lows[i], Math.abs(highs[i] - closes[i - 1]), Math.abs(lows[i] - closes[i - 1]));
     }
-
     if (n < period) return atr;
     let sum = 0;
     for (let i = 0; i < period; i++) sum += tr[i];
     atr[period - 1] = sum / period;
-
-    for (let i = period; i < n; i++) {
-      atr[i] = (atr[i - 1] * (period - 1) + tr[i]) / period;
-    }
+    for (let i = period; i < n; i++) atr[i] = (atr[i - 1] * (period - 1) + tr[i]) / period;
     return atr;
   }
 
@@ -682,17 +745,13 @@ function calcBfxLot() {
     let sum = 0;
     for (let i = 0; i < period; i++) sum += closes[i];
     ema[period - 1] = sum / period;
-    for (let i = period; i < n; i++) {
-      ema[i] = closes[i] * k + ema[i - 1] * (1 - k);
-    }
+    for (let i = period; i < n; i++) ema[i] = closes[i] * k + ema[i - 1] * (1 - k);
     return ema;
   }
 
   function evaluateSignal(sig, candles, endIdx) {
-    let tp1Hit = false, tp2Hit = false, tp3Hit = false, slHit = false;
-    let locked = true;
+    let tp1Hit = false, tp2Hit = false, tp3Hit = false, slHit = false, locked = true;
     const isBuy = sig.type === 'BUY';
-
     for (let j = sig.index + 1; j <= endIdx; j++) {
       if (!locked) break;
       const c = candles[j];
@@ -726,13 +785,9 @@ function calcBfxLot() {
     const ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const w = rect.width;
-    const h = rect.height;
-    const rightAxisW = 62;
-    const chartW = w - rightAxisW;
-    const topPad = 14;
-    const botPad = 14;
-    const usableH = h - topPad - botPad;
+    const w = rect.width, h = rect.height;
+    const rightAxisW = 62, chartW = w - rightAxisW;
+    const topPad = 14, botPad = 14, usableH = h - topPad - botPad;
 
     const count = 52;
     const start = Math.max(0, candles.length - count);
@@ -743,43 +798,30 @@ function calcBfxLot() {
       minP = Math.min(minP, candles[i].low);
       maxP = Math.max(maxP, candles[i].high);
       const lineVal = trend[i] === 1 ? upBand[i] : dnBand[i];
-      if (!isNaN(lineVal)) {
-        minP = Math.min(minP, lineVal);
-        maxP = Math.max(maxP, lineVal);
-      }
-      if (!isNaN(ema200[i])) {
-        minP = Math.min(minP, ema200[i]);
-        maxP = Math.max(maxP, ema200[i]);
-      }
+      if (!isNaN(lineVal)) { minP = Math.min(minP, lineVal); maxP = Math.max(maxP, lineVal); }
+      if (!isNaN(ema200[i])) { minP = Math.min(minP, ema200[i]); maxP = Math.max(maxP, ema200[i]); }
     }
-
     if (latest) {
       minP = Math.min(minP, latest.entry, latest.sl, latest.tp1, latest.tp2, latest.tp3);
       maxP = Math.max(maxP, latest.entry, latest.sl, latest.tp1, latest.tp2, latest.tp3);
     }
 
     const pad = (maxP - minP) * 0.1 || 1;
-    minP -= pad;
-    maxP += pad;
+    minP -= pad; maxP += pad;
 
     const getY = p => topPad + usableH - ((p - minP) / (maxP - minP)) * usableH;
     const stepX = chartW / slice.length;
 
     ctx.clearRect(0, 0, w, h);
 
-    const gridSteps = 5;
     ctx.font = '10px system-ui, sans-serif';
     ctx.textAlign = 'left';
-    for (let g = 0; g <= gridSteps; g++) {
-      const pVal = minP + ((maxP - minP) * g) / gridSteps;
+    for (let g = 0; g <= 5; g++) {
+      const pVal = minP + ((maxP - minP) * g) / 5;
       const y = getY(pVal);
       ctx.strokeStyle = 'rgba(148,163,184,0.09)';
       ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(chartW, y);
-      ctx.stroke();
-
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(chartW, y); ctx.stroke();
       ctx.fillStyle = '#64748b';
       ctx.fillText(pVal.toFixed(2), chartW + 5, y + 3);
     }
@@ -788,7 +830,6 @@ function calcBfxLot() {
       const prevLine = trend[i - 1] === 1 ? upBand[i - 1] : dnBand[i - 1];
       const currLine = trend[i] === 1 ? upBand[i] : dnBand[i];
       if (isNaN(prevLine) || isNaN(currLine) || trend[i] !== trend[i - 1]) continue;
-
       const x1 = (i - 1 - start) * stepX + stepX / 2;
       const x2 = (i - start) * stepX + stepX / 2;
       ctx.fillStyle = trend[i] === 1 ? 'rgba(0, 230, 118, 0.10)' : 'rgba(255, 61, 0, 0.10)';
@@ -797,8 +838,7 @@ function calcBfxLot() {
       ctx.lineTo(x2, getY(candles[i].close));
       ctx.lineTo(x2, getY(currLine));
       ctx.lineTo(x1, getY(prevLine));
-      ctx.closePath();
-      ctx.fill();
+      ctx.closePath(); ctx.fill();
     }
 
     ctx.strokeStyle = 'rgba(255,255,255,0.65)';
@@ -807,26 +847,16 @@ function calcBfxLot() {
     let emaStarted = false;
     for (let i = start; i < candles.length; i++) {
       if (isNaN(ema200[i])) continue;
-      const x = (i - start) * stepX + stepX / 2;
-      const y = getY(ema200[i]);
-      if (!emaStarted) { ctx.moveTo(x, y); emaStarted = true; }
-      else ctx.lineTo(x, y);
+      const x = (i - start) * stepX + stepX / 2, y = getY(ema200[i]);
+      if (!emaStarted) { ctx.moveTo(x, y); emaStarted = true; } else ctx.lineTo(x, y);
     }
     ctx.stroke();
 
     slice.forEach((c, idx) => {
       const x = idx * stepX + stepX / 2;
-      const isUp = c.close >= c.open;
-      const col = isUp ? '#089981' : '#f23645';
-      ctx.strokeStyle = col;
-      ctx.fillStyle = col;
-      ctx.lineWidth = 1;
-
-      ctx.beginPath();
-      ctx.moveTo(x, getY(c.high));
-      ctx.lineTo(x, getY(c.low));
-      ctx.stroke();
-
+      const col = c.close >= c.open ? '#089981' : '#f23645';
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, getY(c.high)); ctx.lineTo(x, getY(c.low)); ctx.stroke();
       const bodyTop = getY(Math.max(c.open, c.close));
       const bodyBot = getY(Math.min(c.open, c.close));
       const bodyW = Math.max(2, stepX * 0.62);
@@ -838,7 +868,6 @@ function calcBfxLot() {
       const prevLine = trend[i - 1] === 1 ? upBand[i - 1] : dnBand[i - 1];
       const currLine = trend[i] === 1 ? upBand[i] : dnBand[i];
       if (isNaN(prevLine) || isNaN(currLine)) continue;
-
       ctx.strokeStyle = trend[i] === 1 ? '#00e676' : '#ff3d00';
       ctx.beginPath();
       ctx.moveTo((i - 1 - start) * stepX + stepX / 2, getY(prevLine));
@@ -847,9 +876,7 @@ function calcBfxLot() {
     }
 
     if (latest) {
-      const sigStartIdx = Math.max(0, latest.index - start);
-      const startX = sigStartIdx * stepX;
-
+      const startX = Math.max(0, latest.index - start) * stepX;
       const levels = [
         { price: latest.sl,    color: '#ef4444' },
         { price: latest.entry, color: '#d4af37' },
@@ -857,17 +884,11 @@ function calcBfxLot() {
         { price: latest.tp2,   color: '#06b6d4' },
         { price: latest.tp3,   color: '#eab308' }
       ];
-
-      ctx.save();
-      ctx.setLineDash([4, 3]);
+      ctx.save(); ctx.setLineDash([4, 3]);
       levels.forEach(lv => {
         const y = getY(lv.price);
-        ctx.strokeStyle = lv.color;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(startX, y);
-        ctx.lineTo(chartW, y);
-        ctx.stroke();
+        ctx.strokeStyle = lv.color; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(startX, y); ctx.lineTo(chartW, y); ctx.stroke();
       });
       ctx.restore();
 
@@ -887,7 +908,6 @@ function calcBfxLot() {
         const x = (s.index - start) * stepX + stepX / 2;
         const isBuy = s.type === 'BUY';
         const y = isBuy ? getY(candles[s.index].low) + 12 : getY(candles[s.index].high) - 6;
-
         ctx.fillStyle = isBuy ? '#00e676' : '#ff3d00';
         ctx.font = 'bold 10px system-ui, sans-serif';
         ctx.textAlign = 'center';
@@ -897,14 +917,9 @@ function calcBfxLot() {
 
     const liveP = candles[candles.length - 1].close;
     const liveY = getY(liveP);
-    ctx.save();
-    ctx.setLineDash([2, 2]);
-    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(0, liveY);
-    ctx.lineTo(chartW, liveY);
-    ctx.stroke();
+    ctx.save(); ctx.setLineDash([2, 2]);
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, liveY); ctx.lineTo(chartW, liveY); ctx.stroke();
     ctx.restore();
 
     ctx.fillStyle = '#ffffff';
@@ -915,22 +930,28 @@ function calcBfxLot() {
     ctx.fillText(liveP.toFixed(2), chartW + rightAxisW / 2, liveY + 3.5);
   }
 
-  async function runBaizIndicator() {
-    if (isFetching) return;
+  async function runBaizIndicator(fromUnlock = false) {
+    if (isFetching || !activePassword) return false;
     isFetching = true;
 
     const btn = document.getElementById('bfx-refresh-btn');
     if (btn) btn.style.opacity = '0.5';
 
     try {
-      const url = `https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=5min&outputsize=300&timezone=Asia/Baghdad&apikey=${TWELVE_API_KEY}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: activePassword })
+      });
+
       const data = await res.json();
 
-      if (!data || !data.values || data.status === 'error') {
-        throw new Error(data.message || 'API Error');
+      if (res.status === 401 || !data.ok) {
+        showLock(data.error || "پاسۆرد خەلەتە یان ماوێ وێ ب سەرڤەچوویە!");
+        return false;
       }
+
+      showContent();
 
       const candles = data.values.slice().reverse().map(k => ({
         rawTime: k.datetime,
@@ -953,10 +974,8 @@ function calcBfxLot() {
       const atr = calcATR(highs, lows, closes, CFG.atrPeriod);
       const ema200 = calcEMA(closes, 200);
 
-      const upRaw = new Array(n).fill(NaN);
-      const dnRaw = new Array(n).fill(NaN);
-      const upBand = new Array(n).fill(NaN);
-      const dnBand = new Array(n).fill(NaN);
+      const upRaw = new Array(n).fill(NaN), dnRaw = new Array(n).fill(NaN);
+      const upBand = new Array(n).fill(NaN), dnBand = new Array(n).fill(NaN);
       const trend = new Array(n).fill(0);
 
       for (let i = 0; i < n; i++) {
@@ -972,55 +991,31 @@ function calcBfxLot() {
 
       for (let i = 0; i < n; i++) {
         if (isNaN(atr[i])) continue;
-
         if (firstValid === -1) {
           firstValid = i;
-          upBand[i] = upRaw[i];
-          dnBand[i] = dnRaw[i];
+          upBand[i] = upRaw[i]; dnBand[i] = dnRaw[i];
           trend[i] = closes[i] >= (highs[i] + lows[i]) / 2 ? 1 : -1;
           continue;
         }
+        upBand[i] = (closes[i - 1] > upBand[i - 1]) ? Math.max(upRaw[i], upBand[i - 1]) : upRaw[i];
+        dnBand[i] = (closes[i - 1] < dnBand[i - 1]) ? Math.min(dnRaw[i], dnBand[i - 1]) : dnRaw[i];
 
-        upBand[i] = (closes[i - 1] > upBand[i - 1])
-          ? Math.max(upRaw[i], upBand[i - 1])
-          : upRaw[i];
-
-        dnBand[i] = (closes[i - 1] < dnBand[i - 1])
-          ? Math.min(dnRaw[i], dnBand[i - 1])
-          : dnRaw[i];
-
-        if (closes[i] > dnBand[i - 1]) {
-          trend[i] = 1;
-        } else if (closes[i] < upBand[i - 1]) {
-          trend[i] = -1;
-        } else {
-          trend[i] = trend[i - 1];
-        }
+        if (closes[i] > dnBand[i - 1]) trend[i] = 1;
+        else if (closes[i] < upBand[i - 1]) trend[i] = -1;
+        else trend[i] = trend[i - 1];
 
         if (i <= n - 2 && trend[i] !== trend[i - 1]) {
           const entry = closes[i];
           const isBuy = trend[i] === 1;
-          let tp1, tp2, tp3, sl;
-
-          if (CFG.fixedTP) {
-            tp1 = isBuy ? entry + CFG.fixedTP[0] : entry - CFG.fixedTP[0];
-            tp2 = isBuy ? entry + CFG.fixedTP[1] : entry - CFG.fixedTP[1];
-            tp3 = isBuy ? entry + CFG.fixedTP[2] : entry - CFG.fixedTP[2];
-            sl  = isBuy ? entry - (CFG.slMult * atr[i]) : entry + (CFG.slMult * atr[i]);
-          } else {
-            const unit = CFG.atrMult * atr[i];
-            tp1 = isBuy ? entry + (CFG.tpMult[0] * unit) : entry - (CFG.tpMult[0] * unit);
-            tp2 = isBuy ? entry + (CFG.tpMult[1] * unit) : entry - (CFG.tpMult[1] * unit);
-            tp3 = isBuy ? entry + (CFG.tpMult[2] * unit) : entry - (CFG.tpMult[2] * unit);
-            sl  = isBuy ? entry - (CFG.slMult * unit) : entry + (CFG.slMult * unit);
-          }
-
           signals.push({
             index: i,
             type: isBuy ? 'BUY' : 'SELL',
             entry,
             rLimit: isBuy ? entry - CFG.rangeOffset : entry + CFG.rangeOffset,
-            tp1, tp2, tp3, sl,
+            tp1: isBuy ? entry + CFG.fixedTP[0] : entry - CFG.fixedTP[0],
+            tp2: isBuy ? entry + CFG.fixedTP[1] : entry - CFG.fixedTP[1],
+            tp3: isBuy ? entry + CFG.fixedTP[2] : entry - CFG.fixedTP[2],
+            sl:  isBuy ? entry - (CFG.slMult * atr[i]) : entry + (CFG.slMult * atr[i]),
             time: candles[i].time
           });
         }
@@ -1028,29 +1023,25 @@ function calcBfxLot() {
 
       const latest = signals.length > 0 ? signals[signals.length - 1] : null;
       lastRenderState = { candles, upBand, dnBand, trend, ema200, signals, latest };
-      if (isOpen) drawChart(lastRenderState);
+      requestAnimationFrame(() => drawChart(lastRenderState));
 
       if (!latest) {
         document.getElementById('bfx-main-signal').innerHTML = "چاڤەڕێی سیگنالا داهاتی یە...";
-        return;
+        return true;
       }
 
       const isBuy = latest.type === 'BUY';
       const color = isBuy ? '#25D366' : '#ef4444';
       const icon = isBuy ? '🟢' : '🔴';
       const entryLabel = isBuy ? 'Buy' : 'Sell';
-
       const st = evaluateSignal(latest, candles, n - 1);
 
-      let statusLabel = 'چالاکە ●';
-      let statusBg = '#25D36622';
-      let statusColor = '#25D366';
+      let statusLabel = 'چالاکە ●', statusBg = '#25D36622', statusColor = '#25D366';
       if (st.tp3Hit) { statusLabel = 'TP3 تەمام بوو 🏆'; statusBg = '#eab30822'; statusColor = '#facc15'; }
       else if (st.slHit) { statusLabel = 'داخستیە'; statusBg = '#64748b22'; statusColor = '#94a3b8'; }
       else if (st.tp2Hit) { statusLabel = 'TP2 گەهشت ✅'; }
       else if (st.tp1Hit) { statusLabel = 'TP1 گەهشت ✅'; }
 
-      // چوارگۆشەیا کەسک دەمێ تیبەک دهێتە لێدان
       const tpHitStyle = "background:#16a34a; border:1.5px solid #4ade80; color:#ffffff; box-shadow:0 0 12px rgba(34,197,94,0.45);";
       const tp1Style = st.tp1Hit ? tpHitStyle : "background:#141923; border:1px solid #1e293b; color:#86efac;";
       const tp2Style = st.tp2Hit ? tpHitStyle : "background:#141923; border:1px solid #1e293b; color:#67e8f9;";
@@ -1123,22 +1114,21 @@ function calcBfxLot() {
         `;
       }).join('');
 
+      return true;
     } catch (err) {
-      if (!lastRenderState) {
-        document.getElementById('bfx-main-signal').innerHTML =
-          "کێشەیەک د وەرگرتنا نرخێ زێڕی دا چێبوو، خولەکەکێ دی دێ خۆ نووکەتەڤە.";
+      if (fromUnlock) passError.textContent = "کێشەیەک د پەیوەندیا سێرڤەری دا هەیە!";
+      else if (!lastRenderState) {
+        document.getElementById('bfx-main-signal').innerHTML = "کێشەیەک د وەرگرتنا نرخێ زێڕی دا چێبوو.";
       }
+      return false;
     } finally {
       isFetching = false;
       if (btn) btn.style.opacity = '1';
     }
   }
 
-  document.getElementById('bfx-refresh-btn')?.addEventListener('click', runBaizIndicator);
-  window.addEventListener('resize', () => { if (isOpen) drawChart(lastRenderState); });
-
-  runBaizIndicator();
-  setInterval(runBaizIndicator, 60000);
+  document.getElementById('bfx-refresh-btn')?.addEventListener('click', () => runBaizIndicator(false));
+  window.addEventListener('resize', () => { if (isOpen && activePassword) drawChart(lastRenderState); });
 })();
 </script>
 
