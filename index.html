@@ -555,6 +555,300 @@ function calcBfxLot() {
   document.getElementById('bfx-result').style.display = "block";
 }
 </script>
+<!-- ========================================================= -->
+<!-- Bahdinan FX — Live Gold Indicator (100% Real XAU/USD)     -->
+<!-- ========================================================= -->
+<section id="bfx-indicator-section" style="background:#0b0e14; padding:16px; font-family:sans-serif; direction:rtl; color:#ffffff;">
+  <div style="max-width:480px; margin:0 auto; background:#141923; border:1.5px solid #d4af37; border-radius:18px; padding:18px; box-shadow:0 8px 24px rgba(0,0,0,0.45);">
+    
+    <!-- سەرێ کارتێ -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <div>
+        <h2 style="color:#d4af37; margin:0; font-size:18px; font-weight:bold;">Bahdinan FX — XAUUSD</h2>
+        <div id="bfx-live-price" style="font-size:12px; color:#94a3b8; margin-top:3px;">نرخێ زیندی: چاڤەڕێ بە...</div>
+      </div>
+      <span style="font-size:11px; background:#25D36622; color:#25D366; padding:5px 10px; border-radius:20px; border:1px solid #25D366; font-weight:bold;">● LIVE M5</span>
+    </div>
+
+    <!-- کارتا سیگنالا سەرەکی -->
+    <div id="bfx-main-signal" style="background:#0b0e14; border:1px solid #2d3748; border-radius:14px; padding:14px; margin-bottom:14px; text-align:center; color:#94a3b8; font-size:14px;">
+      داتا دهێنە خاندن...
+    </div>
+
+    <!-- چارتێ زێڕی و هێلا ترێندێ -->
+    <div style="background:#0b0e14; border:1px solid #1e293b; border-radius:12px; padding:8px; margin-bottom:14px;">
+      <canvas id="bfx-gold-chart" style="width:100%; height:180px; display:block;"></canvas>
+    </div>
+
+    <!-- سیگنالێن بەرێ -->
+    <div style="font-size:13px; color:#d4af37; font-weight:bold; margin-bottom:8px;">📜 دوماهیک سیگنالێن بەرێ</div>
+    <div id="bfx-history-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+  </div>
+</section>
+
+<script>
+(function() {
+  const TWELVE_API_KEY = "771ab3f008a94a42aa1024bed553cec2";
+
+  // هەمان سێتینگا TradingView (Sensitivity: 3, Smoothing: 25, TP: 1/2/3, SL: 1.5)
+  const ATR_PERIOD = 25;
+  const ATR_MULTIPLIER = 3.0;
+  const SL_MULTIPLIER = 1.5;
+  const TP_MULT = [1.0, 2.0, 3.0];
+
+  // حیسابکرنا ATR ب شێوەیێ Wilder's Smoothing
+  function calcATR(highs, lows, closes, period) {
+    const tr = new Array(closes.length).fill(0);
+    const atr = new Array(closes.length).fill(NaN);
+    for (let i = 0; i < closes.length; i++) {
+      if (i === 0) {
+        tr[i] = highs[i] - lows[i];
+      } else {
+        tr[i] = Math.max(
+          highs[i] - lows[i],
+          Math.abs(highs[i] - closes[i - 1]),
+          Math.abs(lows[i] - closes[i - 1])
+        );
+      }
+    }
+    let sum = 0;
+    for (let i = 0; i < period && i < tr.length; i++) sum += tr[i];
+    if (tr.length >= period) {
+      atr[period - 1] = sum / period;
+      for (let i = period; i < tr.length; i++) {
+        atr[i] = (atr[i - 1] * (period - 1) + tr[i]) / period;
+      }
+    }
+    return atr;
+  }
+
+  // کێشانا چارتی + هێلا ترێندێ + نیشانێن BUY و SELL
+  function drawChart(candles, upBand, dnBand, trend, signals) {
+    const canvas = document.getElementById('bfx-gold-chart');
+    if (!canvas) return;
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0) return;
+
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    const w = rect.width, h = rect.height;
+    const count = 45;
+    const start = Math.max(0, candles.length - count);
+    const slice = candles.slice(start);
+
+    let minP = Infinity, maxP = -Infinity;
+    for (let i = start; i < candles.length; i++) {
+      const lineVal = trend[i] === 1 ? upBand[i] : dnBand[i];
+      minP = Math.min(minP, candles[i].low, lineVal > 0 ? lineVal : candles[i].low);
+      maxP = Math.max(maxP, candles[i].high, lineVal > 0 ? lineVal : candles[i].high);
+    }
+    const pad = (maxP - minP) * 0.14 || 1;
+    minP -= pad; maxP += pad;
+
+    const getY = p => h - ((p - minP) / (maxP - minP)) * h;
+    const stepX = w / slice.length;
+
+    ctx.clearRect(0, 0, w, h);
+
+    // کێشانا مۆمان
+    slice.forEach((c, idx) => {
+      const x = idx * stepX + stepX / 2;
+      const isUp = c.close >= c.open;
+      ctx.strokeStyle = isUp ? '#25D366' : '#ef4444';
+      ctx.fillStyle = isUp ? '#25D366' : '#ef4444';
+      ctx.lineWidth = 1;
+
+      ctx.beginPath();
+      ctx.moveTo(x, getY(c.high));
+      ctx.lineTo(x, getY(c.low));
+      ctx.stroke();
+
+      const bodyTop = getY(Math.max(c.open, c.close));
+      const bodyBot = getY(Math.min(c.open, c.close));
+      ctx.fillRect(x - stepX * 0.3, bodyTop, stepX * 0.6, Math.max(1.5, bodyBot - bodyTop));
+    });
+
+    // کێشانا هێلا ترێندێ
+    ctx.lineWidth = 2;
+    for (let i = start + 1; i < candles.length; i++) {
+      const prevLine = trend[i - 1] === 1 ? upBand[i - 1] : dnBand[i - 1];
+      const currLine = trend[i] === 1 ? upBand[i] : dnBand[i];
+      if (!prevLine || !currLine) continue;
+
+      ctx.strokeStyle = trend[i] === 1 ? '#25D366' : '#ef4444';
+      ctx.beginPath();
+      ctx.moveTo((i - 1 - start) * stepX + stepX / 2, getY(prevLine));
+      ctx.lineTo((i - start) * stepX + stepX / 2, getY(currLine));
+      ctx.stroke();
+    }
+
+    // نیشانا BUY / SELL ل سەر چارتی
+    signals.forEach(s => {
+      if (s.index >= start && s.index < candles.length) {
+        const x = (s.index - start) * stepX + stepX / 2;
+        const isBuy = s.type === 'BUY';
+        const y = isBuy ? getY(candles[s.index].low) + 12 : getY(candles[s.index].high) - 12;
+
+        ctx.fillStyle = isBuy ? '#25D366' : '#ef4444';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(isBuy ? '▲ BUY' : '▼ SELL', x, Math.max(12, Math.min(h - 4, y)));
+      }
+    });
+  }
+
+  async function runBaizIndicator() {
+    try {
+      const url = `https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=5min&outputsize=300&timezone=Asia/Baghdad&apikey=${TWELVE_API_KEY}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('API Error');
+      const data = await res.json();
+
+      if (!data || !data.values || data.status === 'error') {
+        throw new Error(data.message || 'Data Error');
+      }
+
+      // TwelveData ژ نووترینێ بۆ کەڤنترینێ دهنێریت، لەوما دزڤڕینین (reverse)
+      const candles = data.values.slice().reverse().map(k => ({
+        time: k.datetime.includes(' ') ? k.datetime.split(' ')[1].slice(0, 5) : k.datetime,
+        open: parseFloat(k.open),
+        high: parseFloat(k.high),
+        low: parseFloat(k.low),
+        close: parseFloat(k.close)
+      }));
+
+      const highs = candles.map(c => c.high);
+      const lows = candles.map(c => c.low);
+      const closes = candles.map(c => c.close);
+      const livePrice = closes[closes.length - 1];
+
+      document.getElementById('bfx-live-price').innerHTML = `نرخێ زیندی: <b style="color:#ffffff;">${livePrice.toFixed(2)}</b>`;
+
+      const atr = calcATR(highs, lows, closes, ATR_PERIOD);
+      const upRaw = new Array(candles.length).fill(0);
+      const dnRaw = new Array(candles.length).fill(0);
+      const upBand = new Array(candles.length).fill(0);
+      const dnBand = new Array(candles.length).fill(0);
+      const trend = new Array(candles.length).fill(0);
+
+      for (let i = 0; i < candles.length; i++) {
+        const hl2 = (highs[i] + lows[i]) / 2;
+        if (!isNaN(atr[i])) {
+          upRaw[i] = hl2 - (ATR_MULTIPLIER * atr[i]);
+          dnRaw[i] = hl2 + (ATR_MULTIPLIER * atr[i]);
+        }
+      }
+
+      const signals = [];
+      for (let i = 1; i < candles.length; i++) {
+        if (isNaN(atr[i])) continue;
+
+        upBand[i] = (upBand[i - 1] > 0 && closes[i - 1] > upBand[i - 1]) ? Math.max(upRaw[i], upBand[i - 1]) : upRaw[i];
+        dnBand[i] = (dnBand[i - 1] > 0 && closes[i - 1] < dnBand[i - 1]) ? Math.min(dnRaw[i], dnBand[i - 1]) : dnRaw[i];
+
+        if (dnBand[i - 1] > 0 && closes[i] > dnBand[i - 1]) {
+          trend[i] = 1; // BUY
+        } else if (upBand[i - 1] > 0 && closes[i] < upBand[i - 1]) {
+          trend[i] = -1; // SELL
+        } else {
+          trend[i] = trend[i - 1];
+        }
+
+        // تۆمارکرنا سیگنالێ ل سەر مۆمێن گرتی
+        if (i < candles.length - 1 && trend[i] !== 0 && trend[i - 1] !== 0 && trend[i] !== trend[i - 1]) {
+          const entry = closes[i];
+          const isBuy = trend[i] === 1;
+          const unit = ATR_MULTIPLIER * atr[i];
+          signals.push({
+            index: i,
+            type: isBuy ? 'BUY' : 'SELL',
+            entry: entry,
+            rLimit: isBuy ? entry - 5.0 : entry + 5.0,
+            tp1: isBuy ? entry + (TP_MULT[0] * unit) : entry - (TP_MULT[0] * unit),
+            tp2: isBuy ? entry + (TP_MULT[1] * unit) : entry - (TP_MULT[1] * unit),
+            tp3: isBuy ? entry + (TP_MULT[2] * unit) : entry - (TP_MULT[2] * unit),
+            sl: isBuy ? entry - (SL_MULTIPLIER * unit) : entry + (SL_MULTIPLIER * unit),
+            time: candles[i].time
+          });
+        }
+      }
+
+      drawChart(candles, upBand, dnBand, trend, signals);
+
+      if (signals.length === 0) {
+        document.getElementById('bfx-main-signal').innerHTML = "چاڤەڕێی سیگنالا داهاتی یە...";
+        return;
+      }
+
+      const latest = signals[signals.length - 1];
+      const isBuy = latest.type === 'BUY';
+      const color = isBuy ? '#25D366' : '#ef4444';
+      const icon = isBuy ? '🟢' : '🔴';
+
+      // پشکنینا TP1, TP2, TP3 و SL
+      let tp1Hit = false, tp2Hit = false, tp3Hit = false, slHit = false;
+      for (let j = latest.index + 1; j < candles.length; j++) {
+        if (slHit || tp3Hit) break;
+        if (isBuy) {
+          if (candles[j].high >= latest.tp1) tp1Hit = true;
+          if (candles[j].high >= latest.tp2) tp2Hit = true;
+          if (candles[j].high >= latest.tp3) tp3Hit = true;
+          if (!tp3Hit && candles[j].low <= latest.sl) slHit = true;
+        } else {
+          if (candles[j].low <= latest.tp1) tp1Hit = true;
+          if (candles[j].low <= latest.tp2) tp2Hit = true;
+          if (candles[j].low <= latest.tp3) tp3Hit = true;
+          if (!tp3Hit && candles[j].high >= latest.sl) slHit = true;
+        }
+      }
+
+      document.getElementById('bfx-main-signal').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="font-weight:bold; font-size:15px; color:#ffffff;">${icon} GOLD ${latest.type} <span style="font-size:12px; color:#94a3b8;">(${latest.time})</span></span>
+          <span style="background:${color}; color:#ffffff; padding:3px 12px; border-radius:8px; font-weight:bold; font-size:13px;">${latest.type}</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; font-size:13px;">
+          <div style="background:#141923; border:1px solid #d4af37; border-radius:8px; padding:8px; color:#f8fafc;">
+            💰 Entry: <b>${latest.entry.toFixed(2)}</b>
+            <div style="font-size:11px; color:#94a3b8;">Range: ${latest.rLimit.toFixed(2)}</div>
+          </div>
+          <div style="background:#141923; border:1px solid #ef4444; border-radius:8px; padding:8px; color:#fca5a5;">
+            🛑 Stop: <b>${latest.sl.toFixed(2)}</b>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; font-size:12px;">
+          <div style="background:#141923; border:1px solid #25D366; border-radius:8px; padding:7px; color:#86efac;">🎯 TP1 ${tp1Hit ? '✅' : ''}<br><b>${latest.tp1.toFixed(2)}</b></div>
+          <div style="background:#141923; border:1px solid #25D366; border-radius:8px; padding:7px; color:#86efac;">🎯 TP2 ${tp2Hit ? '✅' : ''}<br><b>${latest.tp2.toFixed(2)}</b></div>
+          <div style="background:#141923; border:1px solid #25D366; border-radius:8px; padding:7px; color:#86efac;">🎯 TP3 ${tp3Hit ? '✅' : ''}<br><b>${latest.tp3.toFixed(2)}</b></div>
+        </div>
+      `;
+
+      // سیگنالێن بەرێ (دوماهیک ٣ سیگنالان)
+      const prevSignals = signals.slice(0, -1).reverse().slice(0, 3);
+      document.getElementById('bfx-history-list').innerHTML = prevSignals.map(s => {
+        const c = s.type === 'BUY' ? '#25D366' : '#ef4444';
+        return `
+          <div style="background:#0b0e14; border:1px solid #1e293b; border-right:3px solid ${c}; border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+            <div><b style="color:${c};">${s.type}</b> <span style="color:#94a3b8;">(${s.time})</span></div>
+            <div style="color:#cbd5e1;">Entry: <b>${s.entry.toFixed(2)}</b> | TP1: <b style="color:#25D366;">${s.tp1.toFixed(2)}</b></div>
+          </div>
+        `;
+      }).join('');
+
+    } catch (err) {
+      document.getElementById('bfx-main-signal').innerHTML = "کێشەیەک د وەرگرتنا نرخێ زێڕی دا چێبوو، خولەکەکێ دی دێ خۆ نووکەتەڤە.";
+    }
+  }
+
+  runBaizIndicator();
+  setInterval(runBaizIndicator, 60000); // هەر خولەکەکێ خۆ نووکەتەڤە دا کرێدیتێ ڕۆژانە (800) زوو نەقەتیێت
+})();
+</script>
 
 
     <!-- ================= 4. GOLD NEWS SECTION ================= -->
