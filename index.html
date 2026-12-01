@@ -3,6 +3,45 @@
   <head>
     <script>
 (function() {
+  var pad = function(n) { return n < 10 ? "0" + n : n; };
+  var fmt = function(h24, m) {
+    var ap = h24 >= 12 ? "PM" : "AM";
+    var h12 = h24 % 12 || 12;
+    return h12 + ":" + pad(m) + " " + ap;
+  };
+  var add5m = function(str) {
+    var m = str.match(/\b(\d{1,2}):(\d{2})\s*(AM|PM)\b/i);
+    if (!m) return null;
+    var h = parseInt(m[1], 10);
+    var min = parseInt(m[2], 10);
+    var ap = m[3].toUpperCase();
+    var h24 = (h % 12) + (ap === "PM" ? 12 : 0);
+    var total = (h24 * 60 + min + 5) % 1440;
+    return fmt(Math.floor(total / 60), total % 60);
+  };
+  setInterval(function() {
+    var sec = document.getElementById("bfx-indicator-section");
+    if (!sec) return;
+    var els = sec.querySelectorAll("span, div");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.children.length > 0) continue;
+      var txt = (el.textContent || "").trim();
+      if (/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.test(txt) || /^\((\d{1,2}):(\d{2})\s*(AM|PM)\)$/i.test(txt)) {
+        if (el.getAttribute("data-bfx-orig") === txt) continue;
+        var next = add5m(txt);
+        if (next) {
+          var out = txt.charAt(0) === "(" ? "(" + next + ")" : next;
+          el.textContent = out;
+          el.setAttribute("data-bfx-orig", out);
+        }
+      }
+    }
+  }, 800);
+})();
+</script>
+    <script>
+(function() {
   setInterval(function() {
     if (document.hidden) return;
     if (document.getElementById("bfx-maint-screen") || document.getElementById("bfx-market-modal") || document.getElementById("bfx-vip-lock")) return;
