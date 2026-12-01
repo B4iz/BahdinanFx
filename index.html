@@ -3,6 +3,25 @@
   <head>
     <script>
 (function() {
+  function syncVipTag() {
+    var sec = document.getElementById("bfx-indicator-section");
+    var lock = document.getElementById("bfx-lock-screen");
+    var isUnlocked = Boolean(sec && (!lock || window.getComputedStyle(lock).display === "none"));
+    if (window.OneSignalDeferred) {
+      window.OneSignalDeferred.push(async function(OneSignal) {
+        try {
+          if (OneSignal && OneSignal.User && typeof OneSignal.User.addTag === "function") {
+            await OneSignal.User.addTag("vip_status", isUnlocked ? "active" : "guest");
+          }
+        } catch (e) {}
+      });
+    }
+  }
+  setInterval(syncVipTag, 3000);
+})();
+</script>
+    <script>
+(function() {
   var pad = function(n) { return n < 10 ? "0" + n : n; };
   var fmt = function(h24, m) {
     var ap = h24 >= 12 ? "PM" : "AM";
