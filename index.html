@@ -2563,6 +2563,15 @@ function calcBfxLot() {
     🚀 تۆمارکرن و ڤەکرنا هەژمارێ (Register)
   </a>
 </section>
-
+<script>
+(function() {
+  try {
+    var d = new Date(Date.now() + 10800000).toISOString().slice(0, 10);
+    if (localStorage.getItem("bfx_counted_day") === d) return;
+    localStorage.setItem("bfx_counted_day", d);
+  } catch (e) {}
+  fetch("https://bfx-vip.b-zakho200.workers.dev/api/visit", { method: "POST" }).catch(function() {});
+})();
+</script>
 </body>
 </html>
