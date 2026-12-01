@@ -3,6 +3,28 @@
   <head>
     <script>
 (function() {
+  setInterval(function() {
+    if (document.hidden) return;
+    if (document.getElementById("bfx-maint-screen") || document.getElementById("bfx-market-modal") || document.getElementById("bfx-vip-lock")) return;
+    var sec = document.getElementById("bfx-indicator-section");
+    var body = document.getElementById("bfx-collapsible-body");
+    var lock = document.getElementById("bfx-lock-screen");
+    if (!sec || !body) return;
+    if (window.getComputedStyle(body).display === "none") return;
+    if (lock && window.getComputedStyle(lock).display !== "none") return;
+    var btns = sec.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      var txt = (btns[i].textContent || "").trim();
+      if (txt.indexOf("نویکرن") !== -1 || txt.indexOf("نووکرن") !== -1) {
+        if (!btns[i].disabled) btns[i].click();
+        break;
+      }
+    }
+  }, 6000);
+})();
+</script>
+    <script>
+(function() {
   var API_BASE = "https://bfx-vip.b-zakho200.workers.dev";
   var devId = "";
   var activeVipPass = "";
