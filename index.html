@@ -1301,77 +1301,95 @@ function formatToAMPM(dtStr) {
 
       showContent();
 
-      const candles = data.values.slice().reverse().map(function(k) {
-        return {
-          rawTime: k.datetime,
-          time: formatToAMPM(k.datetime),
-          open: parseFloat(k.open),
-          high: parseFloat(k.high),
-          low: parseFloat(k.low),
-          close: parseFloat(k.close)
-        };
-      });
+              let lockedSigTimes = {};
+        try {
+          lockedSigTimes = JSON.parse(localStorage.getItem('bfx_sig_times_v1') || '{}') || {};
+        } catch (e) { lockedSigTimes = {}; }
+        let sigTimesChanged = false;
 
-      const n = candles.length;
-      const highs = candles.map(function(c) { return c.high; });
-      const lows = candles.map(function(c) { return c.low; });
-      const closes = candles.map(function(c) { return c.close; });
-      const livePrice = closes[n - 1];
+        const candles = data.values.slice().reverse().map(function(k) {
+          return {
+            rawTime: k.datetime,
+            time: formatToAMPM(k.datetime),
+            open: parseFloat(k.open),
+            high: parseFloat(k.high),
+            low: parseFloat(k.low),
+            close: parseFloat(k.close),
+            isLive: Boolean(k._live)
+          };
+        });
 
-      const livePriceEl = document.getElementById('bfx-live-price');
-      if (livePriceEl) {
-        livePriceEl.innerHTML = 'نرخێ زیندی: <b style="color:#ffffff;" dir="ltr">' + livePrice.toFixed(2) + '</b>';
-      }
+        const n = candles.length;
+        const highs = candles.map(function(c) { return c.high; });
+        const lows = candles.map(function(c) { return c.low; });
+        const closes = candles.map(function(c) { return c.close; });
+        const livePrice = closes[n - 1];
 
-      const atr = calcATR(highs, lows, closes, CFG.atrPeriod);
-      const ema200 = calcEMA(closes, 200);
-
-      const upRaw = new Array(n).fill(NaN), dnRaw = new Array(n).fill(NaN);
-      const upBand = new Array(n).fill(NaN), dnBand = new Array(n).fill(NaN);
-      const trend = new Array(n).fill(0);
-
-      for (let i = 0; i < n; i++) {
-        if (!isNaN(atr[i])) {
-          const hl2 = (highs[i] + lows[i]) / 2;
-          upRaw[i] = hl2 - (CFG.atrMult * atr[i]);
-          dnRaw[i] = hl2 + (CFG.atrMult * atr[i]);
+        const livePriceEl = document.getElementById('bfx-live-price');
+        if (livePriceEl) {
+          livePriceEl.innerHTML = 'نرخێ زیندی: <b style="color:#fff;">' + livePrice.toFixed(2) + '</b>';
         }
-      }
 
-      const signals = [];
-      let firstValid = -1;
+        const atr = calcATR(highs, lows, closes, CFG.atrPeriod);
+        const ema200 = calcEMA(closes, 200);
 
-      for (let i = 0; i < n; i++) {
-        if (isNaN(atr[i])) continue;
-        if (firstValid === -1) {
-          firstValid = i;
-          upBand[i] = upRaw[i]; dnBand[i] = dnRaw[i];
-          trend[i] = closes[i] >= (highs[i] + lows[i]) / 2 ? 1 : -1;
-          continue;
+        const upRaw = new Array(n).fill(NaN), dnRaw = new Array(n).fill(NaN);
+        const upBand = new Array(n).fill(NaN), dnBand = new Array(n).fill(NaN);
+        const trend = new Array(n).fill(0);
+
+        for (let i = 0; i < n; i++) {
+          if (!isNaN(atr[i])) {
+            const hl2 = (highs[i] + lows[i]) / 2;
+            upRaw[i] = hl2 - (CFG.atrMult * atr[i]);
+            dnRaw[i] = hl2 + (CFG.atrMult * atr[i]);
+          }
         }
-        upBand[i] = (closes[i - 1] > upBand[i - 1]) ? Math.max(upRaw[i], upBand[i - 1]) : upRaw[i];
-        dnBand[i] = (closes[i - 1] < dnBand[i - 1]) ? Math.min(dnRaw[i], dnBand[i - 1]) : dnRaw[i];
 
-        if (closes[i] > dnBand[i - 1]) trend[i] = 1;
-        else if (closes[i] < upBand[i - 1]) trend[i] = -1;
-        else trend[i] = trend[i - 1];
+        const signals = [];
+        let firstValid = -1;
 
-        if (i <= n - 2 && trend[i] !== trend[i - 1]) {
-          const entry = closes[i];
-          const isBuy = trend[i] === 1;
-          signals.push({
-            index: i,
-            type: isBuy ? 'BUY' : 'SELL',
-            entry: entry,
-            rLimit: isBuy ? entry - CFG.rangeOffset : entry + CFG.rangeOffset,
-            tp1: isBuy ? entry + CFG.fixedTP[0] : entry - CFG.fixedTP[0],
-            tp2: isBuy ? entry + CFG.fixedTP[1] : entry - CFG.fixedTP[1],
-            tp3: isBuy ? entry + CFG.fixedTP[2] : entry - CFG.fixedTP[2],
-            sl:  isBuy ? entry - (CFG.slMult * atr[i]) : entry + (CFG.slMult * atr[i]),
-            time: candles[i].time
-          });
+        for (let i = 0; i < n; i++) {
+          if (isNaN(atr[i])) continue;
+          if (firstValid === -1) {
+            firstValid = i;
+            upBand[i] = upRaw[i]; dnBand[i] = dnRaw[i];
+            trend[i] = closes[i] >= (highs[i] + lows[i]) / 2 ? 1 : -1;
+            continue;
+          }
+          upBand[i] = (closes[i - 1] > upBand[i - 1]) ? Math.max(upRaw[i], upBand[i - 1]) : upRaw[i];
+          dnBand[i] = (closes[i - 1] < dnBand[i - 1]) ? Math.min(dnRaw[i], dnBand[i - 1]) : dnRaw[i];
+
+          if (closes[i] > dnBand[i - 1]) trend[i] = 1;
+          else if (closes[i] < upBand[i - 1]) trend[i] = -1;
+          else trend[i] = trend[i - 1];
+
+          const isClosedCandle = !candles[i].isLive && (i < n - 1 || !candles[n - 1].isLive);
+          if (isClosedCandle && trend[i] !== trend[i - 1]) {
+            const entry = closes[i];
+            const isBuy = trend[i] === 1;
+            const sigType = isBuy ? 'BUY' : 'SELL';
+            const sigKey = sigType + '_' + entry.toFixed(2);
+            if (!lockedSigTimes[sigKey] && candles[i].time) {
+              lockedSigTimes[sigKey] = candles[i].time;
+              sigTimesChanged = true;
+            }
+            signals.push({
+              index: i,
+              type: sigType,
+              entry: entry,
+              rLimit: isBuy ? entry - CFG.rangeOffset : entry + CFG.rangeOffset,
+              tp1: isBuy ? entry + CFG.fixedTP[0] : entry - CFG.fixedTP[0],
+              tp2: isBuy ? entry + CFG.fixedTP[1] : entry - CFG.fixedTP[1],
+              tp3: isBuy ? entry + CFG.fixedTP[2] : entry - CFG.fixedTP[2],
+              sl: isBuy ? entry - (CFG.slMult * atr[i]) : entry + (CFG.slMult * atr[i]),
+              time: lockedSigTimes[sigKey] || candles[i].time
+            });
+          }
         }
-      }
+
+        if (sigTimesChanged) {
+          try { localStorage.setItem('bfx_sig_times_v1', JSON.stringify(lockedSigTimes)); } catch (e) {}
+        }
 
       const latest = signals.length > 0 ? signals[signals.length - 1] : null;
       lastRenderState = { candles: candles, upBand: upBand, dnBand: dnBand, trend: trend, ema200: ema200, signals: signals, latest: latest };
