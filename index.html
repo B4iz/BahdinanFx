@@ -1048,8 +1048,7 @@ function calcBfxLot() {
   if (refreshBtn) {
     refreshBtn.addEventListener('click', function() { runBaizIndicator(false); });
   }
-
-  function formatToAMPM(dtStr) {
+function formatToAMPM(dtStr) {
   if (!dtStr) return "";
   const iso = String(dtStr).trim().replace(" ", "T");
   const norm = iso.length === 16 ? iso + ":00" : iso;
@@ -1063,7 +1062,7 @@ function calcBfxLot() {
   hour = hour % 12 || 12;
   return hour + ":" + minute + " " + period;
 }
-
+  
   function calcATR(highs, lows, closes, period) {
     const n = closes.length;
     const tr = new Array(n).fill(0);
