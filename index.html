@@ -36,7 +36,6 @@
     }
   } catch (e) {}
 
-  // وەرگرتنا لینکێ پێشبینینا ئەدمینی د دۆخێ ئەپدەیتێ دا
   var viewToken = "";
   try {
     var sp = new URLSearchParams(window.location.search);
@@ -55,7 +54,6 @@
     return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
 
-  // هژمارتنا سەردانکەری (ئێک جار د ڕۆژێ دا بۆ هەر مۆبایلەکێ)
   try {
     var todayBgd = new Date(Date.now() + 10800000).toISOString().slice(0, 10);
     if (localStorage.getItem("bfx_counted_day") !== todayBgd) {
@@ -64,7 +62,6 @@
     }
   } catch (e) {}
 
-  // ١. شاشەیا دۆخێ ئەپدەیتێ (گرتنا وێبسایتی)
   function showMaintenanceScreen() {
     if (document.getElementById("bfx-maint-screen")) return;
     var el = document.createElement("div");
@@ -81,7 +78,6 @@
     document.documentElement.style.overflow = "hidden";
   }
 
-  // ٢. کاردێ «بازاڕ گرتیە»
   function showMarketClosedCard() {
     if (document.getElementById("bfx-market-modal")) return;
     var el = document.createElement("div");
@@ -99,7 +95,6 @@
     document.getElementById("bfx-mc-close").onclick = function() { el.remove(); };
   }
 
-  // ٣. قفڵکرنا ئێکسەر پشتی تەمامبوونا دەمێ یان ڕاوەستاندنێ
   function forceVipLock(reason) {
     try {
       for (var i = localStorage.length - 1; i >= 0; i--) {
@@ -124,7 +119,6 @@
     document.body.appendChild(el);
   }
 
-  // ٤. جێبەجێکرنا ستایل و ڕەنگێ مالپەڕی
   function applyTheme(t) {
     var old = document.getElementById("bfx-live-theme");
     if (old) old.remove();
@@ -139,7 +133,6 @@
     document.head.appendChild(st);
   }
 
-  // ٥. نیشاندانا لینک و ئۆفەرێن ژ پەنەڵی هاتینە زێدەکرن
   function renderOffersSection(offers, theme) {
     var old = document.getElementById("bfx-dynamic-offers");
     if (old) old.remove();
@@ -170,7 +163,6 @@
     else document.body.insertBefore(box, document.body.firstChild);
   }
 
-  // ٦. گرێدانا ناسناما مۆبایلێ و چاڤدێرییا توند یا دەمێ
   var origFetch = window.fetch;
   window.fetch = function(input, init) {
     var url = typeof input === "string" ? input : (input && input.url) || "";
@@ -207,7 +199,6 @@
     });
   };
 
-  // پشکنینا خۆکار هەر ٦٠ چرکەیان دا پشتی تەمامبوونا دەمێ ب چ ڕێکان سیگنال نەمینن
   setInterval(function() {
     if (!activeVipPass || document.hidden) return;
     origFetch.call(window, API_BASE + "/api/check", {
@@ -266,19 +257,16 @@
       });
     });
   </script>
-  <!-- Basic Meta Tags & Mobile-First Viewport -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Bahdinan FX • XAUUSD</title>
 
-  <!-- PWA & iOS Home Screen Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Bahdinan FX" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0b0e14" />
 
-  <!-- Official 4-Candlestick + Green Trendline SVG Apple Touch Icon & Favicon -->
   <link
     rel="apple-touch-icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230b0e14'/%3E%3Crect x='8' y='8' width='164' height='164' rx='30' fill='%23111622' stroke='%23f5b82e' stroke-width='3.5' stroke-opacity='0.65'/%3E%3Cg transform='translate(14,22)'%3E%3Cline x1='31' y1='42' x2='31' y2='100' stroke='%23DC2626' stroke-width='4'/%3E%3Crect x='22' y='54' width='18' height='36' fill='%23DC2626'/%3E%3Cline x1='60' y1='22' x2='60' y2='94' stroke='%23009944' stroke-width='4'/%3E%3Crect x='51' y='37' width='18' height='44' fill='%23009944'/%3E%3Cline x1='89' y1='34' x2='89' y2='99' stroke='%23DC2626' stroke-width='4'/%3E%3Crect x='80' y='48' width='18' height='40' fill='%23DC2626'/%3E%3Cline x1='118' y1='6' x2='118' y2='90' stroke='%23009944' stroke-width='4'/%3E%3Crect x='109' y='24' width='18' height='52' fill='%23009944'/%3E%3Cpolyline points='10,110 60,99 89,105 142,88' fill='none' stroke='%23009944' stroke-width='6.5' stroke-linejoin='miter'/%3E%3C/g%3E%3C/svg%3E"
@@ -289,18 +277,13 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230b0e14'/%3E%3Cg transform='translate(14,22)'%3E%3Cline x1='31' y1='42' x2='31' y2='100' stroke='%23DC2626' stroke-width='4.5'/%3E%3Crect x='22' y='54' width='18' height='36' fill='%23DC2626'/%3E%3Cline x1='60' y1='22' x2='60' y2='94' stroke='%23009944' stroke-width='4.5'/%3E%3Crect x='51' y='37' width='18' height='44' fill='%23009944'/%3E%3Cline x1='89' y1='34' x2='89' y2='99' stroke='%23DC2626' stroke-width='4.5'/%3E%3Crect x='80' y='48' width='18' height='40' fill='%23DC2626'/%3E%3Cline x1='118' y1='6' x2='118' y2='90' stroke='%23009944' stroke-width='4.5'/%3E%3Crect x='109' y='24' width='18' height='52' fill='%23009944'/%3E%3Cpolyline points='10,110 60,99 89,105 142,88' fill='none' stroke='%23009944' stroke-width='7' stroke-linejoin='miter'/%3E%3C/g%3E%3C/svg%3E"
   />
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Official TradingView Advanced Chart Library -->
   <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
 
-  <!-- Dark Luxury Design Tokens -->
   <script>
     tailwind.config = {
       theme: {
@@ -337,7 +320,6 @@
     };
   </script>
 
-  <!-- Overflow Guard & Dark Investing.com Filter -->
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -359,19 +341,15 @@
 
 <body id="app-body" class="bg-obsidian text-slate-100 font-rtl antialiased min-h-screen w-full max-w-[100vw] overflow-x-hidden selection:bg-gold/30 selection:text-gold-bright relative">
 
-  <!-- Subtle Top Ambient Gold Glow -->
   <div aria-hidden="true" class="fixed top-0 inset-x-0 h-52 max-w-[100vw] overflow-hidden bg-[radial-gradient(ellipse_at_top,rgba(245,184,46,0.09),transparent_70%)] pointer-events-none z-0"></div>
 
-  <!-- ================= MAIN CENTERED MOBILE-FIRST CONTAINER ================= -->
   <main class="relative z-10 w-full max-w-[520px] mx-auto px-3 pt-3 pb-8 flex flex-col gap-3.5">
 
     <!-- ================= 1. CLEAN & COMPACT STICKY HEADER ================= -->
     <header class="sticky top-2 z-50 rounded-2xl bg-card/95 backdrop-blur-xl border border-borderline px-3 py-2.5 shadow-luxury flex flex-col gap-2">
 
-      <!-- Top Header Row: Official Bahdinan Forex 4-Candlestick Logo + Utility Buttons -->
       <div class="flex items-center justify-between gap-2">
 
-        <!-- Prominent Bahdinan FX Brand Block -->
         <div class="flex items-center gap-2.5 min-w-0" dir="ltr">
           <div class="w-10 h-10 rounded-xl bg-obsidian border border-gold-bright/55 shadow-[0_0_16px_-4px_rgba(245,184,46,0.32)] flex items-center justify-center p-1 shrink-0">
             <svg class="w-full h-full" viewBox="0 0 152 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Bahdinan Forex Logo">
@@ -396,7 +374,6 @@
           </div>
         </div>
 
-        <!-- Right Controls: Compact Add-to-Home-Screen + Language Selector -->
         <div class="flex items-center gap-1.5 shrink-0">
           <button
             id="a2hs-btn"
@@ -459,7 +436,6 @@
         </div>
       </div>
 
-      <!-- Market Status Pill Row -->
       <div class="flex items-center justify-between gap-2 pt-2 border-t border-borderline/80">
         <div
           id="header-session-badge"
@@ -783,7 +759,7 @@ function calcBfxLot() {
 </script>
 
 <!-- ========================================================= -->
-<!-- Bahdinan FX — VIP Gold Indicator (100% Synced to Python)  -->
+<!-- Bahdinan FX — VIP Gold Indicator (100% Exact Match)       -->
 <!-- ========================================================= -->
 <section id="bfx-indicator-section" style="background:#0b0e14; padding:10px 16px; font-family:system-ui,-apple-system,sans-serif; direction:rtl; color:#ffffff;">
   <div style="max-width:500px; margin:0 auto; background:#141923; border:1.5px solid #d4af37; border-radius:16px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,0.45);">
@@ -794,7 +770,7 @@ function calcBfxLot() {
         <span style="font-size:16px; font-weight:800; color:#d4af37;">Bahdinan FX — XAUUSD</span>
       </div>
       <div style="display:flex; align-items:center; gap:10px;">
-        <span style="font-size:11px; background:#25D36622; color:#25D366; padding:3px 9px; border-radius:20px; border:1px solid #25D366; font-weight:700; white-space:nowrap;">● LIVE M5</span>
+        <span style="font-size:11px; background:#25D36622; color:#25D366; padding:3px 9px; border-radius:20px; border:1px solid #25D366; font-weight:700; white-space:nowrap;">● LIVE 5m</span>
         <span id="bfx-toggle-arrow" style="font-size:14px; color:#d4af37; transition:transform 0.25s ease; display:inline-block;">▼</span>
       </div>
     </button>
@@ -832,8 +808,8 @@ function calcBfxLot() {
           داتا دهێنە خاندن...
         </div>
 
-        <div style="background:#070a0f; border:1px solid #1e293b; border-radius:12px; padding:6px; margin-bottom:12px; position:relative;">
-          <canvas id="bfx-gold-chart" style="width:100%; height:245px; display:block;"></canvas>
+        <div style="background:#07090d; border:1px solid #1e293b; border-radius:12px; padding:6px; margin-bottom:12px; position:relative;">
+          <canvas id="bfx-gold-chart" style="width:100%; height:270px; display:block;"></canvas>
         </div>
 
         <div style="font-size:13px; color:#d4af37; font-weight:700; margin-bottom:8px;">📜 دوماهیک سیگنالێن بەرێ</div>
@@ -847,17 +823,18 @@ function calcBfxLot() {
 <script>
 (function() {
   const WORKER_URL = "https://bfx-vip.b-zakho200.workers.dev";
-  // 100% Synced to Python: ATR_PERIOD=26, ATR_MULTIPLIER=3.0, SL_MULTIPLIER=2.0
-  // TP1 = 30 pips ($3.0), TP2 = 70 pips ($7.0), TP3 = 120 pips ($12.0)
+  // Exact match to screenshot inputs:
+  // Algorithm Sensitivity = 3, Smoothing Multiplier = 25, Stop Loss Multiplier = 1.5
+  // Fixed TPs per user request: TP1 = 30 pips ($3.0), TP2 = 70 pips ($7.0), TP3 = 120 pips ($12.0)
   const CFG = {
-    atrPeriod: 26,
+    atrPeriod: 25,
     atrMult: 3.0,
-    slMult: 2.0,
+    slMult: 1.5,
     fixedTP: [3.0, 7.0, 12.0],
     rangeOffset: 5.0
   };
   const STORAGE_KEY = "bfx_vip_pass_v1";
-  const SIG_LOCK_KEY = "bfx_sig_times_v2";
+  const SIG_LOCK_KEY = "bfx_sig_times_v3";
 
   function safeGet(key) {
     try { return localStorage.getItem(key) || ""; } catch (e) { return ""; }
@@ -874,6 +851,7 @@ function calcBfxLot() {
   let isOpen = false;
   let activePassword = safeGet(STORAGE_KEY);
   let livePollTimer = null;
+  let countdownTimer = null;
 
   const toggleBtn = document.getElementById('bfx-toggle-btn');
   const toggleArrow = document.getElementById('bfx-toggle-arrow');
@@ -887,18 +865,30 @@ function calcBfxLot() {
   const logoutBtn = document.getElementById('bfx-logout-btn');
 
   function startLivePoll() {
-    if (livePollTimer) return;
-    livePollTimer = setInterval(function() {
-      if (!document.hidden && isOpen && activePassword && !isFetching) {
-        runBaizIndicator(false);
-      }
-    }, 3000);
+    if (!livePollTimer) {
+      livePollTimer = setInterval(function() {
+        if (!document.hidden && isOpen && activePassword && !isFetching) {
+          runBaizIndicator(false);
+        }
+      }, 3000);
+    }
+    if (!countdownTimer) {
+      countdownTimer = setInterval(function() {
+        if (!document.hidden && isOpen && activePassword && lastRenderState) {
+          drawChart(lastRenderState);
+        }
+      }, 1000);
+    }
   }
 
   function stopLivePoll() {
     if (livePollTimer) {
       clearInterval(livePollTimer);
       livePollTimer = null;
+    }
+    if (countdownTimer) {
+      clearInterval(countdownTimer);
+      countdownTimer = null;
     }
   }
 
@@ -978,24 +968,35 @@ function calcBfxLot() {
     refreshBtn.addEventListener('click', function() { runBaizIndicator(false); });
   }
 
-  // Parse TwelveData Baghdad time (open of M5 candle) -> exact 5m close timestamp & locked 12h AM/PM label
-  function parseCandleTime(dtStr) {
-    if (!dtStr) return { openMs: 0, closeMs: 0, label: "" };
-    const iso = String(dtStr).trim().replace(" ", "T");
-    const norm = iso.length === 16 ? iso + ":00" : iso;
-    const openMs = new Date(norm + "+03:00").getTime();
-    if (!Number.isFinite(openMs)) return { openMs: 0, closeMs: 0, label: String(dtStr) };
-    const alignedOpenMs = Math.floor(openMs / 300000) * 300000;
-    const closeMs = alignedOpenMs + 300000;
-    const bgd = new Date(closeMs + 3 * 60 * 60 * 1000);
+  function formatBgd12h(utcMs) {
+    const bgd = new Date(utcMs + 3 * 60 * 60 * 1000);
     let hour = bgd.getUTCHours();
     const minute = String(bgd.getUTCMinutes()).padStart(2, "0");
     const period = hour >= 12 ? "PM" : "AM";
     hour = hour % 12 || 12;
-    return { openMs: alignedOpenMs, closeMs: closeMs, label: hour + ":" + minute + " " + period };
+    return hour + ":" + minute + " " + period;
   }
 
-  // Wilder's RMA ATR (matches pandas_ta.atr(..., length=26))
+  // Strictly aligns M5 candle open time to 5m boundary; closeMs = openMs + 5m (100% immutable)
+  function parseCandleTime(dtStr) {
+    if (!dtStr) return { openMs: 0, closeMs: 0, label: "" };
+    const iso = String(dtStr).trim().replace(" ", "T");
+    const norm = iso.length === 16 ? iso + ":00" : iso;
+    const rawMs = new Date(norm + "+03:00").getTime();
+    if (!Number.isFinite(rawMs)) return { openMs: 0, closeMs: 0, label: String(dtStr) };
+    const alignedOpenMs = Math.floor(rawMs / 300000) * 300000;
+    const closeMs = alignedOpenMs + 300000;
+    return { openMs: alignedOpenMs, closeMs: closeMs, label: formatBgd12h(closeMs) };
+  }
+
+  function getBarCountdownText() {
+    const nowSec = Math.floor(Date.now() / 1000);
+    const remSec = 300 - (nowSec % 300);
+    const mm = String(Math.floor(remSec / 60)).padStart(2, "0");
+    const ss = String(remSec % 60).padStart(2, "0");
+    return mm + ":" + ss;
+  }
+
   function calcATR(highs, lows, closes, period) {
     const n = closes.length;
     const tr = new Array(n).fill(0);
@@ -1025,7 +1026,6 @@ function calcBfxLot() {
     return ema;
   }
 
-  // Matches Python TP/SL tracking after signal bar
   function evaluateSignal(sig, candles, endIdx) {
     let tp1Hit = false, tp2Hit = false, tp3Hit = false, slHit = false, locked = true;
     const isBuy = sig.type === 'BUY';
@@ -1045,6 +1045,20 @@ function calcBfxLot() {
       }
     }
     return { tp1Hit: tp1Hit, tp2Hit: tp2Hit, tp3Hit: tp3Hit, slHit: slHit, isActive: locked };
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
   }
 
   function drawChart(state) {
@@ -1069,10 +1083,10 @@ function calcBfxLot() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const w = rect.width, h = rect.height;
-    const rightAxisW = 62, chartW = w - rightAxisW;
+    const rightAxisW = 66, chartW = w - rightAxisW;
     const topPad = 14, botPad = 14, usableH = h - topPad - botPad;
 
-    const count = 52;
+    const count = 48;
     const start = Math.max(0, candles.length - count);
     const slice = candles.slice(start);
 
@@ -1089,7 +1103,7 @@ function calcBfxLot() {
       maxP = Math.max(maxP, latest.entry, latest.sl, latest.tp1, latest.tp2, latest.tp3);
     }
 
-    const pad = (maxP - minP) * 0.1 || 1;
+    const pad = (maxP - minP) * 0.12 || 1;
     minP -= pad; maxP += pad;
 
     function getY(p) { return topPad + usableH - ((p - minP) / (maxP - minP)) * usableH; }
@@ -1097,25 +1111,27 @@ function calcBfxLot() {
 
     ctx.clearRect(0, 0, w, h);
 
+    // Subtle TradingView-style grid
     ctx.font = '10px system-ui, sans-serif';
     ctx.textAlign = 'left';
     for (let g = 0; g <= 5; g++) {
       const pVal = minP + ((maxP - minP) * g) / 5;
       const y = getY(pVal);
-      ctx.strokeStyle = 'rgba(148,163,184,0.09)';
+      ctx.strokeStyle = 'rgba(148,163,184,0.08)';
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(chartW, y); ctx.stroke();
       ctx.fillStyle = '#64748b';
       ctx.fillText(pVal.toFixed(2), chartW + 5, y + 3);
     }
 
+    // Cloud fill (Display Cloud = ON)
     for (let i = start + 1; i < candles.length; i++) {
       const prevLine = trend[i - 1] === 1 ? upBand[i - 1] : dnBand[i - 1];
       const currLine = trend[i] === 1 ? upBand[i] : dnBand[i];
       if (isNaN(prevLine) || isNaN(currLine) || trend[i] !== trend[i - 1]) continue;
       const x1 = (i - 1 - start) * stepX + stepX / 2;
       const x2 = (i - start) * stepX + stepX / 2;
-      ctx.fillStyle = trend[i] === 1 ? 'rgba(0, 230, 118, 0.10)' : 'rgba(255, 61, 0, 0.10)';
+      ctx.fillStyle = trend[i] === 1 ? 'rgba(0, 230, 118, 0.13)' : 'rgba(255, 61, 0, 0.13)';
       ctx.beginPath();
       ctx.moveTo(x1, getY(candles[i - 1].close));
       ctx.lineTo(x2, getY(candles[i].close));
@@ -1124,8 +1140,9 @@ function calcBfxLot() {
       ctx.closePath(); ctx.fill();
     }
 
-    ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-    ctx.lineWidth = 1.3;
+    // EMA 200 white line
+    ctx.strokeStyle = 'rgba(255,255,255,0.82)';
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
     let emaStarted = false;
     for (let i = start; i < candles.length; i++) {
@@ -1135,18 +1152,25 @@ function calcBfxLot() {
     }
     ctx.stroke();
 
+    // Heatmap Candles (Display Heatmap = ON)
     slice.forEach(function(c, idx) {
+      const absIdx = start + idx;
       const x = idx * stepX + stepX / 2;
-      const col = c.close >= c.open ? '#089981' : '#f23645';
+      const isUpBar = c.close >= c.open;
+      const isBullTrend = trend[absIdx] === 1;
+      const col = isBullTrend
+        ? (isUpBar ? '#00e676' : '#089981')
+        : (isUpBar ? '#b91c1c' : '#ff3d00');
       ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(x, getY(c.high)); ctx.lineTo(x, getY(c.low)); ctx.stroke();
       const bodyTop = getY(Math.max(c.open, c.close));
       const bodyBot = getY(Math.min(c.open, c.close));
-      const bodyW = Math.max(2, stepX * 0.62);
+      const bodyW = Math.max(2.2, stepX * 0.64);
       ctx.fillRect(x - bodyW / 2, bodyTop, bodyW, Math.max(1.5, bodyBot - bodyTop));
     });
 
-    ctx.lineWidth = 2;
+    // Step-line SuperTrend
+    ctx.lineWidth = 2.2;
     for (let i = start + 1; i < candles.length; i++) {
       const prevLine = trend[i - 1] === 1 ? upBand[i - 1] : dnBand[i - 1];
       const currLine = trend[i] === 1 ? upBand[i] : dnBand[i];
@@ -1158,59 +1182,66 @@ function calcBfxLot() {
       ctx.stroke();
     }
 
+    // Active Signal Kurdish Callout Pills & Price Tags (matches screenshot 1)
     if (latest) {
-      const startX = Math.max(0, latest.index - start) * stepX;
+      const isBuy = latest.type === 'BUY';
       const levels = [
-        { price: latest.sl,    color: '#ef4444' },
-        { price: latest.entry, color: '#d4af37' },
-        { price: latest.tp1,   color: '#22c55e' },
-        { price: latest.tp2,   color: '#06b6d4' },
-        { price: latest.tp3,   color: '#eab308' }
+        { price: latest.tp3,   bg: '#eab308', fg: '#0b0e14', text: 'ئارمانجا 3: ' + latest.tp3.toFixed(2) },
+        { price: latest.tp2,   bg: '#06b6d4', fg: '#0b0e14', text: 'ئارمانجا 2: ' + latest.tp2.toFixed(2) },
+        { price: latest.tp1,   bg: '#22c55e', fg: '#0b0e14', text: 'ئارمانجا 1: ' + latest.tp1.toFixed(2) },
+        { price: latest.entry, bg: isBuy ? '#00e676' : '#ef4444', fg: isBuy ? '#0b0e14' : '#ffffff', text: (isBuy ? 'کڕین (Buy): ' : 'فرۆشتن (Sell): ') + latest.entry.toFixed(2) },
+        { price: latest.sl,    bg: '#ef4444', fg: '#ffffff', text: 'ڕاوەستاندنا زیانی: ' + latest.sl.toFixed(2) }
       ];
-      ctx.save(); ctx.setLineDash([4, 3]);
+
+      ctx.save(); ctx.setLineDash([3, 3]);
       levels.forEach(function(lv) {
         const y = getY(lv.price);
-        ctx.strokeStyle = lv.color; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(startX, y); ctx.lineTo(chartW, y); ctx.stroke();
+        ctx.strokeStyle = lv.bg; ctx.lineWidth = 0.9;
+        ctx.beginPath(); ctx.moveTo(Math.max(0, latest.index - start) * stepX, y); ctx.lineTo(chartW, y); ctx.stroke();
       });
       ctx.restore();
 
       levels.forEach(function(lv) {
         const y = getY(lv.price);
-        ctx.fillStyle = lv.color;
+        // Right price axis badge
+        ctx.fillStyle = lv.bg;
         ctx.fillRect(chartW + 2, y - 7, rightAxisW - 4, 14);
-        ctx.fillStyle = '#0b0e14';
+        ctx.fillStyle = lv.fg;
         ctx.font = 'bold 9px system-ui, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(lv.price.toFixed(1), chartW + rightAxisW / 2, y + 3);
+        ctx.fillText(lv.price.toFixed(2), chartW + rightAxisW / 2, y + 3);
+
+        // Kurdish pill callout inside right side of chart (just like screenshot)
+        ctx.font = 'bold 9.5px system-ui, sans-serif';
+        const pillW = Math.min(chartW - 12, ctx.measureText(lv.text).width + 14);
+        const pillX = chartW - pillW - 6;
+        const pillY = Math.max(4, Math.min(h - 18, y - 8));
+        ctx.fillStyle = lv.bg;
+        drawRoundedRect(ctx, pillX, pillY, pillW, 16, 4);
+        ctx.fill();
+        ctx.fillStyle = lv.fg;
+        ctx.textAlign = 'center';
+        ctx.fillText(lv.text, pillX + pillW / 2, pillY + 11.5);
       });
     }
 
-    signals.forEach(function(s) {
-      if (s.index >= start && s.index < candles.length) {
-        const x = (s.index - start) * stepX + stepX / 2;
-        const isBuy = s.type === 'BUY';
-        const y = isBuy ? getY(candles[s.index].low) + 12 : getY(candles[s.index].high) - 6;
-        ctx.fillStyle = isBuy ? '#00e676' : '#ff3d00';
-        ctx.font = 'bold 10px system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(isBuy ? '▲ BUY' : '▼ SELL', x, Math.max(12, Math.min(h - 4, y)));
-      }
-    });
-
+    // Live GOLD Price + 5m Bar Countdown Badge on Right Axis (matches TradingView screenshot)
     const liveP = candles[candles.length - 1].close;
     const liveY = getY(liveP);
     ctx.save(); ctx.setLineDash([2, 2]);
-    ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(0, 230, 118, 0.55)'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(0, liveY); ctx.lineTo(chartW, liveY); ctx.stroke();
     ctx.restore();
 
+    ctx.fillStyle = '#089981';
+    ctx.fillRect(chartW + 2, liveY - 12, rightAxisW - 4, 24);
     ctx.fillStyle = '#ffffff';
-    ctx.fillRect(chartW + 2, liveY - 8, rightAxisW - 4, 16);
-    ctx.fillStyle = '#0b0e14';
     ctx.font = 'bold 9.5px system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(liveP.toFixed(2), chartW + rightAxisW / 2, liveY + 3.5);
+    ctx.fillText(liveP.toFixed(2), chartW + rightAxisW / 2, liveY - 1.5);
+    ctx.font = '8.5px system-ui, sans-serif';
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillText(getBarCountdownText(), chartW + rightAxisW / 2, liveY + 9);
   }
 
   async function runBaizIndicator(fromUnlock) {
@@ -1242,6 +1273,9 @@ function calcBfxLot() {
       let sigTimesChanged = false;
 
       const nowMs = Date.now();
+      // Current forming 5m bucket open timestamp (any bar >= this is STILL FORMING and must never fire)
+      const currentBucketOpenMs = Math.floor(nowMs / 300000) * 300000;
+
       const candles = data.values.slice().reverse().map(function(k) {
         const parsed = parseCandleTime(k.datetime);
         return {
@@ -1302,17 +1336,22 @@ function calcBfxLot() {
         else if (closes[i] < upBand[i - 1]) trend[i] = -1;
         else trend[i] = trend[i - 1];
 
-        // Strictly evaluate closed 5m candles (like Python's trend[-2] / close.iloc[-2])
-        const isClosedCandle = !candles[i].isLive && (i < n - 1 || (candles[i].closeMs > 0 && nowMs >= candles[i].closeMs));
+        // Strictly closed 5m bars ONLY (never the live tail bar and never the currently forming 5m bucket)
+        const isClosedCandle = (i <= n - 2) && !candles[i].isLive && candles[i].openMs > 0 && (candles[i].openMs < currentBucketOpenMs);
         if (isClosedCandle && trend[i] !== trend[i - 1]) {
           const entry = closes[i];
           const isBuy = trend[i] === 1;
           const sigType = isBuy ? 'BUY' : 'SELL';
-          const sigKey = sigType + '_' + entry.toFixed(2);
-          if (!lockedSigTimes[sigKey] && candles[i].time) {
-            lockedSigTimes[sigKey] = candles[i].time;
+          const bucketKey = sigType + '_' + candles[i].openMs;
+          const prevBucketKey = sigType + '_' + (candles[i].openMs - 300000);
+          const nextBucketKey = sigType + '_' + (candles[i].openMs + 300000);
+          const lockedLabel = lockedSigTimes[bucketKey] || lockedSigTimes[prevBucketKey] || lockedSigTimes[nextBucketKey] || candles[i].time;
+
+          if (!lockedSigTimes[bucketKey] && lockedLabel) {
+            lockedSigTimes[bucketKey] = lockedLabel;
             sigTimesChanged = true;
           }
+
           signals.push({
             index: i,
             type: sigType,
@@ -1322,7 +1361,7 @@ function calcBfxLot() {
             tp2: isBuy ? entry + CFG.fixedTP[1] : entry - CFG.fixedTP[1],
             tp3: isBuy ? entry + CFG.fixedTP[2] : entry - CFG.fixedTP[2],
             sl: isBuy ? entry - (CFG.slMult * atr[i]) : entry + (CFG.slMult * atr[i]),
-            time: lockedSigTimes[sigKey] || candles[i].time
+            time: lockedLabel
           });
         }
       }
@@ -1344,7 +1383,7 @@ function calcBfxLot() {
       const isBuy = latest.type === 'BUY';
       const color = isBuy ? '#25D366' : '#ef4444';
       const icon = isBuy ? '🟢' : '🔴';
-      const entryLabel = isBuy ? 'Buy' : 'Sell';
+      const entryLabel = isBuy ? 'کڕین (Buy)' : 'فرۆشتن (Sell)';
       const st = evaluateSignal(latest, candles, n - 1);
 
       let statusLabel = 'چالاکە ●', statusBg = '#25D36622', statusColor = '#25D366';
@@ -1377,14 +1416,14 @@ function calcBfxLot() {
               '<div style="font-size:11px; color:#94a3b8; margin-top:2px;" dir="ltr">Range: ' + latest.entry.toFixed(2) + ' — ' + latest.rLimit.toFixed(2) + '</div>' +
             '</div>' +
             '<div style="background:#141923; border:1px solid #ef4444; border-radius:10px; padding:9px; color:#fca5a5; display:flex; flex-direction:column; justify-content:center;">' +
-              '<div style="font-weight:700;">🛑 Stop</div>' +
+              '<div style="font-weight:700;">🛑 ڕاوەستاندنا زیانی</div>' +
               '<div style="font-size:15px; font-weight:800; margin-top:4px;" dir="ltr">' + latest.sl.toFixed(2) + '</div>' +
             '</div>' +
           '</div>' +
           '<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; font-size:12px;">' +
-            '<div style="' + tp1Style + ' border-radius:10px; padding:8px; transition:all 0.25s;">🎯 TP1 ' + (st.tp1Hit ? '✅' : '') + '<br><b style="font-size:13px;" dir="ltr">' + latest.tp1.toFixed(2) + '</b></div>' +
-            '<div style="' + tp2Style + ' border-radius:10px; padding:8px; transition:all 0.25s;">🎯 TP2 ' + (st.tp2Hit ? '✅' : '') + '<br><b style="font-size:13px;" dir="ltr">' + latest.tp2.toFixed(2) + '</b></div>' +
-            '<div style="' + tp3Style + ' border-radius:10px; padding:8px; transition:all 0.25s;">🎯 TP3 ' + (st.tp3Hit ? '🏆' : '') + '<br><b style="font-size:13px;" dir="ltr">' + latest.tp3.toFixed(2) + '</b></div>' +
+            '<div style="' + tp1Style + ' border-radius:10px; padding:8px; transition:all 0.25s;">🎯 ئارمانجا 1 ' + (st.tp1Hit ? '✅' : '') + '<br><b style="font-size:13px;" dir="ltr">' + latest.tp1.toFixed(2) + '</b></div>' +
+            '<div style="' + tp2Style + ' border-radius:10px; padding:8px; transition:all 0.25s;">🎯 ئارمانجا 2 ' + (st.tp2Hit ? '✅' : '') + '<br><b style="font-size:13px;" dir="ltr">' + latest.tp2.toFixed(2) + '</b></div>' +
+            '<div style="' + tp3Style + ' border-radius:10px; padding:8px; transition:all 0.25s;">🎯 ئارمانجا 3 ' + (st.tp3Hit ? '🏆' : '') + '<br><b style="font-size:13px;" dir="ltr">' + latest.tp3.toFixed(2) + '</b></div>' +
           '</div>';
       }
 
