@@ -1051,16 +1051,15 @@ function calcBfxLot() {
 
   function formatToAMPM(dtStr) {
   if (!dtStr) return "";
-  const iso = String(dtStr).trim().replace(" ", "T");
-  const norm = iso.length === 16 ? iso + ":00" : iso;
-  const ms = new Date(norm + "+03:00").getTime();
-  if (!Number.isFinite(ms)) return dtStr;
-  const closeMs = (Math.floor(ms / 300000) * 300000) + (5 * 60 * 1000);
-  const bgd = new Date(closeMs + 3 * 60 * 60 * 1000);
-  let hour = bgd.getUTCHours();
-  const minute = String(bgd.getUTCMinutes()).padStart(2, "0");
+  const s = String(dtStr).trim();
+  const timePart = s.indexOf(" ") !== -1 ? s.split(" ")[1] : s;
+  const parts = timePart.split(":");
+  let hour = parseInt(parts[0], 10);
+  const minute = String(parts[1] || "00").padStart(2, "0");
+  if (isNaN(hour)) return dtStr;
   const period = hour >= 12 ? "PM" : "AM";
-  hour = hour % 12 || 12;
+  hour = hour % 12;
+  if (hour === 0) hour = 12;
   return hour + ":" + minute + " " + period;
 }
 
