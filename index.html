@@ -2942,6 +2942,303 @@ function calcBfxLot() {
       🚀 تۆمارکرن و ڤەکرنا هەژمارێ (Register)
     </a>
   </section>
+<!-- ==================== B4iz Ai — پشکنینا بازاڕی بۆ هەمیان ==================== -->
+<style>
+  #b4iz-ai-wrap {
+    max-width: 560px;
+    margin: 12px auto 14px auto;
+    font-family: system-ui, -apple-system, sans-serif;
+    direction: rtl;
+  }
+  #b4iz-ai-trigger {
+    width: 100%;
+    background: linear-gradient(135deg, #171d2b 0%, #0b0f17 100%);
+    border: 2px solid rgba(212, 175, 55, 0.78);
+    border-radius: 18px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: 0 8px 26px rgba(212, 175, 55, 0.14);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    text-align: right;
+  }
+  #b4iz-ai-trigger:active {
+    transform: scale(0.985);
+  }
+  .b4iz-title-big {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    color: #f6e27a;
+    text-shadow: 0 2px 12px rgba(212, 175, 55, 0.35);
+    line-height: 1.15;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .b4iz-sub-txt {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .b4iz-open-pill {
+    background: linear-gradient(135deg, #e5c158, #c59b27);
+    color: #07090e;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+  }
+  #b4iz-ai-drawer {
+    display: none;
+    background: #101520;
+    border: 1.5px solid rgba(212, 175, 55, 0.55);
+    border-top: none;
+    border-radius: 0 0 18px 18px;
+    padding: 13px;
+    margin-top: -10px;
+    padding-top: 20px;
+  }
+  #b4iz-ai-wrap.is-open #b4iz-ai-trigger {
+    border-radius: 18px 18px 0 0;
+  }
+  #b4iz-ai-wrap.is-open #b4iz-ai-drawer {
+    display: block;
+  }
+  .b4iz-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .b4iz-chip {
+    background: #080b11;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    color: #f6e27a;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .b4iz-arena {
+    position: relative;
+    background: radial-gradient(circle at center, #0c1018 0%, #05070a 100%);
+    border: 1.5px solid #232d3f;
+    border-radius: 14px;
+    height: 290px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .b4iz-watermark {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    user-select: none;
+    font-family: Georgia, serif;
+    font-size: 62px;
+    font-weight: 900;
+    letter-spacing: 10px;
+    color: rgba(212, 175, 55, 0.055);
+    direction: ltr;
+  }
+  #b4iz-chat-box {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    padding: 11px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .b4iz-msg {
+    padding: 10px 13px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+  }
+  .b4iz-user {
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    color: #fff;
+    align-self: flex-start;
+    max-width: 88%;
+  }
+  .b4iz-bot {
+    background: rgba(15, 20, 30, 0.94);
+    border: 1px solid #2b364a;
+    color: #f8fafc;
+    align-self: flex-end;
+    width: 100%;
+  }
+  .b4iz-input-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  #b4iz-input {
+    flex: 1;
+    background: #080b11;
+    border: 1px solid #334155;
+    color: #fff;
+    padding: 11px 12px;
+    border-radius: 11px;
+    font-size: 14px;
+    outline: none;
+    margin: 0;
+  }
+  #b4iz-input:focus {
+    border-color: #d4af37;
+  }
+  #b4iz-send-btn {
+    background: linear-gradient(135deg, #e5c158, #c59b27);
+    color: #07090e;
+    border: none;
+    border-radius: 11px;
+    padding: 11px 15px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+</style>
 
+<script>
+(function() {
+  if (document.getElementById("b4iz-ai-wrap")) return;
+
+  // خۆکار لینکێ Cloudflare Worker د ناڤ مالپەڕی دا دبینیت
+  var workerUrl = "";
+  var scripts = document.getElementsByTagName("script");
+  for (var i = 0; i < scripts.length; i++) {
+    var txt = scripts[i].textContent || "";
+    var m = txt.match(/https:\/\/[a-zA-Z0-9.-]+\.workers\.dev/);
+    if (m) {
+      workerUrl = m[0];
+      break;
+    }
+  }
+  if (!workerUrl) workerUrl = "https://bfx-vip.bzakho200-eng.workers.dev";
+
+  var wrap = document.createElement("div");
+  wrap.id = "b4iz-ai-wrap";
+  wrap.innerHTML =
+    '<button type="button" id="b4iz-ai-trigger">' +
+      '<div>' +
+        '<div class="b4iz-title-big">🤖 B4iz Ai</div>' +
+        '<div class="b4iz-sub-txt">بۆ پشکنینا بازاڕێ زێڕی تلا خۆ لێبدە 👆</div>' +
+      '</div>' +
+      '<span id="b4iz-toggle-pill" class="b4iz-open-pill">⚡ ڤەکرن</span>' +
+    '</button>' +
+    '<div id="b4iz-ai-drawer">' +
+      '<div class="b4iz-chips">' +
+        '<button type="button" class="b4iz-chip" data-b4iz-q="شڕۆڤەیا نۆکە یا زێڕی ل سەر 1H و 4H بدە من">📊 شڕۆڤەیا نۆکە یا زێڕی</button>' +
+        '<button type="button" class="b4iz-chip" data-b4iz-q="تەنێ هەواڵێن ئەڤرۆ و سوبەهی یێن زێڕی بومن بێژە">📰 هەواڵێن ئەڤرۆ و سوبەهی</button>' +
+        '<button type="button" class="b4iz-chip" data-b4iz-q="زۆنێن فرۆتنێ ل سەر بازاڕێ نۆکە و زۆنێن کڕینێ ل بن بازاڕێ زیندی دیار بکە">🎯 زۆنێن کڕین و فرۆتنێ</button>' +
+      '</div>' +
+      '<div class="b4iz-arena">' +
+        '<div class="b4iz-watermark">B4iz</div>' +
+        '<div id="b4iz-chat-box">' +
+          '<div class="b4iz-msg b4iz-bot">🤖 ب خێر بێی بەڕێز، ئەز <strong style="color:#f6e27a;">B4iz Ai</strong> مە، شڕۆڤەکارێ تایبەت یێ بازاڕێ زێڕی. پسیارا خۆ بکە!</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="b4iz-input-row">' +
+        '<input id="b4iz-input" type="text" placeholder="پسیارەکێ ژ B4iz Ai بکە...">' +
+        '<button type="button" id="b4iz-send-btn">⚡ فرێکرن</button>' +
+      '</div>' +
+    '</div>';
+
+  // دانانا B4iz Ai ڕێک ل سەر بەشێ بازاڕێ زیندی
+  var placed = false;
+  var candidates = document.querySelectorAll("section, .card, .box, main > div, .container > div, body > div");
+  for (var j = 0; j < candidates.length; j++) {
+    var el = candidates[j];
+    var t = el.textContent || "";
+    if (t.indexOf("بازاڕێ زیندی") !== -1 || t.indexOf("XAUUSD") !== -1 || t.indexOf("سیگنال") !== -1) {
+      if (el.parentNode) {
+        el.parentNode.insertBefore(wrap, el);
+        placed = true;
+        break;
+      }
+    }
+  }
+  if (!placed) {
+    document.body.insertBefore(wrap, document.body.firstChild);
+  }
+
+  var trigger = document.getElementById("b4iz-ai-trigger");
+  var pill = document.getElementById("b4iz-toggle-pill");
+  var chatBox = document.getElementById("b4iz-chat-box");
+  var inputEl = document.getElementById("b4iz-input");
+  var sendBtn = document.getElementById("b4iz-send-btn");
+  var history = [];
+
+  trigger.addEventListener("click", function() {
+    var open = wrap.classList.toggle("is-open");
+    pill.textContent = open ? "✕ گرتن" : "⚡ ڤەکرن";
+  });
+
+  function addMsg(role, text) {
+    var d = document.createElement("div");
+    d.className = "b4iz-msg " + (role === "user" ? "b4iz-user" : "b4iz-bot");
+    d.textContent = text;
+    chatBox.appendChild(d);
+    chatBox.scrollTop = chatBox.scrollHeight;
+    return d;
+  }
+
+  async function askB4iz(customQ) {
+    var q = (customQ || inputEl.value || "").trim();
+    if (!q) return;
+    if (!customQ) inputEl.value = "";
+
+    addMsg("user", q);
+    var waitEl = addMsg("model", "🤖 B4iz Ai یێ پشکنینا بازاڕی دکەت...");
+    sendBtn.disabled = true;
+
+    try {
+      var res = await fetch(workerUrl + "/api/ai-market", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: q, history: history })
+      });
+      var data = await res.json();
+      sendBtn.disabled = false;
+
+      if (!data.ok) {
+        waitEl.textContent = data.error || "کێشەیەک چێبوو!";
+        waitEl.style.color = "#f87171";
+        return;
+      }
+
+      waitEl.textContent = data.reply;
+      history.push({ role: "user", text: q });
+      history.push({ role: "model", text: data.reply });
+    } catch (e) {
+      sendBtn.disabled = false;
+      waitEl.textContent = "⚠️ پەیوەندی نەهاتە گرێدان، دووبارە تاقی بکەڤە.";
+      waitEl.style.color = "#f87171";
+    }
+  }
+
+  sendBtn.addEventListener("click", function() { askB4iz(); });
+  inputEl.addEventListener("keydown", function(e) { if (e.key === "Enter") askB4iz(); });
+  wrap.addEventListener("click", function(e) {
+    var chip = e.target.closest("[data-b4iz-q]");
+    if (chip) askB4iz(chip.getAttribute("data-b4iz-q"));
+  });
+})();
+</script>
 </body>
 </html>
