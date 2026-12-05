@@ -1515,33 +1515,165 @@ function calcBfxLot() {
         </button>
       </div>
 
-      <div id="news-panel-kurdish" class="flex flex-col gap-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-obsidian border border-borderline" role="group">
-            <button
-              id="range-week-btn"
-              type="button"
-              class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all duration-200 bg-gold-bright/20 border border-gold-bright/45 text-gold-bright"
-            >
-              ئەڤ حەفتیە
-            </button>
-            <button
-              id="range-all-btn"
-              type="button"
-              class="px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 border border-transparent text-slate-300 hover:text-white hover:bg-white/[0.04]"
-            >
-              هەمی هەیڤا ١٢
-            </button>
-          </div>
+  <!-- پەنجەرەیێن ڤەشارتی دا کۆدێ کەڤن یێ خوارێ چ کێشەیان نەکەت -->
+  <div class="hidden">
+    <button id="range-week-btn" type="button"></button>
+    <button id="range-all-btn" type="button"></button>
+    <div id="december-news-list"></div>
+  </div>
 
-          <span class="font-num text-[10px] font-semibold text-slate-400 px-2.5 py-1 rounded-lg bg-obsidian border border-borderline shrink-0" dir="ltr">
-            UTC+3
-          </span>
-        </div>
+  <style>
+    .bfx-news-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      direction: rtl;
+    }
+    .bfx-pill-month {
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid #d4af37;
+      color: #d4af37;
+      padding: 5px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .bfx-pill-utc {
+      background: #0b0e14;
+      border: 1px solid #263042;
+      color: #94a3b8;
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      direction: ltr;
+    }
+    .bfx-news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      direction: rtl;
+    }
+    .bfx-news-card {
+      background: #0b0e14;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .bfx-news-card.bfx-hidden-news {
+      display: none;
+    }
+    .bfx-news-list.show-all .bfx-news-card.bfx-hidden-news {
+      display: block;
+    }
+    .bfx-news-title {
+      color: #f8fafc;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 9px;
+      line-height: 1.5;
+    }
+    .bfx-news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .bfx-news-date {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #d4af37;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .bfx-news-time {
+      background: #141923;
+      border: 1px solid #263042;
+      color: #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      direction: ltr;
+    }
+    .bfx-more-btn {
+      width: 100%;
+      margin-top: 10px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1.5px solid #d4af37;
+      color: #d4af37;
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+  </style>
 
-        <div id="december-news-list" class="flex flex-col gap-2.5"></div>
-      </div>
+  <div class="bfx-news-bar">
+    <span class="bfx-pill-month">هەیڤا ١٢</span>
+    <span class="bfx-pill-utc">UTC+3</span>
+  </div>
 
+  <div id="bfx-dec-news-box" class="bfx-news-list"></div>
+
+  <button type="button" id="bfx-toggle-news-btn" class="bfx-more-btn">
+    دیتنا زێدەتر ▾
+  </button>
+
+  <script>
+  (function() {
+    var decNews = [
+      { title: "🇺🇸 پێڤەرێ پیشەسازیا ئەمریکا (ISM Manufacturing PMI)", date: "01/12/2026 سێ شەمب", time: "6:00 PM" },
+      { title: "🇺🇸 دەرفەتێن کاری ل ئەمریکا (JOLTS Job Openings)", date: "01/12/2026 سێ شەمب", time: "6:00 PM" },
+      { title: "🇺🇸 گوهۆڕینا کارمەندێن کەرتێ تایبەت (ADP)", date: "02/12/2026 چوار شەمب", time: "4:15 PM" },
+      { title: "🇺🇸 داخوازیێن بێکاریێ ل ئەمریکا (Initial Jobless Claims)", date: "03/12/2026 پێنج شەمب", time: "4:30 PM" },
+      { title: "🇺🇸 پێڤەرێ خزمەتگوزاریا ئەمریکا (ISM Services PMI)", date: "03/12/2026 پێنج شەمب", time: "6:00 PM" },
+      { title: "🇺🇸 ڕاپۆرتا کارێ ئەمریکا (NFP) و ڕێژا بێکاریێ", date: "04/12/2026 ئەینی", time: "4:30 PM" },
+      { title: "🇺🇸 بریارا ڕێژا سوودێ یا بانکا فیدرالی (FOMC)", date: "09/12/2026 چوار شەمب", time: "10:00 PM" },
+      { title: "🇺🇸 کۆنگرێ ڕۆژنامەڤانی یێ بانکا فیدرالی (Jerome Powell)", date: "09/12/2026 چوار شەمب", time: "10:30 PM" },
+      { title: "🇺🇸 پێڤەرێ هەڵاوسانا ئەمریکا (CPI)", date: "10/12/2026 پێنج شەمب", time: "4:30 PM" },
+      { title: "🇺🇸 داخوازیێن بێکاریێ ل ئەمریکا (Initial Jobless Claims)", date: "10/12/2026 پێنج شەمب", time: "4:30 PM" },
+      { title: "🇺🇸 پێڤەرێ نرخێن بەرهەمهێنەران (PPI)", date: "11/12/2026 ئەینی", time: "4:30 PM" },
+      { title: "🇺🇸 فرۆتنا تاکفرۆشی ل ئەمریکا (US Retail Sales)", date: "15/12/2026 سێ شەمب", time: "4:30 PM" },
+      { title: "🇺🇸 پێڤەرێ سەرەتایی یێ پیشەسازی و خزمەتگوزاری (Flash PMI)", date: "16/12/2026 چوار شەمب", time: "5:45 PM" },
+      { title: "🇺🇸 داخوازیێن بێکاریێ ل ئەمریکا (Initial Jobless Claims)", date: "17/12/2026 پێنج شەمب", time: "4:30 PM" },
+      { title: "🇺🇸 باوەریا بکارهێنەرێن ئەمریکا (CB Consumer Confidence)", date: "22/12/2026 سێ شەمب", time: "6:00 PM" },
+      { title: "🇺🇸 گەشەیا ئابووری یا ئەمریکا (Final GDP Q3)", date: "23/12/2026 چوار شەمب", time: "4:30 PM" },
+      { title: "🇺🇸 پێڤەرێ هەڵاوسانا فیدرالی (Core PCE Price Index)", date: "23/12/2026 چوار شەمب", time: "4:30 PM" },
+      { title: "🇺🇸 داخوازیێن کەلوپەلێن دومدرێژ (Durable Goods Orders)", date: "23/12/2026 چوار شەمب", time: "4:30 PM" },
+      { title: "🇺🇸 داخوازیێن بێکاریێ ل ئەمریکا (Initial Jobless Claims)", date: "24/12/2026 پێنج شەمب", time: "4:30 PM" },
+      { title: "🇺🇸 کۆنووسی کۆمبوونا بانکا فیدرالی (FOMC Meeting Minutes)", date: "30/12/2026 چوار شەمب", time: "10:00 PM" },
+      { title: "🇺🇸 داخوازیێن بێکاریێ ل ئەمریکا (Initial Jobless Claims)", date: "31/12/2026 پێنج شەمب", time: "4:30 PM" }
+    ];
+
+    var listEl = document.getElementById("bfx-dec-news-box");
+    var btnEl = document.getElementById("bfx-toggle-news-btn");
+    var html = "";
+
+    for (var i = 0; i < decNews.length; i++) {
+      var hiddenCls = i >= 6 ? " bfx-hidden-news" : "";
+      html +=
+        '<div class="bfx-news-card' + hiddenCls + '">' +
+          '<div class="bfx-news-title">' + decNews[i].title + '</div>' +
+          '<div class="bfx-news-meta">' +
+            '<span class="bfx-news-date">' + decNews[i].date + '</span>' +
+            '<span class="bfx-news-time">' + decNews[i].time + '</span>' +
+          '</div>' +
+        '</div>';
+    }
+    listEl.innerHTML = html;
+
+    btnEl.addEventListener("click", function() {
+      var expanded = listEl.classList.toggle("show-all");
+      btnEl.textContent = expanded ? "کێمتر نیشان بدە ▴" : "دیتنا زێدەتر ▾";
+    });
+  })();
+  </script>
       <div
         id="news-panel-live"
         dir="ltr"
