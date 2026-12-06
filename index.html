@@ -236,6 +236,25 @@
           showMarketClosedCard();
         }
         renderOffersSection(cfg.offers, cfg.theme);
+                if (cfg.links) {
+          document.querySelectorAll("a, button").forEach(function(el) {
+            var href = el.getAttribute("href") || "";
+            var txt = el.textContent || "";
+            if (href.indexOf("prime-desk") !== -1 || txt.indexOf("تۆمارکرن و ڤەکرنا هەژمارێ") !== -1 || txt.indexOf("Register") !== -1) {
+              if (cfg.links.registerText) el.textContent = cfg.links.registerText;
+              if (cfg.links.registerLink) {
+                if (el.tagName === "A") {
+                  el.setAttribute("href", cfg.links.registerLink);
+                  el.setAttribute("target", "_blank");
+                }
+                el.onclick = function(e) {
+                  e.preventDefault();
+                  window.open(cfg.links.registerLink, "_blank");
+                };
+              }
+            }
+          });
+        }
       }).catch(function() {});
   }
 
