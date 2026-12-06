@@ -430,6 +430,18 @@
                   <span class="font-rtl">العربية</span>
                   <span class="lang-check hidden text-gold-bright font-bold">✓</span>
                 </button>
+                                <button type="button" role="menuitem" data-lang="tr" class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-white/5 transition">
+                  <span class="font-ltr">🇹🇷 Türkçe</span>
+                  <span class="lang-check hidden text-gold">✓</span>
+                </button>
+                <button type="button" role="menuitem" data-lang="de" class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-white/5 transition">
+                  <span class="font-ltr">🇩🇪 Deutsch</span>
+                  <span class="lang-check hidden text-gold">✓</span>
+                </button>
+                <button type="button" role="menuitem" data-lang="fr" class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-white/5 transition">
+                  <span class="font-ltr">🇫🇷 Français</span>
+                  <span class="lang-check hidden text-gold">✓</span>
+                </button>
               </div>
             </div>
           </div>
@@ -3237,6 +3249,255 @@ function calcBfxLot() {
   wrap.addEventListener("click", function(e) {
     var chip = e.target.closest("[data-b4iz-q]");
     if (chip) askB4iz(chip.getAttribute("data-b4iz-q"));
+  });
+})();
+</script>
+  <script>
+(function() {
+  var EXTRA_LANGS = {
+    tr: {
+      dir: "ltr",
+      menuTitle: "Dil Seçimi",
+      aiPlaceholder: "Altın (XAUUSD) veya sinyaller hakkında soru sorun...",
+      aiWelcome: "🤖 Merhaba, ben B4iz Ai — Forex ve Altın (XAUUSD) piyasası özel yapay zekâ analistiyim.",
+      registerBtn: "🚀 Hesap Aç ve Kayıt Ol (Register)",
+      noNews: "📅 Bu ay için planlanmış ekonomik haber bulunmuyor.",
+      dict: [
+        ["پەرتووکخانا Bahdinan FX", "📚 Bahdinan FX Kütüphanesi"],
+        ["تۆمارکرن و ڤەکرنا هەژمارێ (Register)", "🚀 Hesap Aç ve Kayıt Ol (Register)"],
+        ["هەواڵێن زێڕی", "Ekonomik Altın Haberleri"],
+        ["شڕۆڤەکارێ تایبەت", "Özel Piyasa Analisti"],
+        ["سیگنالێن زێڕی", "Altın Sinyalleri (XAUUSD)"],
+        ["چوونا ژۆر", "Giriş Yap"],
+        ["فرێکرن", "Gönder"],
+        ["کڕین", "AL (BUY)"],
+        ["فرۆشتن", "SAT (SELL)"],
+        ["بازاڕ گرتیە", "Piyasa Kapalı"]
+      ]
+    },
+    de: {
+      dir: "ltr",
+      menuTitle: "Sprache wählen",
+      aiPlaceholder: "Frage zu Gold (XAUUSD) oder Signalen stellen...",
+      aiWelcome: "🤖 Willkommen, ich bin B4iz Ai — Ihr spezialisierter KI-Analyst für Forex und Gold (XAUUSD).",
+      registerBtn: "🚀 Konto eröffnen & Registrieren",
+      noNews: "📅 Für diesen Monat sind keine Wirtschaftsnachrichten eingetragen.",
+      dict: [
+        ["پەرتووکخانا Bahdinan FX", "📚 Bahdinan FX Bibliothek"],
+        ["تۆمارکرن و ڤەکرنا هەژمارێ (Register)", "🚀 Konto eröffnen & Registrieren"],
+        ["هەواڵێن زێڕی", "Wirtschaftsnachrichten Gold"],
+        ["شڕۆڤەکارێ تایبەت", "KI-Marktanalyst"],
+        ["سیگنالێن زێڕی", "Gold-Signale (XAUUSD)"],
+        ["چوونا ژۆر", "Anmelden"],
+        ["فرێکرن", "Senden"],
+        ["کڕین", "KAUFEN (BUY)"],
+        ["فرۆشتن", "VERKAUFEN (SELL)"],
+        ["بازاڕ گرتیە", "Markt Geschlossen"]
+      ]
+    },
+    fr: {
+      dir: "ltr",
+      menuTitle: "Choisir la langue",
+      aiPlaceholder: "Posez une question sur l'Or (XAUUSD) ou les signaux...",
+      aiWelcome: "🤖 Bienvenue, je suis B4iz Ai — votre analyste IA dédié au marché du Forex et de l'Or (XAUUSD).",
+      registerBtn: "🚀 Ouvrir un compte & S'inscrire",
+      noNews: "📅 Aucune annonce économique programmée pour ce mois.",
+      dict: [
+        ["پەرتووکخانا Bahdinan FX", "📚 Bibliothèque Bahdinan FX"],
+        ["تۆمارکرن و ڤەکرنا هەژمارێ (Register)", "🚀 Ouvrir un compte & S'inscrire"],
+        ["هەواڵێن زێڕی", "Actualités Économiques Or"],
+        ["شڕۆڤەکارێ تایبەت", "Analyste de Marché IA"],
+        ["سیگنالێن زێڕی", "Signaux Or (XAUUSD)"],
+        ["چوونا ژۆر", "Connexion"],
+        ["فرێکرن", "Envoyer"],
+        ["کڕین", "ACHAT (BUY)"],
+        ["فرۆشتن", "VENTE (SELL)"],
+        ["بازاڕ گرتیە", "Marché Fermé"]
+      ]
+    }
+  };
+
+  var latestAdminCfg = null;
+
+  function getActiveLang() {
+    var saved = "";
+    try {
+      saved = localStorage.getItem("bfx_lang") || localStorage.getItem("lang") || localStorage.getItem("selectedLang") || "";
+    } catch (e) {}
+    return (saved || document.documentElement.lang || "ku").toLowerCase();
+  }
+
+  function setStoredLang(code) {
+    try {
+      localStorage.setItem("bfx_lang", code);
+      localStorage.setItem("lang", code);
+      localStorage.setItem("selectedLang", code);
+    } catch (e) {}
+  }
+
+  function restoreOriginalTexts() {
+    document.querySelectorAll("[data-bfx-orig]").forEach(function(el) {
+      el.textContent = el.getAttribute("data-bfx-orig");
+      el.removeAttribute("data-bfx-orig");
+    });
+    document.querySelectorAll("[data-bfx-orig-ph]").forEach(function(el) {
+      el.setAttribute("placeholder", el.getAttribute("data-bfx-orig-ph"));
+      el.removeAttribute("data-bfx-orig-ph");
+    });
+  }
+
+  function applyExtraLanguage(code) {
+    var pack = EXTRA_LANGS[code];
+    restoreOriginalTexts();
+
+    document.querySelectorAll("#lang-dropdown [data-lang]").forEach(function(btn) {
+      var chk = btn.querySelector(".lang-check");
+      if (chk) {
+        if (btn.getAttribute("data-lang") === code) chk.classList.remove("hidden");
+        else chk.classList.add("hidden");
+      }
+    });
+
+    if (!pack) return;
+
+    document.documentElement.dir = pack.dir;
+    document.documentElement.lang = code;
+
+    var menuTitle = document.getElementById("lang-menu-title");
+    if (menuTitle) {
+      if (!menuTitle.hasAttribute("data-bfx-orig")) menuTitle.setAttribute("data-bfx-orig", menuTitle.textContent);
+      menuTitle.textContent = pack.menuTitle;
+    }
+
+    document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(function(inp) {
+      var ph = inp.getAttribute("placeholder") || "";
+      if (ph.indexOf("زێڕ") !== -1 || ph.indexOf("پسیار") !== -1 || ph.indexOf("Gold") !== -1 || ph.indexOf("سؤال") !== -1) {
+        if (!inp.hasAttribute("data-bfx-orig-ph")) inp.setAttribute("data-bfx-orig-ph", ph);
+        inp.setAttribute("placeholder", pack.aiPlaceholder);
+      }
+    });
+
+    document.querySelectorAll("h1, h2, h3, h4, p, span, button, a, div").forEach(function(el) {
+      if (el.children.length > 0) return;
+      var txt = (el.textContent || "").trim();
+      if (!txt) return;
+      for (var i = 0; i < pack.dict.length; i++) {
+        if (txt.indexOf(pack.dict[i][0]) !== -1) {
+          if (!el.hasAttribute("data-bfx-orig")) el.setAttribute("data-bfx-orig", el.textContent);
+          el.textContent = el.textContent.replace(pack.dict[i][0], pack.dict[i][1]);
+          break;
+        }
+      }
+    });
+
+    if (latestAdminCfg) applyAdminLinksAndNews(latestAdminCfg);
+  }
+
+  function applyAdminLinksAndNews(cfg) {
+    if (!cfg) return;
+    latestAdminCfg = cfg;
+    var lk = cfg.links || {};
+    var activeLang = getActiveLang();
+
+    document.querySelectorAll("a, button").forEach(function(el) {
+      var txt = (el.textContent || "").trim();
+      var href = (el.getAttribute("href") || "").trim();
+
+      if (
+        txt.indexOf("تۆمارکرن و ڤەکرنا هەژمارێ") !== -1 ||
+        txt.indexOf("Register") !== -1 ||
+        txt.indexOf("Konto eröffnen") !== -1 ||
+        txt.indexOf("Ouvrir un compte") !== -1 ||
+        txt.indexOf("Hesap Aç") !== -1
+      ) {
+        if (lk.registerText && !EXTRA_LANGS[activeLang]) {
+          el.textContent = lk.registerText;
+        }
+        if (lk.registerLink) {
+          if (el.tagName === "A") {
+            el.href = lk.registerLink;
+            el.target = "_blank";
+          } else {
+            el.onclick = function() { window.open(lk.registerLink, "_blank"); };
+          }
+        }
+      } else if (txt.indexOf("سەپۆرت") !== -1 || txt.indexOf("Support") !== -1) {
+        if (lk.telegramSupport && el.tagName === "A") el.href = lk.telegramSupport;
+      } else if (href.indexOf("t.me/") !== -1) {
+        if (lk.telegramChannel && el.tagName === "A") el.href = lk.telegramChannel;
+      } else if (href.indexOf("instagram.com") !== -1) {
+        if (lk.instagramLink && el.tagName === "A") el.href = lk.instagramLink;
+      } else if (href.indexOf("youtube.com") !== -1 || href.indexOf("youtu.be") !== -1) {
+        if (lk.youtubeLink && el.tagName === "A") {
+          el.style.display = "";
+          el.href = lk.youtubeLink;
+        } else {
+          el.style.display = "none";
+        }
+      }
+    });
+
+    if (Array.isArray(cfg.goldNews) && cfg.goldNews.length === 0) {
+      var newsBox = document.getElementById("gold-news-list") || document.getElementById("news-list");
+      if (newsBox) {
+        var emptyMsg = (EXTRA_LANGS[activeLang] && EXTRA_LANGS[activeLang].noNews) || "📅 چ هەواڵ د ڤێ هەیڤێ دا نینن.";
+        newsBox.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:14px;font-size:13px;">' + emptyMsg + '</div>';
+      }
+    }
+  }
+
+  document.addEventListener("click", function(e) {
+    var langBtn = e.target.closest("#lang-dropdown [data-lang]");
+    if (!langBtn) return;
+    var code = (langBtn.getAttribute("data-lang") || "ku").toLowerCase();
+    setStoredLang(code);
+
+    if (EXTRA_LANGS[code]) {
+      e.preventDefault();
+      e.stopPropagation();
+      var dd = document.getElementById("lang-dropdown");
+      if (dd) dd.classList.add("hidden");
+      applyExtraLanguage(code);
+    } else {
+      restoreOriginalTexts();
+      setTimeout(function() {
+        if (latestAdminCfg) applyAdminLinksAndNews(latestAdminCfg);
+      }, 150);
+    }
+  }, true);
+
+  var origFetch = window.fetch;
+  window.fetch = function(input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    var opts = init ? Object.assign({}, init) : {};
+
+    if (url.indexOf("/api/ai-market") !== -1 && opts.body && typeof opts.body === "string") {
+      try {
+        var payload = JSON.parse(opts.body);
+        var cur = getActiveLang();
+        payload.lang = (cur === "sorani") ? "ku" : cur;
+        opts.body = JSON.stringify(payload);
+      } catch (e) {}
+    }
+
+    return origFetch.call(this, input, opts).then(function(response) {
+      if (url.indexOf("/api/config") !== -1) {
+        try {
+          response.clone().json().then(function(cfg) {
+            if (cfg && cfg.ok) {
+              applyAdminLinksAndNews(cfg);
+              setTimeout(function() { applyAdminLinksAndNews(cfg); }, 600);
+            }
+          }).catch(function() {});
+        } catch (e) {}
+      }
+      return response;
+    });
+  };
+
+  window.addEventListener("DOMContentLoaded", function() {
+    var cur = getActiveLang();
+    if (EXTRA_LANGS[cur]) applyExtraLanguage(cur);
   });
 })();
 </script>
