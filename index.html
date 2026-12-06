@@ -4192,6 +4192,473 @@ function calcBfxLot() {
       if (sp && sp.textContent.trim()) sp.textContent = text;
       else if (el.children.length === 0) el.textContent = text;
     }
+<script>
+(function() {
+  var LANG_MAP = {
+    en: {
+      dir: "ltr",
+      menuTitle: "Language",
+      aiPlaceholder: "Ask B4iz Ai anything about Gold (XAUUSD) or signals...",
+      dict: [
+        ["پەرتووکێن فێرکاری ب زمانێ کوردیێ بادینی (PDF) — دەست ل سەر هەر پەرتووکەکێ بدە بۆ خوێندنی", "Kurdish Badini Training Books (PDF) — Tap any book to read"],
+        ["پەرتووکێن فێرکاری ب زمانێ کوردیێ بادینی", "Kurdish Badini Training Books"],
+        ["پێکهاتێ بازاڕی و سێتئەپێن ب هێز (Market Structure)", "Market Structure & Strong Setups"],
+        ["کۆرسێ پێشکەفتی یێ سمارت مەنی کۆنسێپت (SMC)", "Advanced Smart Money Concepts Course (SMC)"],
+        ["شەهرەزابوون د بازرگانیا هێلێن ترێندی دا (Trend Line)", "Trend Line Trading Mastery"],
+        ["شەهرەزابوون د بازرگانیا هێلێن ترێندی دا", "Trend Line Trading Mastery"],
+        ["کۆرسێ پێشکەفتی یێ سیستەمێ SK (SK System)", "Advanced SK System Course"],
+        ["کۆرسێ پێشکەفتی یێ زانستی ICT (ICT Concepts)", "Advanced ICT Concepts Course"],
+        ["کۆرسێ پێشکەفتی یێ زانستی ICT", "Advanced ICT Concepts Course"],
+        ["حاسیبەیا قازانجێ زێڕی", "Gold Profit Calculator"],
+        ["حاسیبەیا لۆت سایزی (Lot Size)", "Lot Size Calculator"],
+        ["حاسیبەیا لۆت سایزی", "Lot Size Calculator"],
+        ["بەلاڤکرنا لینکێ", "Share Link"],
+        ["هاوبەشکردنی لینک", "Share Link"],
+        ["تۆمارکرن و ڤەکرنا هەژمارێ (Register)", "Open Account & Register"],
+        ["بۆ پشکنینا بازاڕێ زێڕی تلا خۆ لێبدە", "Tap to analyze the Gold market"],
+        ["باشترین و مەزنترین ئۆفەر", "Best & Biggest Offers"],
+        ["پەرتووکخانا Bahdinan FX", "Bahdinan FX Library"],
+        ["بازاڕێ زێڕی (XAUUSD)", "Gold Market (XAUUSD)"],
+        ["بازاڕێ زێڕ (XAUUSD)", "Gold Market (XAUUSD)"],
+        ["هەواڵەکانی زێڕ", "Gold News"],
+        ["هەواڵێن زێڕی", "Gold News"],
+        ["خشتەی ڕاستەوخۆ", "Live Calendar"],
+        ["کلیک بکە بۆ کردنەوە", "Tap to open"],
+        ["دیتنا زێدەتر", "See More"],
+        ["کێمتر ببینە", "See Less"],
+        ["کەناڵی تیلیگرام", "Telegram Channel"],
+        ["کەناڵێ تێلێگرام", "Telegram Channel"],
+        ["تیکتۆکی فەرمی", "Official TikTok"],
+        ["تیکتۆکێ فەرمی", "Official TikTok"],
+        ["واتساب ١", "WhatsApp 1"],
+        ["واتساب ٢", "WhatsApp 2"],
+        ["بازار : ئاسیا", "Market: Asia"],
+        ["بازار : لەندەن", "Market: London"],
+        ["بازار : نیویۆرک", "Market: New York"],
+        ["بازار : سیدنی", "Market: Sydney"],
+        ["بازاڕ گرتیە", "Market Closed"],
+        ["ڕاستەوخۆ", "LIVE"],
+        ["وە رگرتن", "Claim Offer"],
+        ["وەرگرتن", "Claim Offer"],
+        ["ڤەکرن", "Open"],
+        ["هەیڤا", "Month"],
+        ["پێڤەرێ پیشەسازیا ئەمریکا (ISM Manufacturing PMI)", "US ISM Manufacturing PMI"],
+        ["دەرفەتێن کاری ل ئەمریکا (JOLTS Job Openings)", "US JOLTS Job Openings"],
+        ["گوهۆڕینا کارمەندێن کەرتێ تایبەت (ADP)", "US ADP Employment Change"],
+        ["داخوازیێن بێکاریێ ل ئەمریکا (Initial Jobless Claims)", "US Initial Jobless Claims"],
+        ["پێڤەرێ خزمەتگوزاریا ئەمریکا (ISM Services PMI)", "US ISM Services PMI"],
+        ["ڕاپۆرتا کارێ ئەمریکا (NFP) و ڕێژا بێکاریێ", "US Non-Farm Payrolls (NFP) & Unemployment"],
+        ["بریارا ڕێژا سوودێ یا بانکا فیدرالی (FOMC)", "FED Interest Rate Decision (FOMC)"],
+        ["کۆنگرێ ڕۆژنامەڤانی یێ بانکا فیدرالی (Jerome Powell)", "FED Press Conference (Jerome Powell)"],
+        ["پێڤەرێ هەڵاوسانا ئەمریکا (CPI)", "US Consumer Price Index / Inflation (CPI)"],
+        ["پێڤەرێ نرخێن بەرهەمهێنەران (PPI)", "US Producer Price Index (PPI)"],
+        ["فرۆتنا تاکفرۆشی ل ئەمریکا (US Retail Sales)", "US Retail Sales"],
+        ["پێڤەرێ سەرەتایی یێ پیشەسازی و خزمەتگوزاری (Flash PMI)", "US Flash Manufacturing & Services PMI"],
+        ["باوەریا بکارهێنەرێن ئەمریکا (CB Consumer Confidence)", "US CB Consumer Confidence"],
+        ["گەشەیا ئابووری یا ئەمریکا (Final GDP Q3)", "US GDP Growth (Q3 Final)"],
+        ["گەشەیا ئابووری یا ئەمریکا (GDP)", "US GDP Growth"],
+        ["پێڤەرێ هەڵاوسانا فیدرالی (Core PCE Price Index)", "FED Core PCE Price Index"],
+        ["داخوازیێن کەلوپەلێن دومدرێژ (Durable Goods Orders)", "US Durable Goods Orders"],
+        ["کۆنووسی کۆمبوونا بانکا فیدرالی (FOMC Meeting Minutes)", "FOMC Meeting Minutes"],
+        ["ئێک شەمب", "Sunday"],
+        ["دووشەمب", "Monday"],
+        ["سێ شەمب", "Tuesday"],
+        ["چوار شەمب", "Wednesday"],
+        ["پێنج شەمب", "Thursday"],
+        ["ئەینی", "Friday"],
+        ["شەمبی", "Saturday"],
+        ["باڵانسێ هەژمارێ", "Account Balance"],
+        ["ڕێژا مەترسیێ", "Risk Percentage"],
+        ["ستۆپ لۆس", "Stop Loss"],
+        ["حیسابکرن", "Calculate"],
+        ["قەبارێ لۆتی", "Lot Size"],
+        ["بڕێ مەترسیێ", "Risk Amount"],
+        ["سیگنالێن VIP", "VIP Signals"],
+        ["سیگنالێن زێڕی", "Gold Signals"],
+        ["پاسۆردێ VIP بنڤیسە", "Enter VIP Password"],
+        ["چوونا ژۆر", "Login"],
+        ["فرێکرن", "Send"],
+        ["کڕین", "BUY"],
+        ["فرۆشتن", "SELL"],
+        ["هەلبژارتنا زمانی", "Select Language"]
+      ]
+    },
+    tr: {
+      dir: "ltr",
+      menuTitle: "Dil Seçimi",
+      aiPlaceholder: "Altın (XAUUSD) veya sinyaller hakkında soru sorun...",
+      dict: [
+        ["پەرتووکێن فێرکاری ب زمانێ کوردیێ بادینی (PDF) — دەست ل سەر هەر پەرتووکەکێ بدە بۆ خوێندنی", "Kürtçe (Badini) Eğitim Kitapları (PDF) — Okumak için herhangi bir kitaba dokunun"],
+        ["پەرتووکێن فێرکاری ب زمانێ کوردیێ بادینی", "Kürtçe (Badini) Eğitim Kitapları"],
+        ["پێکهاتێ بازاڕی و سێتئەپێن ب هێز (Market Structure)", "Piyasa Yapısı ve Güçlü Kurulumlar (Market Structure)"],
+        ["کۆرسێ پێشکەفتی یێ سمارت مەنی کۆنسێپت (SMC)", "İleri Düzey Smart Money Konsepti Kursu (SMC)"],
+        ["شەهرەزابوون د بازرگانیا هێلێن ترێندی دا (Trend Line)", "Trend Çizgisi Ticaretinde Uzmanlaşma (Trend Line)"],
+        ["شەهرەزابوون د بازرگانیا هێلێن ترێندی دا", "Trend Çizgisi Ticaretinde Uzmanlaşma"],
+        ["کۆرسێ پێشکەفتی یێ سیستەمێ SK (SK System)", "İleri Düzey SK Sistemi Kursu (SK System)"],
+        ["کۆرسێ پێشکەفتی یێ زانستی ICT (ICT Concepts)", "İleri Düzey ICT Konseptleri Kursu (ICT Concepts)"],
+        ["کۆرسێ پێشکەفتی یێ زانستی ICT", "İleri Düzey ICT Konseptleri Kursu"],
+        ["حاسیبەیا قازانجێ زێڕی", "Altın Kâr Hesaplayıcı"],
+        ["حاسیبەیا لۆت سایزی (Lot Size)", "Lot Boyutu Hesaplayıcı (Lot Size)"],
+        ["حاسیبەیا لۆت سایزی", "Lot Boyutu Hesaplayıcı"],
+        ["بەلاڤکرنا لینکێ", "Bağlantıyı Paylaş"],
+        ["هاوبەشکردنی لینک", "Bağlantıyı Paylaş"],
+        ["تۆمارکرن و ڤەکرنا هەژمارێ (Register)", "Hesap Aç ve Kayıt Ol (Register)"],
+        ["بۆ پشکنینا بازاڕێ زێڕی تلا خۆ لێبدە", "Altın piyasasını analiz etmek için dokunun"],
+        ["باشترین و مەزنترین ئۆفەر", "En İyi ve En Büyük Fırsatlar"],
+        ["پەرتووکخانا Bahdinan FX", "Bahdinan FX Kütüphanesi"],
+        ["بازاڕێ زێڕی (XAUUSD)", "Altın Piyasası (XAUUSD)"],
+        ["بازاڕێ زێڕ (XAUUSD)", "Altın Piyasası (XAUUSD)"],
+        ["هەواڵەکانی زێڕ", "Ekonomik Altın Haberleri"],
+        ["هەواڵێن زێڕی", "Ekonomik Altın Haberleri"],
+        ["خشتەی ڕاستەوخۆ", "Canlı Takvim"],
+        ["کلیک بکە بۆ کردنەوە", "Açmak için tıklayın"],
+        ["دیتنا زێدەتر", "Daha Fazla Gör"],
+        ["کێمتر ببینە", "Daha Az Gör"],
+        ["کەناڵی تیلیگرام", "Telegram Kanalı"],
+        ["کەناڵێ تێلێگرام", "Telegram Kanalı"],
+        ["تیکتۆکی فەرمی", "Resmi TikTok"],
+        ["تیکتۆکێ فەرمی", "Resmi TikTok"],
+        ["واتساب ١", "WhatsApp 1"],
+        ["واتساب ٢", "WhatsApp 2"],
+        ["بازار : ئاسیا", "Seans: Asya"],
+        ["بازار : لەندەن", "Seans: Londra"],
+        ["بازار : نیویۆرک", "Seans: New York"],
+        ["بازار : سیدنی", "Seans: Sidney"],
+        ["بازاڕ گرتیە", "Piyasa Kapalı"],
+        ["ڕاستەوخۆ", "CANLI"],
+        ["وە رگرتن", "Fırsatı Al"],
+        ["وەرگرتن", "Fırsatı Al"],
+        ["ڤەکرن", "Aç"],
+        ["هەیڤا", "Ay"],
+        ["پێڤەرێ پیشەسازیا ئەمریکا (ISM Manufacturing PMI)", "ABD Üretim PMI Endeksi (ISM Manufacturing PMI)"],
+        ["دەرفەتێن کاری ل ئەمریکا (JOLTS Job Openings)", "ABD Açık İş Pozisyonları (JOLTS Job Openings)"],
+        ["گوهۆڕینا کارمەندێن کەرتێ تایبەت (ADP)", "ABD Özel Sektör İstihdam Değişimi (ADP)"],
+        ["داخوازیێن بێکاریێ ل ئەمریکا (Initial Jobless Claims)", "ABD İşsizlik Haklarından Yararlanma Başvuruları"],
+        ["پێڤەرێ خزمەتگوزاریا ئەمریکا (ISM Services PMI)", "ABD Hizmet PMI Endeksi (ISM Services PMI)"],
+        ["ڕاپۆرتا کارێ ئەمریکا (NFP) و ڕێژا بێکاریێ", "ABD Tarım Dışı İstihdam (NFP) ve İşsizlik Oranı"],
+        ["بریارا ڕێژا سوودێ یا بانکا فیدرالی (FOMC)", "FED Faiz Oranı Kararı (FOMC)"],
+        ["کۆنگرێ ڕۆژنامەڤانی یێ بانکا فیدرالی (Jerome Powell)", "FED Basın Toplantısı (Jerome Powell)"],
+        ["پێڤەرێ هەڵاوسانا ئەمریکا (CPI)", "ABD Tüketici Fiyat Endeksi / Enflasyon (CPI)"],
+        ["پێڤەرێ نرخێن بەرهەمهێنەران (PPI)", "ABD Üretici Fiyat Endeksi (PPI)"],
+        ["فرۆتنا تاکفرۆشی ل ئەمریکا (US Retail Sales)", "ABD Perakende Satışlar (US Retail Sales)"],
+        ["پێڤەرێ سەرەتایی یێ پیشەسازی و خزمەتگوزاری (Flash PMI)", "ABD Öncü Üretim ve Hizmet PMI (Flash PMI)"],
+        ["باوەریا بکارهێنەرێن ئەمریکا (CB Consumer Confidence)", "ABD CB Tüketici Güveni"],
+        ["گەشەیا ئابووری یا ئەمریکا (Final GDP Q3)", "ABD Ekonomik Büyüme (GDP Q3)"],
+        ["گەشەیا ئابووری یا ئەمریکا (GDP)", "ABD Ekonomik Büyüme (GDP)"],
+        ["پێڤەرێ هەڵاوسانا فیدرالی (Core PCE Price Index)", "FED Çekirdek PCE Fiyat Endeksi"],
+        ["داخوازیێن کەلوپەلێن دومدرێژ (Durable Goods Orders)", "ABD Dayanıklı Mal Siparişleri"],
+        ["کۆنووسی کۆمبوونا بانکا فیدرالی (FOMC Meeting Minutes)", "FED Toplantı Tutanakları (FOMC Minutes)"],
+        ["ئێک شەمب", "Pazar"],
+        ["دووشەمب", "Pazartesi"],
+        ["سێ شەمب", "Salı"],
+        ["چوار شەمب", "Çarşamba"],
+        ["پێنج شەمب", "Perşembe"],
+        ["ئەینی", "Cuma"],
+        ["شەمبی", "Cumartesi"],
+        ["باڵانسێ هەژمارێ", "Hesap Bakiyesi"],
+        ["ڕێژا مەترسیێ", "Risk Oranı"],
+        ["ستۆپ لۆس", "Stop Loss"],
+        ["حیسابکرن", "Hesapla"],
+        ["قەبارێ لۆتی", "Lot Büyüklüğü"],
+        ["بڕێ مەترسیێ", "Risk Tutarı"],
+        ["سیگنالێن VIP", "VIP Sinyaller"],
+        ["سیگنالێن زێڕی", "Altın Sinyalleri"],
+        ["پاسۆردێ VIP بنڤیسە", "VIP Şifresini Girin"],
+        ["چوونا ژۆر", "Giriş Yap"],
+        ["فرێکرن", "Gönder"],
+        ["کڕین", "AL (BUY)"],
+        ["فرۆشتن", "SAT (SELL)"],
+        ["هەلبژارتنا زمانی", "Dil Seçimi"]
+      ]
+    },
+    de: {
+      dir: "ltr",
+      menuTitle: "Sprache wählen",
+      aiPlaceholder: "Frage zu Gold (XAUUSD) oder Signalen stellen...",
+      dict: [
+        ["پەرتووکێن فێرکاری ب زمانێ کوردیێ بادینی (PDF) — دەست ل سەر هەر پەرتووکەکێ بدە بۆ خوێندنی", "Kurdische (Badini) Lehrbücher (PDF) — Tippen Sie zum Lesen auf ein Buch"],
+        ["پەرتووکێن فێرکاری ب زمانێ کوردیێ بادینی", "Kurdische (Badini) Lehrbücher"],
+        ["پێکهاتێ بازاڕی و سێتئەپێن ب هێز (Market Structure)", "Marktstruktur und starke Setups (Market Structure)"],
+        ["کۆرسێ پێشکەفتی یێ سمارت مەنی کۆنسێپت (SMC)", "Fortgeschrittener Smart Money Concepts Kurs (SMC)"],
+        ["شەهرەزابوون د بازرگانیا هێلێن ترێندی دا (Trend Line)", "Trendlinien-Trading Meisterschaft (Trend Line)"],
+        ["شەهرەزابوون د بازرگانیا هێلێن ترێندی دا", "Trendlinien-Trading Meisterschaft"],
+        ["کۆرسێ پێشکەفتی یێ سیستەمێ SK (SK System)", "Fortgeschrittener SK-System Kurs (SK System)"],
+        ["کۆرسێ پێشکەفتی یێ زانستی ICT (ICT Concepts)", "Fortgeschrittener ICT-Konzepte Kurs (ICT Concepts)"],
+        ["کۆرسێ پێشکەفتی یێ زانستی ICT", "Fortgeschrittener ICT-Konzepte Kurs"],
+        ["حاسیبەیا قازانجێ زێڕی", "Gold-Gewinnrechner"],
+        ["حاسیبەیا لۆت سایزی (Lot Size)", "Lot-Größen-Rechner (Lot Size)"],
+        ["حاسیبەیا لۆت سایزی", "Lot-Größen-Rechner"],
+        ["بەلاڤکرنا لینکێ", "Link teilen"],
+        ["هاوبەشکردنی لینک", "Link teilen"],
+        ["تۆمارکرن و ڤەکرنا هەژمارێ (Register)", "Konto eröffnen & Registrieren"],
+        ["بۆ پشکنینا بازاڕێ زێڕی تلا خۆ لێبدە", "Tippen Sie hier, um den Goldmarkt zu analysieren"],
+        ["باشترین و مەزنترین ئۆفەر", "Beste und größte Angebote"],
+        ["پەرتووکخانا Bahdinan FX", "Bahdinan FX Bibliothek"],
+        ["بازاڕێ زێڕی (XAUUSD)", "Goldmarkt (XAUUSD)"],
+        ["بازاڕێ زێڕ (XAUUSD)", "Goldmarkt (XAUUSD)"],
+        ["هەواڵەکانی زێڕ", "Wirtschaftsnachrichten Gold"],
+        ["هەواڵێن زێڕی", "Wirtschaftsnachrichten Gold"],
+        ["خشتەی ڕاستەوخۆ", "Live-Kalender"],
+        ["کلیک بکە بۆ کردنەوە", "Zum Öffnen klicken"],
+        ["دیتنا زێدەتر", "Mehr anzeigen"],
+        ["کێمتر ببینە", "Weniger anzeigen"],
+        ["کەناڵی تیلیگرام", "Telegram-Kanal"],
+        ["کەناڵێ تێلێگرام", "Telegram-Kanal"],
+        ["تیکتۆکی فەرمی", "Offizielles TikTok"],
+        ["تیکتۆکێ فەرمی", "Offizielles TikTok"],
+        ["واتساب ١", "WhatsApp 1"],
+        ["واتساب ٢", "WhatsApp 2"],
+        ["بازار : ئاسیا", "Sitzung: Asien"],
+        ["بازار : لەندەن", "Sitzung: London"],
+        ["بازار : نیویۆرک", "Sitzung: New York"],
+        ["بازار : سیدنی", "Sitzung: Sydney"],
+        ["بازاڕ گرتیە", "Markt Geschlossen"],
+        ["ڕاستەوخۆ", "LIVE"],
+        ["وە رگرتن", "Angebot sichern"],
+        ["وەرگرتن", "Angebot sichern"],
+        ["ڤەکرن", "Öffnen"],
+        ["هەیڤا", "Monat"],
+        ["پێڤەرێ پیشەسازیا ئەمریکا (ISM Manufacturing PMI)", "US ISM Einkaufsmanagerindex Verarbeitendes Gewerbe"],
+        ["دەرفەتێن کاری ل ئەمریکا (JOLTS Job Openings)", "US JOLTS Offene Stellen"],
+        ["گوهۆڕینا کارمەندێن کەرتێ تایبەت (ADP)", "US ADP Beschäftigungsänderung"],
+        ["داخوازیێن بێکاریێ ل ئەمریکا (Initial Jobless Claims)", "US Erstanträge auf Arbeitslosenhilfe"],
+        ["پێڤەرێ خزمەتگوزاریا ئەمریکا (ISM Services PMI)", "US ISM Einkaufsmanagerindex Dienstleistungen"],
+        ["ڕاپۆرتا کارێ ئەمریکا (NFP) و ڕێژا بێکاریێ", "US Non-Farm Payrolls (NFP) & Arbeitslosenquote"],
+        ["بریارا ڕێژا سوودێ یا بانکا فیدرالی (FOMC)", "FED Zinsentscheidung (FOMC)"],
+        ["کۆنگرێ ڕۆژنامەڤانی یێ بانکا فیدرالی (Jerome Powell)", "FED Pressekonferenz (Jerome Powell)"],
+        ["پێڤەرێ هەڵاوسانا ئەمریکا (CPI)", "US Verbraucherpreisindex / Inflation (CPI)"],
+        ["پێڤەرێ نرخێن بەرهەمهێنەران (PPI)", "US Erzeugerpreisindex (PPI)"],
+        ["فرۆتنا تاکفرۆشی ل ئەمریکا (US Retail Sales)", "US Einzelhandelsumsätze"],
+        ["پێڤەرێ سەرەتایی یێ پیشەسازی و خزمەتگوزاری (Flash PMI)", "US Flash PMI Industrie & Dienstleistungen"],
+        ["باوەریا بکارهێنەرێن ئەمریکا (CB Consumer Confidence)", "US CB Verbrauchervertrauen"],
+        ["گەشەیا ئابووری یا ئەمریکا (Final GDP Q3)", "US Bruttoinlandsprodukt (GDP Q3)"],
+        ["گەشەیا ئابووری یا ئەمریکا (GDP)", "US Bruttoinlandsprodukt (GDP)"],
+        ["پێڤەرێ هەڵاوسانا فیدرالی (Core PCE Price Index)", "FED Kern-PCE Preisindex"],
+        ["داخوازیێن کەلوپەلێن دومدرێژ (Durable Goods Orders)", "US Auftragseingänge langlebige Güter"],
+        ["کۆنووسی کۆمبوونا بانکا فیدرالی (FOMC Meeting Minutes)", "FED Sitzungsprotokoll (FOMC Minutes)"],
+        ["ئێک شەمب", "Sonntag"],
+        ["دووشەمب", "Montag"],
+        ["سێ شەمب", "Dienstag"],
+        ["چوار شەمب", "Mittwoch"],
+        ["پێنج شەمب", "Donnerstag"],
+        ["ئەینی", "Freitag"],
+        ["شەمبی", "Samstag"],
+        ["باڵانسێ هەژمارێ", "Kontostand"],
+        ["ڕێژا مەترسیێ", "Risiko (%)"],
+        ["ستۆپ لۆس", "Stop Loss"],
+        ["حیسابکرن", "Berechnen"],
+        ["قەبارێ لۆتی", "Lot-Größe"],
+        ["بڕێ مەترسیێ", "Risikobetrag"],
+        ["سیگنالێن VIP", "VIP-Signale"],
+        ["سیگنالێن زێڕی", "Gold-Signale"],
+        ["پاسۆردێ VIP بنڤیسە", "VIP-Passwort eingeben"],
+        ["چوونا ژۆر", "Anmelden"],
+        ["فرێکرن", "Senden"],
+        ["کڕین", "KAUFEN (BUY)"],
+        ["فرۆشتن", "VERKAUFEN (SELL)"],
+        ["هەلبژارتنا زمانی", "Sprache wählen"]
+      ]
+    },
+    fr: {
+      dir: "ltr",
+      menuTitle: "Choisir la langue",
+      aiPlaceholder: "Posez une question sur l'Or (XAUUSD) ou les signaux...",
+      dict: [
+        ["پەرتووکێن فێرکاری ب زمانێ کوردیێ بادینی (PDF) — دەست ل سەر هەر پەرتووکەکێ بدە بۆ خوێندنی", "Livres éducatifs en kurde badini (PDF) — Appuyez sur un livre pour le lire"],
+        ["پەرتووکێن فێرکاری ب زمانێ کوردیێ بادینی", "Livres éducatifs en kurde badini"],
+        ["پێکهاتێ بازاڕی و سێتئەپێن ب هێز (Market Structure)", "Structure du marché et configurations solides (Market Structure)"],
+        ["کۆرسێ پێشکەفتی یێ سمارت مەنی کۆنسێپت (SMC)", "Cours avancé Smart Money Concepts (SMC)"],
+        ["شەهرەزابوون د بازرگانیا هێلێن ترێندی دا (Trend Line)", "Maîtrise du trading sur lignes de tendance (Trend Line)"],
+        ["شەهرەزابوون د بازرگانیا هێلێن ترێندی دا", "Maîtrise du trading sur lignes de tendance"],
+        ["کۆرسێ پێشکەفتی یێ سیستەمێ SK (SK System)", "Cours avancé du système SK (SK System)"],
+        ["کۆرسێ پێشکەفتی یێ زانستی ICT (ICT Concepts)", "Cours avancé des concepts ICT (ICT Concepts)"],
+        ["کۆرسێ پێشکەفتی یێ زانستی ICT", "Cours avancé des concepts ICT"],
+        ["حاسیبەیا قازانجێ زێڕی", "Calculateur de profit Or"],
+        ["حاسیبەیا لۆت سایزی (Lot Size)", "Calculateur de taille de lot (Lot Size)"],
+        ["حاسیبەیا لۆت سایزی", "Calculateur de lot"],
+        ["بەلاڤکرنا لینکێ", "Partager le lien"],
+        ["هاوبەشکردنی لینک", "Partager le lien"],
+        ["تۆمارکرن و ڤەکرنا هەژمارێ (Register)", "Ouvrir un compte & S'inscrire"],
+        ["بۆ پشکنینا بازاڕێ زێڕی تلا خۆ لێبدە", "Appuyez ici pour analyser le marché de l'Or"],
+        ["باشترین و مەزنترین ئۆفەر", "Meilleures et plus grandes offres"],
+        ["پەرتووکخانا Bahdinan FX", "Bibliothèque Bahdinan FX"],
+        ["بازاڕێ زێڕی (XAUUSD)", "Marché de l'Or (XAUUSD)"],
+        ["بازاڕێ زێڕ (XAUUSD)", "Marché de l'Or (XAUUSD)"],
+        ["هەواڵەکانی زێڕ", "Actualités Économiques Or"],
+        ["هەواڵێن زێڕی", "Actualités Économiques Or"],
+        ["خشتەی ڕاستەوخۆ", "Calendrier en direct"],
+        ["کلیک بکە بۆ کردنەوە", "Cliquez pour ouvrir"],
+        ["دیتنا زێدەتر", "Voir plus"],
+        ["کێمتر ببینە", "Voir moins"],
+        ["کەناڵی تیلیگرام", "Chaîne Telegram"],
+        ["کەناڵێ تێلێگرام", "Chaîne Telegram"],
+        ["تیکتۆکی فەرمی", "TikTok Officiel"],
+        ["تیکتۆکێ فەرمی", "TikTok Officiel"],
+        ["واتساب ١", "WhatsApp 1"],
+        ["واتساب ٢", "WhatsApp 2"],
+        ["بازار : ئاسیا", "Session : Asie"],
+        ["بازار : لەندەن", "Session : Londres"],
+        ["بازار : نیویۆرک", "Session : New York"],
+        ["بازار : سیدنی", "Session : Sydney"],
+        ["بازاڕ گرتیە", "Marché Fermé"],
+        ["ڕاستەوخۆ", "EN DIRECT"],
+        ["وە رگرتن", "Obtenir l'offre"],
+        ["وەرگرتن", "Obtenir l'offre"],
+        ["ڤەکرن", "Ouvrir"],
+        ["هەیڤا", "Mois"],
+        ["پێڤەرێ پیشەسازیا ئەمریکا (ISM Manufacturing PMI)", "Indice PMI Manufacturier ISM US"],
+        ["دەرفەتێن کاری ل ئەمریکا (JOLTS Job Openings)", "Offres d'emploi JOLTS US"],
+        ["گوهۆڕینا کارمەندێن کەرتێ تایبەت (ADP)", "Variation de l'emploi non agricole ADP US"],
+        ["داخوازیێن بێکاریێ ل ئەمریکا (Initial Jobless Claims)", "Inscriptions hebdomadaires au chômage US"],
+        ["پێڤەرێ خزمەتگوزاریا ئەمریکا (ISM Services PMI)", "Indice PMI des Services ISM US"],
+        ["ڕاپۆرتا کارێ ئەمریکا (NFP) و ڕێژا بێکاریێ", "Emplois Non Agricoles (NFP) et Taux de Chômage US"],
+        ["بریارا ڕێژا سوودێ یا بانکا فیدرالی (FOMC)", "Décision sur les taux d'intérêt de la FED (FOMC)"],
+        ["کۆنگرێ ڕۆژنامەڤانی یێ بانکا فیدرالی (Jerome Powell)", "Conférence de presse de la FED (Jerome Powell)"],
+        ["پێڤەرێ هەڵاوسانا ئەمریکا (CPI)", "Indice des Prix à la Consommation / Inflation (CPI)"],
+        ["پێڤەرێ نرخێن بەرهەمهێنەران (PPI)", "Indice des Prix à la Production (PPI)"],
+        ["فرۆتنا تاکفرۆشی ل ئەمریکا (US Retail Sales)", "Ventes au détail aux États-Unis"],
+        ["پێڤەرێ سەرەتایی یێ پیشەسازی و خزمەتگوزاری (Flash PMI)", "Indice PMI Flash Industrie & Services US"],
+        ["باوەریا بکارهێنەرێن ئەمریکا (CB Consumer Confidence)", "Confiance des consommateurs CB US"],
+        ["گەشەیا ئابووری یا ئەمریکا (Final GDP Q3)", "Croissance du PIB américain (GDP Q3)"],
+        ["گەشەیا ئابووری یا ئەمریکا (GDP)", "Croissance du PIB américain (GDP)"],
+        ["پێڤەرێ هەڵاوسانا فیدرالی (Core PCE Price Index)", "Indice des prix PCE de base de la FED"],
+        ["داخوازیێن کەلوپەلێن دومدرێژ (Durable Goods Orders)", "Commandes de biens durables US"],
+        ["کۆنووسی کۆمبوونا بانکا فیدرالی (FOMC Meeting Minutes)", "Compte-rendu de la réunion du FOMC"],
+        ["ئێک شەمب", "Dimanche"],
+        ["دووشەمب", "Lundi"],
+        ["سێ شەمب", "Mardi"],
+        ["چوار شەمب", "Mercredi"],
+        ["پێنج شەمب", "Jeudi"],
+        ["ئەینی", "Vendredi"],
+        ["شەمبی", "Samedi"],
+        ["باڵانسێ هەژمارێ", "Solde du compte"],
+        ["ڕێژا مەترسیێ", "Risque (%)"],
+        ["ستۆپ لۆس", "Stop Loss"],
+        ["حیسابکرن", "Calculer"],
+        ["قەبارێ لۆتی", "Taille du lot"],
+        ["بڕێ مەترسیێ", "Montant du risque"],
+        ["سیگنالێن VIP", "Signaux VIP"],
+        ["سیگنالێن زێڕی", "Signaux Or"],
+        ["پاسۆردێ VIP بنڤیسە", "Entrez le mot de passe VIP"],
+        ["چوونا ژۆر", "Connexion"],
+        ["فرێکرن", "Envoyer"],
+        ["کڕین", "ACHAT (BUY)"],
+        ["فرۆشتن", "VENTE (SELL)"],
+        ["هەلبژارتنا زمانی", "Choisir la langue"]
+      ]
+    }
+  };
+
+  var latestCfg = null;
+  var busy = false;
+  var timer = null;
+
+  function getLang() {
+    try {
+      return (localStorage.getItem("bfx_lang") || localStorage.getItem("lang") || document.documentElement.lang || "ku").toLowerCase();
+    } catch (e) {
+      return "ku";
+    }
+  }
+
+  function saveLang(code) {
+    try {
+      localStorage.setItem("bfx_lang", code);
+      localStorage.setItem("lang", code);
+    } catch (e) {}
+  }
+
+  function syncCheckmarks(code) {
+    document.querySelectorAll("#lang-dropdown [data-lang]").forEach(function(btn) {
+      var chk = btn.querySelector(".lang-check");
+      if (!chk) return;
+      if (btn.getAttribute("data-lang") === code) chk.classList.remove("hidden");
+      else chk.classList.add("hidden");
+    });
+  }
+
+  function restoreKu() {
+    busy = true;
+    try {
+      document.documentElement.dir = "rtl";
+      document.documentElement.lang = "ku";
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      var n;
+      while ((n = w.nextNode())) {
+        if (n._orig !== undefined) {
+          n.nodeValue = n._orig;
+          delete n._orig;
+        }
+      }
+      document.querySelectorAll("[data-orig-ph]").forEach(function(el) {
+        el.setAttribute("placeholder", el.getAttribute("data-orig-ph"));
+        el.removeAttribute("data-orig-ph");
+      });
+    } finally {
+      busy = false;
+    }
+    syncCheckmarks("ku");
+    if (latestCfg) applyLinks(latestCfg);
+  }
+
+  function runTranslate(code) {
+    var pack = LANG_MAP[code];
+    if (!pack) {
+      syncCheckmarks(code);
+      return;
+    }
+
+    busy = true;
+    try {
+      document.documentElement.dir = pack.dir;
+      document.documentElement.lang = code;
+
+      var titleEl = document.getElementById("lang-menu-title");
+      if (titleEl) titleEl.textContent = pack.menuTitle;
+
+      document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(function(inp) {
+        var ph = inp.getAttribute("placeholder") || "";
+        if (ph.indexOf("زێڕ") !== -1 || ph.indexOf("پسیار") !== -1 || ph.indexOf("Gold") !== -1 || ph.indexOf("سؤال") !== -1) {
+          if (!inp.hasAttribute("data-orig-ph")) inp.setAttribute("data-orig-ph", ph);
+          inp.setAttribute("placeholder", pack.aiPlaceholder);
+        }
+      });
+
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      var n;
+      while ((n = w.nextNode())) {
+        var tag = n.parentElement ? n.parentElement.tagName : "";
+        if (tag === "SCRIPT" || tag === "STYLE") continue;
+        var srcVal = (n._orig !== undefined) ? n._orig : n.nodeValue;
+        if (!srcVal || !srcVal.trim()) continue;
+
+        var out = srcVal;
+        for (var i = 0; i < pack.dict.length; i++) {
+          var a = pack.dict[i][0];
+          var b = pack.dict[i][1];
+          if (out.indexOf(a) !== -1) out = out.split(a).join(b);
+        }
+
+        if (out !== srcVal) {
+          if (n._orig === undefined) n._orig = srcVal;
+          if (n.nodeValue !== out) n.nodeValue = out;
+        }
+      }
+    } finally {
+      busy = false;
+    }
+
+    syncCheckmarks(code);
+    if (latestCfg) applyLinks(latestCfg);
+  }
+
+  function bindBtn(el, url, text) {
+    if (!url) return;
+    if (text) {
+      var sp = el.querySelector("span");
+      if (sp && sp.textContent.trim()) sp.textContent = text;
+      else if (el.children.length === 0) el.textContent = text;
+    }
     if (el.tagName === "A") {
       el.setAttribute("href", url);
       el.setAttribute("target", "_blank");
@@ -4227,12 +4694,14 @@ function calcBfxLot() {
       } else if (
         txt.indexOf("کەناڵی تیلیگرام") !== -1 ||
         txt.indexOf("کەنالێ تێلێگرام") !== -1 ||
+        txt.indexOf("کەناڵێ تێلێگرام") !== -1 ||
         txt.indexOf("Telegram") !== -1 ||
         href.indexOf("t.me/") !== -1
       ) {
         if (lk.telegramChannel) bindBtn(el, lk.telegramChannel, null);
       } else if (
         txt.indexOf("تیکتۆکی فەرمی") !== -1 ||
+        txt.indexOf("تیکتۆکێ فەرمی") !== -1 ||
         txt.indexOf("تیکتۆک") !== -1 ||
         txt.indexOf("TikTok") !== -1 ||
         href.indexOf("tiktok.com") !== -1
