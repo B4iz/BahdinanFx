@@ -4788,201 +4788,120 @@ function calcBfxLot() {
   });
 })();
 </script>
-  <script>
+<script>
 (function() {
   var CARD_ID = "b4iz-top-banner-card";
-
-  var LABELS = {
-    ku: {
-      title: "B4iz Ai 🤖",
-      sub: "بۆ پشکنینا بازاڕێ زێڕی تلا خۆ لێبدە 👆",
-      btn: "⚡ ڤەکرن"
-    },
-    en: {
-      title: "B4iz Ai 🤖",
-      sub: "Tap to analyze the Gold market 👆",
-      btn: "⚡ Open"
-    },
-    tr: {
-      title: "B4iz Ai 🤖",
-      sub: "Altın piyasasını analiz etmek için dokunun 👆",
-      btn: "⚡ Aç"
-    },
-    de: {
-      title: "B4iz Ai 🤖",
-      sub: "Tippen Sie hier, um den Goldmarkt zu analysieren 👆",
-      btn: "⚡ Öffnen"
-    },
-    fr: {
-      title: "B4iz Ai 🤖",
-      sub: "Appuyez ici pour analyser le marché de l'Or 👆",
-      btn: "⚡ Ouvrir"
-    }
+  var TEXTS = {
+    ku: { title: "B4iz Ai 🤖", sub: "بۆ پشکنینا بازاڕێ زێڕی تلا خۆ لێبدە 👆", btn: "⚡ ڤەکرن" },
+    en: { title: "B4iz Ai 🤖", sub: "Tap to analyze the Gold market 👆", btn: "⚡ Open" },
+    tr: { title: "B4iz Ai 🤖", sub: "Altın piyasasını analiz etmek için dokunun 👆", btn: "⚡ Aç" },
+    de: { title: "B4iz Ai 🤖", sub: "Tippen Sie hier, um den Goldmarkt zu analysieren 👆", btn: "⚡ Öffnen" },
+    fr: { title: "B4iz Ai 🤖", sub: "Appuyez ici pour analyser le marché de l'Or 👆", btn: "⚡ Ouvrir" }
   };
 
-  function currentLang() {
+  function getCurLang() {
     try {
       var l = (localStorage.getItem("bfx_lang") || localStorage.getItem("lang") || document.documentElement.lang || "ku").toLowerCase();
       if (l === "sorani") return "ku";
-      return LABELS[l] ? l : (l.indexOf("en") === 0 ? "en" : l.indexOf("tr") === 0 ? "tr" : l.indexOf("de") === 0 ? "de" : l.indexOf("fr") === 0 ? "fr" : "ku");
+      return TEXTS[l] ? l : "ku";
     } catch (e) {
       return "ku";
     }
   }
 
-    function findChartAnchor() {
-    var nodes = document.querySelectorAll("div, section, h1, h2, h3, h4, span, p");
-    for (var i = 0; i < nodes.length; i++) {
-      var el = nodes[i];
-      if (!el || el.closest("#" + CARD_ID)) continue;
-      var txt = (el.textContent || "").trim();
-      if (
-        txt.indexOf("XAUUSD") !== -1 ||
-        txt.indexOf("Gold") !== -1 ||
-        txt.indexOf("زێڕ") !== -1 ||
-        txt.indexOf("BAHDINAN FX") !== -1
-      ) {
-        var box = el.closest("div[class*='rounded'], section, article") || el.parentElement;
-        if (box && box.parentElement && box.offsetHeight > 60) {
-          return { parent: box.parentElement, before: box };
-        }
-      }
-    }
-    return document.body ? { parent: document.body, before: document.body.firstChild } : null;
-  }
-  function openAiTarget() {
-    var candidates = document.querySelectorAll("[id*='b4iz'], [id*='ai-chat'], [id*='ai_panel'], [data-b4iz], [class*='b4iz'], [class*='ai-drawer'], [class*='ai-modal']");
-    var handled = false;
-    for (var i = 0; i < candidates.length; i++) {
-      var el = candidates[i];
+  function findExactChartBox() {
+    var els = document.querySelectorAll("div, section");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
       if (!el || el.id === CARD_ID || el.closest("#" + CARD_ID)) continue;
-      if (el.tagName === "BUTTON" || el.getAttribute("role") === "button") {
-        el.click();
-        handled = true;
-        break;
-      }
-      if (el.offsetHeight > 160 || (el.id && el.id.toLowerCase().indexOf("panel") !== -1)) {
-        el.classList.remove("hidden");
-        el.style.display = "block";
-        el.style.visibility = "visible";
-        el.style.opacity = "1";
-        handled = true;
-        break;
+      var t = (el.textContent || "");
+      if ((t.indexOf("XAUUSD") !== -1 || t.indexOf("Gold Market") !== -1) && el.offsetHeight >= 220 && el.offsetHeight <= 900 && el.parentElement) {
+        return el;
       }
     }
-    if (!handled && typeof window.askB4iz === "function") {
-      window.askB4iz("شیکردنەوەی خێرای بازاڕێ زێڕی XAUUSD");
+    return null;
+  }
+
+  function triggerAi() {
+    var btns = document.querySelectorAll("button, [role='button'], a");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (!b || b.id === CARD_ID || b.closest("#" + CARD_ID)) continue;
+      var tx = (b.textContent || "").toLowerCase();
+      var idn = (b.id || "").toLowerCase();
+      if (tx.indexOf("b4iz ai") !== -1 || idn.indexOf("b4iz") !== -1 || idn.indexOf("ai-toggle") !== -1 || idn.indexOf("open-ai") !== -1) {
+        b.click();
+        return;
+      }
+    }
+    var panels = document.querySelectorAll("[id*='b4iz'], [id*='ai-chat'], [id*='aiPanel'], [id*='ai_panel'], [class*='ai-modal'], [class*='ai-drawer']");
+    for (var j = 0; j < panels.length; j++) {
+      var p = panels[j];
+      if (!p || p.id === CARD_ID || p.closest("#" + CARD_ID)) continue;
+      p.classList.remove("hidden");
+      p.style.display = "block";
+      p.style.visibility = "visible";
+      p.style.opacity = "1";
+      break;
     }
   }
 
-  function syncCardText(card) {
-    var pack = LABELS[currentLang()] || LABELS.ku;
-    var tEl = card.querySelector("[data-b4iz-title]");
-    var sEl = card.querySelector("[data-b4iz-sub]");
-    var bEl = card.querySelector("[data-b4iz-btn]");
-    if (tEl) tEl.textContent = pack.title;
-    if (sEl) sEl.textContent = pack.sub;
-    if (bEl) bEl.textContent = pack.btn;
+  function syncText(card) {
+    var pack = TEXTS[getCurLang()] || TEXTS.ku;
+    var t = card.querySelector("[data-t]");
+    var s = card.querySelector("[data-s]");
+    var b = card.querySelector("[data-b]");
+    if (t) t.textContent = pack.title;
+    if (s) s.textContent = pack.sub;
+    if (b) b.textContent = pack.btn;
   }
 
-  function buildCard() {
-    var card = document.createElement("div");
-    card.id = CARD_ID;
-    card.setAttribute("dir", "rtl");
-    card.style.cssText = [
-      "margin:12px 0",
-      "padding:14px 16px",
-      "border-radius:16px",
-      "background:linear-gradient(135deg,rgba(24,22,16,0.96),rgba(14,16,23,0.98))",
-      "border:1.5px solid rgba(250,204,21,0.55)",
-      "box-shadow:0 8px 24px rgba(0,0,0,0.35),inset 0 0 0 1px rgba(250,204,21,0.12)",
-      "display:flex",
-      "align-items:center",
-      "justify-content:space-between",
-      "gap:12px",
-      "cursor:pointer",
-      "user-select:none"
-    ].join(";");
+  function mountCard() {
+    var box = findExactChartBox();
+    if (!box || !box.parentElement) return;
+    var card = document.getElementById(CARD_ID);
+    if (!card) {
+      card = document.createElement("div");
+      card.id = CARD_ID;
+      card.setAttribute("dir", "rtl");
+      card.style.cssText = "margin:10px 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(24,22,16,0.96),rgba(14,16,23,0.98));border:1.5px solid rgba(250,204,21,0.55);display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;";
 
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.setAttribute("data-b4iz-btn", "1");
-    btn.style.cssText = [
-      "flex-shrink:0",
-      "padding:8px 16px",
-      "border-radius:12px",
-      "border:none",
-      "background:#facc15",
-      "color:#111827",
-      "font-weight:800",
-      "font-size:13px",
-      "cursor:pointer",
-      "box-shadow:0 4px 14px rgba(250,204,21,0.3)"
-    ].join(";");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-b", "1");
+      btn.style.cssText = "flex-shrink:0;padding:8px 16px;border-radius:12px;border:none;background:#facc15;color:#111827;font-weight:800;font-size:13px;cursor:pointer;";
 
-    var rightBox = document.createElement("div");
-    rightBox.style.cssText = "flex:1;min-width:0;text-align:right;";
+      var info = document.createElement("div");
+      info.style.cssText = "flex:1;min-width:0;text-align:right;";
 
-    var title = document.createElement("div");
-    title.setAttribute("data-b4iz-title", "1");
-    title.style.cssText = "color:#f8fafc;font-weight:800;font-size:18px;line-height:1.25;";
+      var title = document.createElement("div");
+      title.setAttribute("data-t", "1");
+      title.style.cssText = "color:#f8fafc;font-weight:800;font-size:18px;line-height:1.25;";
 
-    var sub = document.createElement("div");
-    sub.setAttribute("data-b4iz-sub", "1");
-    sub.style.cssText = "color:#cbd5e1;font-size:12px;margin-top:4px;line-height:1.35;";
+      var sub = document.createElement("div");
+      sub.setAttribute("data-s", "1");
+      sub.style.cssText = "color:#cbd5e1;font-size:12px;margin-top:4px;line-height:1.35;";
 
-    rightBox.appendChild(title);
-    rightBox.appendChild(sub);
-    card.appendChild(btn);
-    card.appendChild(rightBox);
+      info.appendChild(title);
+      info.appendChild(sub);
+      card.appendChild(btn);
+      card.appendChild(info);
 
-    card.addEventListener("click", function(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      openAiTarget();
-    });
-
-    btn.addEventListener("click", function(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      openAiTarget();
-    });
-
-    syncCardText(card);
-    return card;
-  }
-
-  function placeCard() {
-    var anchor = findChartAnchor();
-    if (!anchor) return false;
-    var existing = document.getElementById(CARD_ID);
-    if (!existing) {
-      existing = buildCard();
-    } else {
-      syncCardText(existing);
+      card.addEventListener("click", function(e) { e.preventDefault(); e.stopPropagation(); triggerAi(); });
+      btn.addEventListener("click", function(e) { e.preventDefault(); e.stopPropagation(); triggerAi(); });
     }
-    if (existing.parentElement !== anchor.parent || existing.nextSibling !== anchor.before) {
-      anchor.parent.insertBefore(existing, anchor.before);
+    syncText(card);
+    if (card.parentElement !== box.parentElement || card.nextSibling !== box) {
+      box.parentElement.insertBefore(card, box);
     }
-    return true;
-  }
-
-  function kick() {
-    placeCard();
-    setTimeout(placeCard, 250);
-    setTimeout(placeCard, 900);
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", kick);
+    document.addEventListener("DOMContentLoaded", function() { mountCard(); setTimeout(mountCard, 400); });
   } else {
-    kick();
+    mountCard();
+    setTimeout(mountCard, 400);
   }
-
-  var mo = new MutationObserver(function() {
-    placeCard();
-  });
-  mo.observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
 </body>
