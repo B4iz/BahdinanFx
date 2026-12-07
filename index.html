@@ -4830,29 +4830,26 @@ function calcBfxLot() {
     }
   }
 
-  function findChartAnchor() {
+    function findChartAnchor() {
     var nodes = document.querySelectorAll("div, section, h1, h2, h3, h4, span, p");
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       if (!el || el.closest("#" + CARD_ID)) continue;
       var txt = (el.textContent || "").trim();
       if (
-        txt.indexOf("بازاڕێ زێڕی (XAUUSD)") !== -1 ||
-        txt.indexOf("بازاڕێ زێڕ (XAUUSD)") !== -1 ||
-        txt.indexOf("Gold Market (XAUUSD)") !== -1 ||
-        txt.indexOf("Altın Piyasası (XAUUSD)") !== -1 ||
-        txt.indexOf("Goldmarkt (XAUUSD)") !== -1 ||
-        txt.indexOf("Marché de l'Or (XAUUSD)") !== -1
+        txt.indexOf("XAUUSD") !== -1 ||
+        txt.indexOf("Gold") !== -1 ||
+        txt.indexOf("زێڕ") !== -1 ||
+        txt.indexOf("BAHDINAN FX") !== -1
       ) {
         var box = el.closest("div[class*='rounded'], section, article") || el.parentElement;
-        if (box && box.parentElement && box.offsetHeight > 120) {
+        if (box && box.parentElement && box.offsetHeight > 60) {
           return { parent: box.parentElement, before: box };
         }
       }
     }
-    return null;
+    return document.body ? { parent: document.body, before: document.body.firstChild } : null;
   }
-
   function openAiTarget() {
     var candidates = document.querySelectorAll("[id*='b4iz'], [id*='ai-chat'], [id*='ai_panel'], [data-b4iz], [class*='b4iz'], [class*='ai-drawer'], [class*='ai-modal']");
     var handled = false;
