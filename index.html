@@ -4791,69 +4791,152 @@ function calcBfxLot() {
 <script>
 (function() {
   var CARD_ID = "b4iz-top-banner-card";
-  var TEXTS = {
-    ku: { title: "B4iz Ai 🤖", sub: "بۆ پشکنینا بازاڕێ زێڕی تلا خۆ لێبدە 👆", btn: "⚡ ڤەکرن" },
-    en: { title: "B4iz Ai 🤖", sub: "Tap to analyze the Gold market 👆", btn: "⚡ Open" },
-    tr: { title: "B4iz Ai 🤖", sub: "Altın piyasasını analiz etmek için dokunun 👆", btn: "⚡ Aç" },
-    de: { title: "B4iz Ai 🤖", sub: "Tippen Sie hier, um den Goldmarkt zu analysieren 👆", btn: "⚡ Öffnen" },
-    fr: { title: "B4iz Ai 🤖", sub: "Appuyez ici pour analyser le marché de l'Or 👆", btn: "⚡ Ouvrir" }
-  };
+  var MODAL_ID = "b4iz-quick-chat-modal";
 
-  function getCurLang() {
-    try {
-      var l = (localStorage.getItem("bfx_lang") || localStorage.getItem("lang") || document.documentElement.lang || "ku").toLowerCase();
-      if (l === "sorani") return "ku";
-      return TEXTS[l] ? l : "ku";
-    } catch (e) {
-      return "ku";
+  function openQuickChat() {
+    var existing = document.getElementById(MODAL_ID);
+    if (existing) {
+      existing.style.display = "flex";
+      return;
     }
-  }
 
-  function findExactChartBox() {
-    var els = document.querySelectorAll("div, section");
-    for (var i = 0; i < els.length; i++) {
-      var el = els[i];
-      if (!el || el.id === CARD_ID || el.closest("#" + CARD_ID)) continue;
-      var t = (el.textContent || "");
-      if ((t.indexOf("XAUUSD") !== -1 || t.indexOf("Gold Market") !== -1) && el.offsetHeight >= 220 && el.offsetHeight <= 900 && el.parentElement) {
-        return el;
-      }
+    var wrap = document.createElement("div");
+    wrap.id = MODAL_ID;
+    wrap.setAttribute("dir", "rtl");
+    wrap.style.cssText = [
+      "position:fixed",
+      "inset:0",
+      "z-index:999999",
+      "background:rgba(0,0,0,0.72)",
+      "display:flex",
+      "align-items:center",
+      "justify-content:center",
+      "padding:14px"
+    ].join(";");
+
+    var box = document.createElement("div");
+    box.style.cssText = [
+      "width:100%",
+      "max-width:440px",
+      "max-height:80vh",
+      "background:#11131a",
+      "border:1.5px solid rgba(250,204,21,0.65)",
+      "border-radius:18px",
+      "overflow:hidden",
+      "display:flex",
+      "flex-direction:column",
+      "box-shadow:0 16px 40px rgba(0,0,0,0.6)"
+    ].join(";");
+
+    var head = document.createElement("div");
+    head.style.cssText = "padding:12px 14px;background:#181b24;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;";
+
+    var title = document.createElement("div");
+    title.textContent = "B4iz Ai 🤖 — XAUUSD";
+    title.style.cssText = "color:#facc15;font-weight:800;font-size:15px;";
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.textContent = "✕";
+    closeBtn.style.cssText = "background:rgba(255,255,255,0.08);color:#fff;border:none;border-radius:8px;width:28px;height:28px;cursor:pointer;font-weight:700;";
+    closeBtn.addEventListener("click", function() { wrap.style.display = "none"; });
+
+    head.appendChild(title);
+    head.appendChild(closeBtn);
+
+    var log = document.createElement("div");
+    log.style.cssText = "padding:14px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px;font-size:13px;color:#e5e7eb;";
+
+    function addMsg(txt, isUser) {
+      var m = document.createElement("div");
+      m.textContent = txt;
+      m.style.cssText = isUser
+        ? "align-self:flex-start;background:#facc15;color:#111827;padding:8px 12px;border-radius:12px;font-weight:700;max-width:85%;"
+        : "align-self:flex-end;background:#1e2330;color:#f8fafc;padding:10px 12px;border-radius:12px;border:1px solid rgba(250,204,21,0.22);max-width:90%;line-height:1.5;";
+      log.appendChild(m);
+      log.scrollTop = log.scrollHeight;
     }
-    return null;
+
+    addMsg("سڵاو! پسیارا خۆ ل سەر بازاڕێ زێڕی (XAUUSD) یان سێتئەپ و سیگنالان بنڤیسە.", false);
+
+    var form = document.createElement("form");
+    form.style.cssText = "padding:10px 12px;background:#181b24;border-top:1px solid rgba(255,255,255,0.08);display:flex;gap:8px;";
+
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.placeholder = "پسیارا خۆ ل سەر XAUUSD بنڤیسە...";
+    inp.style.cssText = "flex:1;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:#0d0f14;color:#fff;font-size:13px;outline:none;";
+
+    var sendBtn = document.createElement("button");
+    sendBtn.type = "submit";
+    sendBtn.textContent = "فرێکرن";
+    sendBtn.style.cssText = "padding:0 14px;border-radius:10px;border:none;background:#facc15;color:#111827;font-weight:800;font-size:13px;cursor:pointer;";
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      var q = (inp.value || "").trim();
+      if (!q) return;
+      inp.value = "";
+      addMsg(q, true);
+
+      var thinking = document.createElement("div");
+      thinking.textContent = "لێکۆلین دهێتە کرن...";
+      thinking.style.cssText = "align-self:flex-end;color:#9ca3af;font-size:12px;";
+      log.appendChild(thinking);
+      log.scrollTop = log.scrollHeight;
+
+      fetch("/api/ai-market", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: q, question: q, message: q, lang: "ku" })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (thinking.parentNode) thinking.parentNode.removeChild(thinking);
+        var reply = (data && (data.reply || data.answer || data.text || data.result)) || "بەرسڤ هات، بەلێ تێکستەکێ ڤالایە.";
+        addMsg(reply, false);
+      })
+      .catch(function() {
+        if (thinking.parentNode) thinking.parentNode.removeChild(thinking);
+        addMsg("کێشەیەک د پەیوەندیا AI دا چێبوو؛ جارەکا دی هەول بدە.", false);
+      });
+    });
+
+    form.appendChild(inp);
+    form.appendChild(sendBtn);
+    box.appendChild(head);
+    box.appendChild(log);
+    box.appendChild(form);
+    wrap.appendChild(box);
+    document.body.appendChild(wrap);
   }
 
   function triggerAi() {
     var btns = document.querySelectorAll("button, [role='button'], a");
     for (var i = 0; i < btns.length; i++) {
       var b = btns[i];
-      if (!b || b.id === CARD_ID || b.closest("#" + CARD_ID)) continue;
+      if (!b || b.id === CARD_ID || b.closest("#" + CARD_ID) || b.closest("#" + MODAL_ID)) continue;
       var tx = (b.textContent || "").toLowerCase();
       var idn = (b.id || "").toLowerCase();
-      if (tx.indexOf("b4iz ai") !== -1 || idn.indexOf("b4iz") !== -1 || idn.indexOf("ai-toggle") !== -1 || idn.indexOf("open-ai") !== -1) {
+      if (idn.indexOf("b4iz") !== -1 || idn.indexOf("ai-toggle") !== -1 || idn.indexOf("open-ai") !== -1 || tx.indexOf("b4iz ai") !== -1) {
         b.click();
         return;
       }
     }
-    var panels = document.querySelectorAll("[id*='b4iz'], [id*='ai-chat'], [id*='aiPanel'], [id*='ai_panel'], [class*='ai-modal'], [class*='ai-drawer']");
-    for (var j = 0; j < panels.length; j++) {
-      var p = panels[j];
-      if (!p || p.id === CARD_ID || p.closest("#" + CARD_ID)) continue;
-      p.classList.remove("hidden");
-      p.style.display = "block";
-      p.style.visibility = "visible";
-      p.style.opacity = "1";
-      break;
-    }
+    openQuickChat();
   }
 
-  function syncText(card) {
-    var pack = TEXTS[getCurLang()] || TEXTS.ku;
-    var t = card.querySelector("[data-t]");
-    var s = card.querySelector("[data-s]");
-    var b = card.querySelector("[data-b]");
-    if (t) t.textContent = pack.title;
-    if (s) s.textContent = pack.sub;
-    if (b) b.textContent = pack.btn;
+  function findExactChartBox() {
+    var els = document.querySelectorAll("div, section");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el || el.id === CARD_ID || el.id === MODAL_ID || el.closest("#" + CARD_ID) || el.closest("#" + MODAL_ID)) continue;
+      var t = (el.textContent || "");
+      if ((t.indexOf("XAUUSD") !== -1 || t.indexOf("Gold Market") !== -1 || t.indexOf("زێڕ") !== -1) && el.offsetHeight >= 220 && el.offsetHeight <= 900 && el.parentElement) {
+        return el;
+      }
+    }
+    return null;
   }
 
   function mountCard() {
@@ -4868,18 +4951,18 @@ function calcBfxLot() {
 
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.setAttribute("data-b", "1");
+      btn.textContent = "⚡ ڤەکرن";
       btn.style.cssText = "flex-shrink:0;padding:8px 16px;border-radius:12px;border:none;background:#facc15;color:#111827;font-weight:800;font-size:13px;cursor:pointer;";
 
       var info = document.createElement("div");
       info.style.cssText = "flex:1;min-width:0;text-align:right;";
 
       var title = document.createElement("div");
-      title.setAttribute("data-t", "1");
+      title.textContent = "B4iz Ai 🤖";
       title.style.cssText = "color:#f8fafc;font-weight:800;font-size:18px;line-height:1.25;";
 
       var sub = document.createElement("div");
-      sub.setAttribute("data-s", "1");
+      sub.textContent = "بۆ پشکنینا بازاڕێ زێڕی تلا خۆ لێبدە 👆";
       sub.style.cssText = "color:#cbd5e1;font-size:12px;margin-top:4px;line-height:1.35;";
 
       info.appendChild(title);
@@ -4890,7 +4973,7 @@ function calcBfxLot() {
       card.addEventListener("click", function(e) { e.preventDefault(); e.stopPropagation(); triggerAi(); });
       btn.addEventListener("click", function(e) { e.preventDefault(); e.stopPropagation(); triggerAi(); });
     }
-    syncText(card);
+
     if (card.parentElement !== box.parentElement || card.nextSibling !== box) {
       box.parentElement.insertBefore(card, box);
     }
