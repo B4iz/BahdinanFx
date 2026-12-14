@@ -143,6 +143,26 @@
       align-self: flex-end;
       width: 100%;
     }
+    @keyframes b4izWave {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .b4iz-eq {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 14px;
+    }
+    .b4iz-eq span {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 99px;
+      background: #f6e27a;
+      animation: b4izWave 0.55s ease-in-out infinite;
+    }
+    .b4iz-eq span:nth-child(2) { animation-delay: 0.14s; }
+    .b4iz-eq span:nth-child(3) { animation-delay: 0.28s; }
+    .b4iz-eq span:nth-child(4) { animation-delay: 0.42s; }
     .bfx-news-card.bfx-hidden-news {
       display: none;
     }
@@ -321,17 +341,34 @@
           </div>
         </div>
 
-        <div class="flex gap-2 items-center">
+        <div id="b4iz-img-preview" class="hidden mb-2 bg-[#080b11] border border-[#d4af37]/45 rounded-xl p-2 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <img id="b4iz-img-thumb" src="" alt="Chart" class="w-10 h-10 rounded-lg object-cover border border-[#d4af37]/60 shrink-0" />
+            <span id="txt-b4iz-img-ready" class="text-xs font-bold text-[#f6e27a] truncate">وێنەیێ چارتی ئامادەیە</span>
+          </div>
+          <button type="button" id="b4iz-img-clear" class="px-2 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold shrink-0">✕</button>
+        </div>
+
+        <div class="flex gap-1.5 items-center">
+          <input id="b4iz-img-input" type="file" accept="image/*" class="hidden" />
+          <button
+            type="button"
+            id="b4iz-cam-btn"
+            title="وێنەیێ چارتی"
+            class="w-10 h-10 bg-[#080b11] border border-slate-700 hover:border-[#d4af37] text-[#f6e27a] rounded-xl flex items-center justify-center text-base cursor-pointer shrink-0 transition"
+          >
+            📷
+          </button>
           <input
             id="b4iz-input"
             type="text"
             placeholder="پسیارەکێ ژ B4iz Ai بکە..."
-            class="flex-1 bg-[#080b11] border border-slate-700 focus:border-[#d4af37] text-white px-3 py-2.5 rounded-xl text-sm outline-none"
+            class="flex-1 min-w-0 bg-[#080b11] border border-slate-700 focus:border-[#d4af37] text-white px-3 py-2.5 rounded-xl text-sm outline-none"
           />
           <button
             type="button"
             id="b4iz-send-btn"
-            class="bg-gradient-to-br from-[#e5c158] to-[#c59b27] text-[#07090e] border-0 rounded-xl px-4 py-2.5 text-[13.5px] font-extrabold cursor-pointer whitespace-nowrap shrink-0"
+            class="bg-gradient-to-br from-[#e5c158] to-[#c59b27] text-[#07090e] border-0 rounded-xl px-3.5 py-2.5 text-[13px] font-extrabold cursor-pointer whitespace-nowrap shrink-0"
           >
             ⚡ فرێکرن
           </button>
@@ -803,10 +840,9 @@
       </p>
 
       <div class="flex flex-col gap-2.5">
-                           <a id="txt-book-0" href="Bahdinan%20Fx%20Simple.pdf" target="_blank" class="w-full py-3 px-4 rounded-xl bg-[#111622] border border-[#d4af37]/50 hover:border-[#d4af37] text-white text-sm font-bold text-center transition">
-            📖 نموونەیێن چارت و کاندلان (SIMPLE)
-          </a> 
-          </a>
+        <a id="txt-book-0" href="Bahdinan%20Fx%20Simple.pdf" target="_blank" class="bg-[#161b26] hover:bg-surface border border-[#d4af37]/70 text-white py-3 px-4 rounded-xl no-underline text-xs sm:text-sm font-bold block transition">
+          📖 نموونەیێن چارت و کاندلان (SIMPLE)
+        </a>
         <a id="txt-book-1" href="Bahdinan-FX-Market-Structure.pdf" target="_blank" class="bg-[#161b26] hover:bg-surface border border-[#d4af37]/70 text-white py-3 px-4 rounded-xl no-underline text-xs sm:text-sm font-bold block transition">
           📖 پێکهاتێ بازاڕی و سێتئەپێن ب هێز (Market Structure)
         </a>
@@ -932,7 +968,7 @@
       'use strict';
 
       var API_BASE = window.BFX_API_BASE || 'https://bfx-vip.b-zakho200.workers.dev';
-      var LANG_STORAGE_KEY = 'bahdinan_fx_lang_v12';
+      var LANG_STORAGE_KEY = 'bahdinan_fx_lang_v13';
       var VIP_STORAGE_KEY = 'bfx_vip_pass_v1';
       var SIG_LOCK_KEY = 'bfx_sig_times_v3';
 
@@ -969,7 +1005,7 @@
 
       var TRANSLATIONS = {
         ku_badini: {
-          dir: 'rtl', htmlLang: 'ku', apiLang: 'ku', tvLocale: 'en',
+          dir: 'rtl', htmlLang: 'ku', apiLang: 'ku', speechLang: 'en-US', tvLocale: 'en',
           langMenuTitle: 'گوهۆڕینا زمانی',
           a2hsBtnTitle: 'زێدەکرن بۆ سەر شاشێ',
           a2hsTitle: 'زێدەکرن بۆ سەر شاشێ',
@@ -995,11 +1031,18 @@
           b4izChip2Q: 'تەنێ هەواڵێن ئەڤرۆ و سوبەهی یێن زێڕی بومن بێژە',
           b4izChip3: '🎯 زۆنێن کڕین و فرۆتنێ',
           b4izChip3Q: 'زۆنێن فرۆتنێ ل سەر بازاڕێ نۆکە و زۆنێن کڕینێ ل بن بازاڕێ زیندی دیار بکە',
-          b4izWelcome: '🤖 ب خێر بێی بەڕێز، ئەز <strong class="text-[#f6e27a]">B4iz Ai</strong> مە، شڕۆڤەکارێ تایبەت یێ بازاڕێ زێڕی. پسیارا خۆ بکە!',
+          b4izWelcome: '🤖 ب خێر بێی بەڕێز، ئەز <strong class="text-[#f6e27a]">B4iz Ai</strong> مە، شڕۆڤەکارێ تایبەت یێ بازاڕێ زێڕی و وێبسایتێ Bahdinan FX. پسیارا خۆ بکە یان وێنەیێ چارتی بفرێژە!',
           b4izPlaceholder: 'پسیارەکێ ژ B4iz Ai بکە...',
           b4izSend: '⚡ فرێکرن',
           b4izThinking: '🤖 B4iz Ai یێ پشکنینا بازاڕی دکەت...',
           b4izNetErr: '⚠️ پەیوەندی نەهاتە گرێدان، دووبارە تاقی بکەڤە.',
+          b4izCamTitle: 'وێنەیێ چارتی',
+          b4izImgReady: 'وێنەیێ چارتی ئامادەیە',
+          b4izImgDefaultPrompt: 'شیکاریا ڤی وێنەی بکە و سیگنال هەبن بومن دیاربکە',
+          listenBtn: '🔊 گوهداری بکە',
+          loadingAudioBtn: '⏳ ئامادەکرنا دەنگی...',
+          stopAudioBtn: '⏸️ ڕاوەستاندن',
+          audioErr: '⚠️ دەنگ نەهاتە لێدان',
           goldTitle: 'بازاڕێ زێڕی',
           liveBadge: 'زیندی',
           expandTitle: 'مەزنکرنا چارتی',
@@ -1070,6 +1113,7 @@
           shareBtn: 'بەلاڤکرنا لینکی',
           libTitle: '📚 پەرتووکخانا Bahdinan FX',
           libSub: 'پەرتووکێن فێرکاری ب زمانێ کوردیێ بادینی (PDF) — دەست ل سەر هەر پەرتووکەکێ بدە بۆ خوێندنێ',
+          book0: '📖 نموونەیێن چارت و کاندلان (SIMPLE)',
           book1: '📖 پێکهاتێ بازاڕی و سێتئەپێن ب هێز (Market Structure)',
           book2: '📖 کۆرسێ پێشکەفتی یێ سمارت مەنی کۆنسێپت (SMC)',
           book3: '📖 شەهرەزابوون د بازرگانیا هێلێن ترێندێ دا (Trend Line)',
@@ -1093,7 +1137,7 @@
         },
 
         ku_sorani: {
-          dir: 'rtl', htmlLang: 'ckb', apiLang: 'ckb', tvLocale: 'en',
+          dir: 'rtl', htmlLang: 'ckb', apiLang: 'ckb', speechLang: 'en-US', tvLocale: 'en',
           langMenuTitle: 'گۆڕینی زمان',
           a2hsBtnTitle: 'زیادکردن بۆ سەر شاشە',
           a2hsTitle: 'زیادکردن بۆ سەر شاشە',
@@ -1119,11 +1163,18 @@
           b4izChip2Q: 'تەنها هەواڵەکانی ئەمڕۆ و سبەینێی زێڕم پێ بڵێ',
           b4izChip3: '🎯 ناوچەکانی کڕین و فرۆشتن',
           b4izChip3Q: 'ناوچەکانی فرۆشتن لە سەروو بازاڕی ئێستا و ناوچەکانی کڕین لە خوارەوە دیاری بکە',
-          b4izWelcome: '🤖 بەخێربێیت بەڕێز، من <strong class="text-[#f6e27a]">B4iz Ai</strong> م، شیکەرەوەی تایبەتی بازاڕی زێڕ. پرسیارەکەت بکە!',
+          b4izWelcome: '🤖 بەخێربێیت بەڕێز، من <strong class="text-[#f6e27a]">B4iz Ai</strong> م، شیکەرەوەی تایبەتی بازاڕی زێڕ و ماڵپەڕی Bahdinan FX. پرسیارەکەت بکە یان وێنەی چارت بنێرە!',
           b4izPlaceholder: 'پرسیارێک لە B4iz Ai بکە...',
           b4izSend: '⚡ ناردن',
           b4izThinking: '🤖 B4iz Ai خەریکی شیکارکردنی بازاڕە...',
           b4izNetErr: '⚠️ پەیوەندی نەبەسترا، دووبارە هەوڵبدەرەوە.',
+          b4izCamTitle: 'وێنەی چارت',
+          b4izImgReady: 'وێنەی چارتەکە ئامادەیە',
+          b4izImgDefaultPrompt: 'شیکاریی ئەم وێنەیە بکە و ئەگەر سیگنال هەبن بۆم دیاری بکە',
+          listenBtn: '🔊 گوێبگرە',
+          loadingAudioBtn: '⏳ ئامادەکردنی دەنگ...',
+          stopAudioBtn: '⏸️ وەستاندن',
+          audioErr: '⚠️ دەنگ لێنەدرا',
           goldTitle: 'بازاڕی زێڕ',
           liveBadge: 'ڕاستەوخۆ',
           expandTitle: 'گەورەکردنی چارت',
@@ -1194,6 +1245,7 @@
           shareBtn: 'هاوبەشکردنی لینک',
           libTitle: '📚 کتێبخانەی Bahdinan FX',
           libSub: 'کتێبەکانی فێرکاری بە زمانی کوردی بادینی (PDF) — دەست لەسەر هەر کتێبێک بدە بۆ خوێندنەوە',
+          book0: '📖 نموونەکانی چارت و مۆمەکان (SIMPLE)',
           book1: '📖 پێکهاتەی بازاڕ و سێتئەپە بەهێزەکان (Market Structure)',
           book2: '📖 کۆرسی پێشکەوتووی سمارت مەنی کۆنسێپت (SMC)',
           book3: '📖 شارەزابوون لە بازرگانی هێڵەکانی ترێند (Trend Line)',
@@ -1217,7 +1269,7 @@
         },
 
         ar: {
-          dir: 'rtl', htmlLang: 'ar', apiLang: 'ar', tvLocale: 'ar_AE',
+          dir: 'rtl', htmlLang: 'ar', apiLang: 'ar', speechLang: 'ar-SA', tvLocale: 'ar_AE',
           langMenuTitle: 'تغيير اللغة',
           a2hsBtnTitle: 'إضافة إلى الشاشة الرئيسية',
           a2hsTitle: 'إضافة إلى الشاشة الرئيسية',
@@ -1243,11 +1295,18 @@
           b4izChip2Q: 'اذكر لي فقط أخبار الذهب اليوم وغداً',
           b4izChip3: '🎯 مناطق البيع والشراء',
           b4izChip3Q: 'حدد مناطق البيع فوق السعر الحالي ومناطق الشراء تحته',
-          b4izWelcome: '🤖 أهلاً بك، أنا <strong class="text-[#f6e27a]">B4iz Ai</strong>، المحلل المتخصص لسوق الذهب. اطرح سؤالك الآن!',
+          b4izWelcome: '🤖 أهلاً بك، أنا <strong class="text-[#f6e27a]">B4iz Ai</strong>، المحلل المتخصص لسوق الذهب وموقع Bahdinan FX. اطرح سؤالك أو أرسل صورة الشارت!',
           b4izPlaceholder: 'اسأل B4iz Ai سؤالاً...',
           b4izSend: '⚡ إرسال',
           b4izThinking: '🤖 B4iz Ai يقوم بفحص السوق...',
           b4izNetErr: '⚠️ تعذر الاتصال بالسيرفر، حاول مرة أخرى.',
+          b4izCamTitle: 'صورة الشارت',
+          b4izImgReady: 'صورة الشارت جاهزة',
+          b4izImgDefaultPrompt: 'حلل هذه الصورة وإذا وجدت إشارات تداول وضحها لي',
+          listenBtn: '🔊 استماع',
+          loadingAudioBtn: '⏳ جاري تحضير الصوت...',
+          stopAudioBtn: '⏸️ إيقاف',
+          audioErr: '⚠️ تعذر تشغيل الصوت',
           goldTitle: 'سوق الذهب',
           liveBadge: 'مباشر',
           expandTitle: 'توسيع الشارت',
@@ -1318,6 +1377,7 @@
           shareBtn: 'مشاركة الرابط',
           libTitle: '📚 مكتبة Bahdinan FX',
           libSub: 'كتب تعليمية باللغة الكردية البادينية (PDF) — اضغط على أي كتاب للقراءة',
+          book0: '📖 نماذج الشارت والشموع اليابانية (SIMPLE)',
           book1: '📖 هيكلية السوق والإعدادات القوية (Market Structure)',
           book2: '📖 الكورس المتقدم لمفاهيم المال الذكي (SMC)',
           book3: '📖 احتراف التداول على خطوط الاتجاه (Trend Line)',
@@ -1341,7 +1401,7 @@
         },
 
         en: {
-          dir: 'ltr', htmlLang: 'en', apiLang: 'en', tvLocale: 'en',
+          dir: 'ltr', htmlLang: 'en', apiLang: 'en', speechLang: 'en-US', tvLocale: 'en',
           langMenuTitle: 'Select Language',
           a2hsBtnTitle: 'Add to Home Screen',
           a2hsTitle: 'Add to Home Screen',
@@ -1367,11 +1427,18 @@
           b4izChip2Q: 'Tell me only today and tomorrow Gold economic news',
           b4izChip3: '🎯 Buy & Sell Zones',
           b4izChip3Q: 'Identify sell zones above current price and buy zones below it',
-          b4izWelcome: '🤖 Welcome! I am <strong class="text-[#f6e27a]">B4iz Ai</strong>, your dedicated Gold (XAUUSD) market analyst. Ask your question!',
+          b4izWelcome: '🤖 Welcome! I am <strong class="text-[#f6e27a]">B4iz Ai</strong>, your dedicated Gold (XAUUSD) and Bahdinan FX analyst. Ask a question or upload a chart!',
           b4izPlaceholder: 'Ask B4iz Ai a question...',
           b4izSend: '⚡ Send',
           b4izThinking: '🤖 B4iz Ai is analyzing the market...',
           b4izNetErr: '⚠️ Connection failed, please try again.',
+          b4izCamTitle: 'Chart Screenshot',
+          b4izImgReady: 'Chart image attached',
+          b4izImgDefaultPrompt: 'Analyze this chart image and show me any valid signals',
+          listenBtn: '🔊 Listen',
+          loadingAudioBtn: '⏳ Preparing audio...',
+          stopAudioBtn: '⏸️ Stop',
+          audioErr: '⚠️ Audio unavailable',
           goldTitle: 'Gold Market',
           liveBadge: 'Live',
           expandTitle: 'Expand Chart',
@@ -1442,6 +1509,7 @@
           shareBtn: 'Share Link',
           libTitle: '📚 Bahdinan FX Library',
           libSub: 'Kurdish Badini Training Books (PDF) — Tap any book to read',
+          book0: '📖 Chart & Candlestick Patterns (SIMPLE)',
           book1: '📖 Market Structure & Strong Setups',
           book2: '📖 Advanced Smart Money Concepts Course (SMC)',
           book3: '📖 Trend Line Trading Mastery',
@@ -1465,7 +1533,7 @@
         },
 
         tr: {
-          dir: 'ltr', htmlLang: 'tr', apiLang: 'tr', tvLocale: 'tr',
+          dir: 'ltr', htmlLang: 'tr', apiLang: 'tr', speechLang: 'tr-TR', tvLocale: 'tr',
           langMenuTitle: 'Dil Seçimi',
           a2hsBtnTitle: 'Ana Ekrana Ekle',
           a2hsTitle: 'Ana Ekrana Ekle',
@@ -1491,11 +1559,18 @@
           b4izChip2Q: 'Sadece bugün ve yarının önemli Altın ekonomik haberlerini söyle',
           b4izChip3: '🎯 Alım ve Satım Bölgeleri',
           b4izChip3Q: 'Mevcut fiyatın üzerindeki satış bölgelerini ve altındaki alış bölgelerini belirt',
-          b4izWelcome: '🤖 Hoş geldiniz! Ben <strong class="text-[#f6e27a]">B4iz Ai</strong>, özel Altın (XAUUSD) piyasa analistinizim. Sorunuzu sorabilirsiniz!',
+          b4izWelcome: '🤖 Hoş geldiniz! Ben <strong class="text-[#f6e27a]">B4iz Ai</strong>, özel Altın (XAUUSD) ve Bahdinan FX analistinizim. Sorunuzu sorun veya grafik gönderin!',
           b4izPlaceholder: 'B4iz Ai’ye bir soru sorun...',
           b4izSend: '⚡ Gönder',
           b4izThinking: '🤖 B4iz Ai piyasayı analiz ediyor...',
           b4izNetErr: '⚠️ Bağlantı kurulamadı, lütfen tekrar deneyin.',
+          b4izCamTitle: 'Grafik Görseli',
+          b4izImgReady: 'Grafik görseli hazır',
+          b4izImgDefaultPrompt: 'Bu görseli analiz et ve varsa sinyalleri bana göster',
+          listenBtn: '🔊 Dinle',
+          loadingAudioBtn: '⏳ Ses hazırlanıyor...',
+          stopAudioBtn: '⏸️ Durdur',
+          audioErr: '⚠️ Ses çalınamadı',
           goldTitle: 'Altın Piyasası',
           liveBadge: 'Canlı',
           expandTitle: 'Grafiği Büyüt',
@@ -1566,6 +1641,7 @@
           shareBtn: 'Bağlantıyı Paylaş',
           libTitle: '📚 Bahdinan FX Kütüphanesi',
           libSub: 'Kürtçe (Badini) Eğitim Kitapları (PDF) — Okumak için bir kitaba dokunun',
+          book0: '📖 Grafik ve Mum Formasyonları (SIMPLE)',
           book1: '📖 Piyasa Yapısı ve Güçlü Kurulumlar (Market Structure)',
           book2: '📖 İleri Düzey Smart Money Konsepti Kursu (SMC)',
           book3: '📖 Trend Çizgisi Ticaretinde Uzmanlaşma (Trend Line)',
@@ -1589,7 +1665,7 @@
         },
 
         de: {
-          dir: 'ltr', htmlLang: 'de', apiLang: 'de', tvLocale: 'de_DE',
+          dir: 'ltr', htmlLang: 'de', apiLang: 'de', speechLang: 'de-DE', tvLocale: 'de_DE',
           langMenuTitle: 'Sprache wählen',
           a2hsBtnTitle: 'Zum Startbildschirm hinzufügen',
           a2hsTitle: 'Zum Startbildschirm hinzufügen',
@@ -1615,11 +1691,18 @@
           b4izChip2Q: 'Nenne mir nur die heutigen und morgigen Gold-Wirtschaftsnachrichten',
           b4izChip3: '🎯 Kauf- & Verkaufszonen',
           b4izChip3Q: 'Nenne Verkaufszonen über dem aktuellen Preis und Kaufzonen darunter',
-          b4izWelcome: '🤖 Willkommen! Ich bin <strong class="text-[#f6e27a]">B4iz Ai</strong>, Ihr spezialisierter Goldmarkt-Analyst (XAUUSD). Stellen Sie Ihre Frage!',
+          b4izWelcome: '🤖 Willkommen! Ich bin <strong class="text-[#f6e27a]">B4iz Ai</strong>, Ihr spezialisierter Goldmarkt- und Bahdinan FX-Analyst. Stellen Sie eine Frage oder laden Sie einen Chart hoch!',
           b4izPlaceholder: 'Fragen Sie B4iz Ai etwas...',
           b4izSend: '⚡ Senden',
           b4izThinking: '🤖 B4iz Ai analysiert den Markt...',
           b4izNetErr: '⚠️ Verbindung fehlgeschlagen, bitte erneut versuchen.',
+          b4izCamTitle: 'Chart-Screenshot',
+          b4izImgReady: 'Chart-Bild angehängt',
+          b4izImgDefaultPrompt: 'Analysiere dieses Chart-Bild und zeige mir gültige Signale',
+          listenBtn: '🔊 Anhören',
+          loadingAudioBtn: '⏳ Audio wird vorbereitet...',
+          stopAudioBtn: '⏸️ Stopp',
+          audioErr: '⚠️ Audio nicht verfügbar',
           goldTitle: 'Goldmarkt',
           liveBadge: 'Live',
           expandTitle: 'Chart vergrößern',
@@ -1690,6 +1773,7 @@
           shareBtn: 'Link teilen',
           libTitle: '📚 Bahdinan FX Bibliothek',
           libSub: 'Kurdische (Badini) Lehrbücher (PDF) — Tippen Sie zum Lesen auf ein Buch',
+          book0: '📖 Chart- & Kerzenmuster (SIMPLE)',
           book1: '📖 Marktstruktur und starke Setups (Market Structure)',
           book2: '📖 Fortgeschrittener Smart Money Concepts Kurs (SMC)',
           book3: '📖 Trendlinien-Trading Meisterschaft (Trend Line)',
@@ -1713,7 +1797,7 @@
         },
 
         fr: {
-          dir: 'ltr', htmlLang: 'fr', apiLang: 'fr', tvLocale: 'fr',
+          dir: 'ltr', htmlLang: 'fr', apiLang: 'fr', speechLang: 'fr-FR', tvLocale: 'fr',
           langMenuTitle: 'Choisir la langue',
           a2hsBtnTitle: 'Ajouter à l’écran d’accueil',
           a2hsTitle: 'Ajouter à l’écran d’accueil',
@@ -1739,11 +1823,18 @@
           b4izChip2Q: 'Dis-moi uniquement les annonces économiques de l’Or aujourd’hui et demain',
           b4izChip3: '🎯 Zones d’achat et de vente',
           b4izChip3Q: 'Indique les zones de vente au-dessus du prix actuel et d’achat en dessous',
-          b4izWelcome: '🤖 Bienvenue ! Je suis <strong class="text-[#f6e27a]">B4iz Ai</strong>, votre analyste dédié au marché de l’Or (XAUUSD). Posez votre question !',
+          b4izWelcome: '🤖 Bienvenue ! Je suis <strong class="text-[#f6e27a]">B4iz Ai</strong>, votre analyste dédié au marché de l’Or (XAUUSD) et Bahdinan FX. Posez une question ou envoyez un graphique !',
           b4izPlaceholder: 'Posez une question à B4iz Ai...',
           b4izSend: '⚡ Envoyer',
           b4izThinking: '🤖 B4iz Ai analyse le marché...',
           b4izNetErr: '⚠️ Échec de connexion, veuillez réessayer.',
+          b4izCamTitle: 'Capture du graphique',
+          b4izImgReady: 'Image du graphique prête',
+          b4izImgDefaultPrompt: 'Analyse cette image de graphique et montre-moi les signaux valides',
+          listenBtn: '🔊 Écouter',
+          loadingAudioBtn: '⏳ Préparation audio...',
+          stopAudioBtn: '⏸️ Arrêter',
+          audioErr: '⚠️ Audio indisponible',
           goldTitle: 'Marché de l’Or',
           liveBadge: 'En direct',
           expandTitle: 'Agrandir le graphique',
@@ -1814,6 +1905,7 @@
           shareBtn: 'Partager le lien',
           libTitle: '📚 Bibliothèque Bahdinan FX',
           libSub: 'Livres éducatifs en kurde badini (PDF) — Appuyez sur un livre pour le lire',
+          book0: '📖 Figures chartistes et chandeliers (SIMPLE)',
           book1: '📖 Structure du marché et configurations solides (Market Structure)',
           book2: '📖 Cours avancé Smart Money Concepts (SMC)',
           book3: '📖 Maîtrise du trading sur lignes de tendance (Trend Line)',
@@ -2400,50 +2492,453 @@
         });
       }
 
+      // =====================================================================
+      // B4iz Ai — VISION + MULTILINGUAL + FEMALE VOICE & LIVE EQUALIZER TIMER
+      // =====================================================================
+      var B_UNITS = ['سفر', 'ئێک', 'دوو', 'سێ', 'چوار', 'پێنج', 'شەش', 'حەفت', 'هەشت', 'نەهـ'];
+      var B_TEENS = ['دەهـ', 'یازدە', 'دوازدە', 'سێزدە', 'چواردە', 'پازدە', 'شازدە', 'حەڤدە', 'هەژدە', 'نۆزدە'];
+      var B_TENS = ['', '', 'بیست', 'سیهـ', 'چل', 'پێنجی', 'شێست', 'حەفتێ', 'هەشتێ', 'نۆت'];
+      var B_HUNDREDS = ['', 'سەد', 'دوو سەد', 'سێ سەد', 'چوارسەد', 'پێنجسەد', 'شەشسەد', 'حەفتسەد', 'هەشتسەد', 'نەهسەد'];
+      var B_THOUSANDS = ['', 'هزار', 'دوو هزار', 'سێ هزار', 'چوار هزار', 'پێنج هزار', 'شەش هزار', 'حەفت هزار', 'هەشت هزار', 'نەهـ هزار'];
+
+      function convertBadiniInt(n) {
+        var num = Math.floor(Math.abs(n));
+        if (num === 0) return B_UNITS[0];
+        if (num > 9999) return '';
+        var parts = [];
+        var th = Math.floor(num / 1000);
+        var remTh = num % 1000;
+        var hu = Math.floor(remTh / 100);
+        var remHu = remTh % 100;
+        if (th > 0) parts.push(B_THOUSANDS[th]);
+        if (hu > 0) parts.push(B_HUNDREDS[hu]);
+        if (remHu > 0) {
+          if (remHu < 10) parts.push(B_UNITS[remHu]);
+          else if (remHu < 20) parts.push(B_TEENS[remHu - 10]);
+          else {
+            var te = Math.floor(remHu / 10);
+            var un = remHu % 10;
+            parts.push(B_TENS[te]);
+            if (un > 0) parts.push(B_UNITS[un]);
+          }
+        }
+        return parts.join(' و ');
+      }
+
+      function prepareSpeechText(rawText, apiLang) {
+        var t = String(rawText || '')
+          .replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
+          .replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); })
+          .replace(/(\d),(\d)/g, '$1$2');
+
+        if (apiLang === 'ku' || apiLang === 'ckb') {
+          t = t
+            .replace(/\bXAU\s*\/?\s*USD\b/gi, ' زێڕ ')
+            .replace(/\bTP1\b/gi, ' تەیک پرۆفیت ئێک ')
+            .replace(/\bTP2\b/gi, ' تەیک پرۆفیت دوو ')
+            .replace(/\bTP3\b/gi, ' تەیک پرۆفیت سێ ')
+            .replace(/\bSL\b/gi, ' ستۆپ لۆس ')
+            .replace(/\bRSI\b/gi, ' ئار ئێس ئای ')
+            .replace(/\bFVG\b/gi, ' ئێف ڤی جی ')
+            .replace(/\bOB\b/gi, ' ئۆردەر بلۆک ')
+            .replace(/\bBOS\b/gi, ' بی ئۆ ئێس ')
+            .replace(/\bCHoCH\b/gi, ' چۆچ ')
+            .replace(/\bDXY\b/gi, ' ئیندێکسا دۆلاری ')
+            .replace(/\bM5\b/gi, ' پێنج خولەکی ')
+            .replace(/\bM15\b/gi, ' پازدە خولەکی ')
+            .replace(/\bH1\b/gi, ' ئێک دەمژمێری ')
+            .replace(/\bH4\b/gi, ' چوار دەمژمێری ')
+            .replace(/%/g, ' ژ سەدێ ')
+            .replace(/\$/g, ' دۆلار ');
+
+          t = t.replace(/\d+(?:\.\d+)?/g, function (match) {
+            var sp = match.split('.');
+            var cleanInt = sp[0].replace(/^0+(?=\d)/, '');
+            if (cleanInt.length > 4) return '';
+            var intVal = parseInt(cleanInt, 10);
+            if (isNaN(intVal) || intVal > 9999) return '';
+            var spoken = convertBadiniInt(intVal);
+            if (sp[1] !== undefined) {
+              var dec2 = sp[1].slice(0, 2);
+              if (dec2 && !/^0+$/.test(dec2)) {
+                if (dec2.charAt(0) === '0') {
+                  spoken += ' پۆینت سفر ' + convertBadiniInt(parseInt(dec2.slice(1), 10));
+                } else {
+                  spoken += ' پۆینت ' + convertBadiniInt(parseInt(dec2, 10));
+                }
+              }
+            }
+            return ' ' + spoken + ' ';
+          });
+        }
+
+        return t
+          .replace(/https?:\/\/\S+/g, ' ')
+          .replace(/[*#`_~>|•\-–—[\]{}]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function formatAudioTimer(sec) {
+        var s = Math.max(0, Math.ceil(sec || 0));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return m + ':' + (r < 10 ? '0' : '') + r;
+      }
+
+      var b4izAudioCtx = null;
+      var b4izAudioSource = null;
+      var b4izActiveBtn = null;
+      var b4izAudioTimerInterval = null;
+      var b4izRoutedMedia = false;
+
+      function unlockB4izAudio() {
+        if (navigator.audioSession) {
+          try { navigator.audioSession.type = 'playback'; } catch (e) {}
+        }
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          if (!b4izAudioCtx) b4izAudioCtx = new AudioCtx();
+          if (b4izAudioCtx.state === 'suspended') b4izAudioCtx.resume().catch(function () {});
+          try {
+            var sb = b4izAudioCtx.createBuffer(1, 1, 22050);
+            var ss = b4izAudioCtx.createBufferSource();
+            ss.buffer = sb;
+            ss.connect(b4izAudioCtx.destination);
+            ss.start(0);
+          } catch (e) {}
+        }
+        if (!b4izRoutedMedia) {
+          b4izRoutedMedia = true;
+          try {
+            var silentWav = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA');
+            silentWav.setAttribute('playsinline', '');
+            var pr = silentWav.play();
+            if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+          } catch (e) {}
+        }
+      }
+
+      function stopB4izAudio() {
+        if (b4izAudioTimerInterval) {
+          clearInterval(b4izAudioTimerInterval);
+          b4izAudioTimerInterval = null;
+        }
+        if (b4izAudioSource) {
+          try {
+            b4izAudioSource.onended = null;
+            b4izAudioSource.stop();
+            b4izAudioSource.disconnect();
+          } catch (e) {}
+          b4izAudioSource = null;
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        if (b4izActiveBtn) {
+          var btnLang = b4izActiveBtn.dataset.lang || currentLang;
+          var t = TRANSLATIONS[btnLang] || TRANSLATIONS[currentLang];
+          b4izActiveBtn.innerHTML = esc(t.listenBtn);
+          b4izActiveBtn.dataset.playing = '0';
+          b4izActiveBtn = null;
+        }
+      }
+
+      function decodeGeminiPcmToBuffer(base64Data, mimeType) {
+        unlockB4izAudio();
+        if (!b4izAudioCtx) return Promise.reject(new Error('No AudioContext'));
+        var bin = atob(base64Data);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        var isContainer = bytes.length >= 4 && (
+          (bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46) ||
+          (bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33) ||
+          (bytes[0] === 0xFF && (bytes[1] === 0xFB || bytes[1] === 0xF3 || bytes[1] === 0xF2))
+        );
+        if (isContainer) {
+          return b4izAudioCtx.decodeAudioData(bytes.buffer.slice(0));
+        }
+        var rateMatch = String(mimeType || '').match(/rate=(\d+)/i);
+        var sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+        var validLen = bytes.byteLength - (bytes.byteLength % 2);
+        var sampleCount = validLen / 2;
+        var view = new DataView(bytes.buffer, bytes.byteOffset, validLen);
+        var floatData = new Float32Array(sampleCount);
+        for (var j = 0; j < sampleCount; j++) {
+          floatData[j] = view.getInt16(j * 2, true) / 32768.0;
+        }
+        var audioBuf = b4izAudioCtx.createBuffer(1, sampleCount, sampleRate);
+        audioBuf.copyToChannel(floatData, 0);
+        return Promise.resolve(audioBuf);
+      }
+
+      function playB4izMessageAudio(btn, rawText, langCode) {
+        unlockB4izAudio();
+        var t = TRANSLATIONS[langCode] || TRANSLATIONS[currentLang];
+        if (btn.dataset.playing === '1') {
+          stopB4izAudio();
+          return;
+        }
+        stopB4izAudio();
+        btn.dataset.playing = '1';
+        btn.dataset.lang = langCode;
+        btn.innerHTML = '<span>' + esc(t.loadingAudioBtn) + '</span>';
+        b4izActiveBtn = btn;
+
+        var playBuffer = function (buf) {
+          if (btn.dataset.playing !== '1' || !b4izAudioCtx) return;
+          if (b4izAudioCtx.state === 'suspended') b4izAudioCtx.resume().catch(function () {});
+          var src = b4izAudioCtx.createBufferSource();
+          src.buffer = buf;
+          var gain = b4izAudioCtx.createGain();
+          gain.gain.value = 1.25;
+          src.connect(gain);
+          gain.connect(b4izAudioCtx.destination);
+          b4izAudioSource = src;
+
+          var totalDur = buf.duration || 1;
+          var startedAt = b4izAudioCtx.currentTime;
+          var renderTimerPill = function () {
+            if (b4izActiveBtn !== btn) return;
+            var rem = Math.max(0, totalDur - (b4izAudioCtx.currentTime - startedAt));
+            btn.innerHTML =
+              '<span class="b4iz-eq"><span></span><span></span><span></span><span></span></span> ' +
+              '<span>' + esc(t.stopAudioBtn) + '</span> ' +
+              '<span class="font-num text-[11px] px-1.5 py-0.5 rounded bg-black/40 text-[#f6e27a]" dir="ltr">' + formatAudioTimer(rem) + '</span>';
+          };
+
+          renderTimerPill();
+          b4izAudioTimerInterval = setInterval(renderTimerPill, 250);
+
+          src.onended = function () {
+            if (b4izActiveBtn === btn) stopB4izAudio();
+          };
+          src.start(0);
+        };
+
+        var playFallbackSpeech = function () {
+          if (btn.dataset.playing !== '1' || !('speechSynthesis' in window)) {
+            if (b4izActiveBtn === btn) {
+              btn.innerHTML = esc(t.audioErr);
+              btn.dataset.playing = '0';
+              b4izActiveBtn = null;
+            }
+            return;
+          }
+          var spoken = prepareSpeechText(rawText, t.apiLang);
+          var utter = new SpeechSynthesisUtterance(spoken);
+          var voices = window.speechSynthesis.getVoices() || [];
+          var langPrefix = (t.speechLang || 'en-US').split('-')[0].toLowerCase();
+          var v = voices.find(function (x) {
+            return x.lang && x.lang.toLowerCase().indexOf(langPrefix) === 0 && /female|samantha|victoria|karen|amelie|anna|helena/i.test(x.name);
+          }) || voices.find(function (x) {
+            return x.lang && x.lang.toLowerCase().indexOf(langPrefix) === 0;
+          }) || voices[0];
+          if (v) utter.voice = v;
+          utter.lang = (v && v.lang) || t.speechLang || 'en-US';
+          utter.rate = 0.98;
+          utter.pitch = 1.08;
+          btn.innerHTML = '<span class="b4iz-eq"><span></span><span></span><span></span><span></span></span> <span>' + esc(t.stopAudioBtn) + '</span>';
+          utter.onend = function () { if (b4izActiveBtn === btn) stopB4izAudio(); };
+          utter.onerror = function () { if (b4izActiveBtn === btn) stopB4izAudio(); };
+          window.speechSynthesis.speak(utter);
+        };
+
+        if (btn._cachedBuffer) {
+          playBuffer(btn._cachedBuffer);
+          return;
+        }
+
+        var spokenPayload = prepareSpeechText(rawText, t.apiLang);
+        origFetch.call(window, API_BASE + '/api/ai-tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: spokenPayload, lang: t.apiLang, voice: 'Leda' })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (d && d.ok && d.audioBase64) {
+              return decodeGeminiPcmToBuffer(d.audioBase64, d.mimeType).then(function (buf) {
+                btn._cachedBuffer = buf;
+                playBuffer(buf);
+              });
+            }
+            playFallbackSpeech();
+          })
+          .catch(function () {
+            playFallbackSpeech();
+          });
+      }
+
       var b4izWrap = document.getElementById('b4iz-ai-wrap');
       var b4izTrigger = document.getElementById('b4iz-ai-trigger');
       var b4izPill = document.getElementById('b4iz-toggle-pill');
       var b4izChatBox = document.getElementById('b4iz-chat-box');
       var b4izInput = document.getElementById('b4iz-input');
       var b4izSendBtn = document.getElementById('b4iz-send-btn');
+      var b4izCamBtn = document.getElementById('b4iz-cam-btn');
+      var b4izImgInput = document.getElementById('b4iz-img-input');
+      var b4izImgPreview = document.getElementById('b4iz-img-preview');
+      var b4izImgThumb = document.getElementById('b4iz-img-thumb');
+      var b4izImgClear = document.getElementById('b4iz-img-clear');
+      var b4izAttachedImg = null;
       var b4izHistory = [];
+
+      function clearB4izImage() {
+        b4izAttachedImg = null;
+        if (b4izImgPreview) b4izImgPreview.classList.add('hidden');
+        if (b4izImgThumb) b4izImgThumb.src = '';
+      }
+
+      if (b4izCamBtn && b4izImgInput) {
+        b4izCamBtn.addEventListener('click', function () {
+          unlockB4izAudio();
+          b4izImgInput.click();
+        });
+      }
+
+      if (b4izImgClear) {
+        b4izImgClear.addEventListener('click', function () {
+          var defP = TRANSLATIONS[currentLang].b4izImgDefaultPrompt;
+          if (b4izInput && b4izInput.value.trim() === defP) {
+            b4izInput.value = '';
+          }
+          clearB4izImage();
+        });
+      }
+
+      if (b4izImgInput) {
+        b4izImgInput.addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              var maxD = 1024;
+              var w = img.width;
+              var h = img.height;
+              if (w > maxD || h > maxD) {
+                if (w >= h) { h = Math.round((h * maxD) / w); w = maxD; }
+                else { w = Math.round((w * maxD) / h); h = maxD; }
+              }
+              var c = document.createElement('canvas');
+              c.width = w;
+              c.height = h;
+              c.getContext('2d').drawImage(img, 0, 0, w, h);
+              var dataUrl = c.toDataURL('image/jpeg', 0.82);
+              b4izAttachedImg = {
+                base64: dataUrl.split(',')[1],
+                mimeType: 'image/jpeg',
+                dataUrl: dataUrl
+              };
+              if (b4izImgThumb) b4izImgThumb.src = dataUrl;
+              if (b4izImgPreview) b4izImgPreview.classList.remove('hidden');
+              if (b4izInput && !b4izInput.value.trim()) {
+                b4izInput.value = TRANSLATIONS[currentLang].b4izImgDefaultPrompt;
+              }
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+          e.target.value = '';
+        });
+      }
 
       if (b4izTrigger && b4izWrap) {
         b4izTrigger.addEventListener('click', function () {
+          unlockB4izAudio();
           var open = b4izWrap.classList.toggle('is-open');
           var t = TRANSLATIONS[currentLang];
           if (b4izPill) b4izPill.textContent = open ? t.b4izClose : t.b4izOpen;
         });
       }
 
-      function addB4izMsg(role, text) {
+      function addB4izMsg(role, text, imgUrl) {
         var d = document.createElement('div');
         d.className = 'b4iz-msg ' + (role === 'user' ? 'b4iz-user' : 'b4iz-bot');
-        d.textContent = text;
+        if (role === 'user' && imgUrl) {
+          var im = document.createElement('img');
+          im.src = imgUrl;
+          im.alt = 'Chart';
+          im.className = 'rounded-lg max-h-44 w-auto mb-1.5 border border-[#d4af37]/50';
+          d.appendChild(im);
+          var sp = document.createElement('div');
+          sp.textContent = text;
+          d.appendChild(sp);
+        } else {
+          d.textContent = text;
+        }
         b4izChatBox.appendChild(d);
         b4izChatBox.scrollTop = b4izChatBox.scrollHeight;
         return d;
       }
 
-      async function askB4iz(customQ) {
-        var q = (customQ || (b4izInput ? b4izInput.value : '') || '').trim();
-        if (!q) return;
-        if (!customQ && b4izInput) b4izInput.value = '';
+      function attachAudioBtnToMsg(msgEl, replyText, langCode) {
+        var t = TRANSLATIONS[langCode] || TRANSLATIONS[currentLang];
+        var bar = document.createElement('div');
+        bar.className = 'mt-2 pt-2 border-t border-white/10 flex items-center justify-end';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#d4af37]/15 hover:bg-[#d4af37]/25 border border-[#d4af37]/50 text-[#f6e27a] text-xs font-extrabold cursor-pointer transition';
+        btn.textContent = t.listenBtn;
+        btn.addEventListener('click', function () {
+          playB4izMessageAudio(btn, replyText, langCode);
+        });
+        bar.appendChild(btn);
+        msgEl.appendChild(bar);
+      }
 
+      function formatConciseReply(text) {
+        var lines = String(text || '')
+          .replace(/\*\*/g, '')
+          .replace(/^#+\s*/gm, '')
+          .split(/\r?\n/)
+          .map(function (l) { return l.trim(); })
+          .filter(Boolean);
+        if (lines.length > 5) {
+          return lines.slice(0, 5).join('\n');
+        }
+        return lines.join('\n');
+      }
+
+      async function askB4iz(customQ) {
+        unlockB4izAudio();
         var t = TRANSLATIONS[currentLang];
-        addB4izMsg('user', q);
+        var rawTyped = (customQ || (b4izInput ? b4izInput.value : '') || '').trim();
+        var imgObj = b4izAttachedImg;
+        if (!rawTyped && !imgObj) return;
+
+        var q = rawTyped || t.b4izImgDefaultPrompt;
+        if (!customQ && b4izInput) b4izInput.value = '';
+        clearB4izImage();
+
+        var activeLangCode = currentLang;
+        addB4izMsg('user', q, imgObj ? imgObj.dataUrl : null);
         var waitEl = addB4izMsg('model', t.b4izThinking);
         if (b4izSendBtn) b4izSendBtn.disabled = true;
 
+        var strictPrompt = q + '\n\n[CRITICAL: Reply in 2 to 5 short, sharp lines ONLY.]';
+
         try {
+          var reqPayload = {
+            prompt: strictPrompt,
+            history: b4izHistory,
+            lang: t.apiLang
+          };
+          if (imgObj) {
+            reqPayload.imageBase64 = imgObj.base64;
+            reqPayload.imageMimeType = imgObj.mimeType;
+            reqPayload.image = {
+              base64: imgObj.base64,
+              mimeType: imgObj.mimeType
+            };
+          }
+
           var res = await origFetch.call(window, API_BASE + '/api/ai-market', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              prompt: q,
-              history: b4izHistory,
-              lang: t.apiLang
-            })
+            body: JSON.stringify(reqPayload)
           });
           var data = await res.json();
           if (b4izSendBtn) b4izSendBtn.disabled = false;
@@ -2454,9 +2949,11 @@
             return;
           }
 
-          waitEl.textContent = data.reply;
+          var shortReply = formatConciseReply(data.reply);
+          waitEl.textContent = shortReply;
+          attachAudioBtnToMsg(waitEl, shortReply, activeLangCode);
           b4izHistory.push({ role: 'user', text: q });
-          b4izHistory.push({ role: 'model', text: data.reply });
+          b4izHistory.push({ role: 'model', text: shortReply });
         } catch (e) {
           if (b4izSendBtn) b4izSendBtn.disabled = false;
           waitEl.textContent = t.b4izNetErr;
@@ -3453,8 +3950,14 @@
       function applyLanguage(langCode, options) {
         if (!TRANSLATIONS[langCode]) langCode = 'ku_badini';
         options = options || { notify: false, reloadChart: true };
+        var langChanged = currentLang !== langCode;
         currentLang = langCode;
         var t = TRANSLATIONS[langCode];
+
+        if (langChanged) {
+          b4izHistory = [];
+          stopB4izAudio();
+        }
 
         try { localStorage.setItem(LANG_STORAGE_KEY, langCode); } catch (e) {}
 
@@ -3493,7 +3996,9 @@
         var b4izWel = document.getElementById('b4iz-welcome-msg');
         if (b4izWel) b4izWel.innerHTML = t.b4izWelcome;
         if (b4izInput) b4izInput.setAttribute('placeholder', t.b4izPlaceholder);
+        if (b4izCamBtn) b4izCamBtn.setAttribute('title', t.b4izCamTitle);
         setTxt('b4iz-send-btn', t.b4izSend);
+        setTxt('txt-b4iz-img-ready', t.b4izImgReady);
 
         setTxt('txt-gold-title', t.goldTitle);
         setTxt('txt-live-badge', t.liveBadge);
@@ -3548,6 +4053,7 @@
 
         setTxt('txt-lib-title', t.libTitle);
         setTxt('txt-lib-sub', t.libSub);
+        setTxt('txt-book-0', t.book0);
         setTxt('txt-book-1', t.book1);
         setTxt('txt-book-2', t.book2);
         setTxt('txt-book-3', t.book3);
