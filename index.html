@@ -2717,7 +2717,7 @@
         };
 
         var playFallbackSpeech = function () {
-          if (btn.dataset.playing !== '1' || !('speechSynthesis' in window)) {
+          if (btn.dataset.playing !== '1' || t.apiLang === 'ku' || t.apiLang === 'ckb' || !('speechSynthesis' in window)) {
             if (b4izActiveBtn === btn) {
               btn.innerHTML = esc(t.audioErr);
               btn.dataset.playing = '0';
@@ -2753,7 +2753,7 @@
         origFetch.call(window, API_BASE + '/api/ai-tts', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: spokenPayload, lang: t.apiLang, voice: 'Leda' })
+          body: JSON.stringify({ text: spokenPayload, lang: t.apiLang })
         })
           .then(function (r) { return r.json(); })
           .then(function (d) {
@@ -2896,8 +2896,8 @@
           .split(/\r?\n/)
           .map(function (l) { return l.trim(); })
           .filter(Boolean);
-        if (lines.length > 5) {
-          return lines.slice(0, 5).join('\n');
+        if (lines.length > 4) {
+          return lines.slice(0, 4).join('\n');
         }
         return lines.join('\n');
       }
@@ -2918,11 +2918,9 @@
         var waitEl = addB4izMsg('model', t.b4izThinking);
         if (b4izSendBtn) b4izSendBtn.disabled = true;
 
-        var strictPrompt = q + '\n\n[CRITICAL: Reply in 2 to 5 short, sharp lines ONLY.]';
-
         try {
           var reqPayload = {
-            prompt: strictPrompt,
+            prompt: q,
             history: b4izHistory,
             lang: t.apiLang
           };
@@ -3788,27 +3786,44 @@
         var m = String(rawMonth || 'هەیڤا ١٢').trim();
         var t = TRANSLATIONS[currentLang];
         if (currentLang === 'ku_badini') return m;
-        return t.monthWord + ' ' + extractWestMonthNum(m);
+        var yMatch = m.match(/\b(202[5-9]|203[0-5])\b/);
+        return t.monthWord + ' ' + extractWestMonthNum(m) + (yMatch ? ' / ' + yMatch[1] : '');
+      }
+
+      function filterActiveNewsClient(items) {
+        if (!Array.isArray(items)) return [];
+        var nowBgd = getUtc3Date();
+        var todayInt = nowBgd.getUTCFullYear() * 10000 + (nowBgd.getUTCMonth() + 1) * 100 + nowBgd.getUTCDate();
+        return items.filter(function (ev) {
+          var match = String((ev && ev.date) || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+          if (!match) return true;
+          var dInt = parseInt(match[3], 10) * 10000 + parseInt(match[2], 10) * 100 + parseInt(match[1], 10);
+          return dInt >= todayInt;
+        });
       }
 
       function renderGoldNews() {
         var t = TRANSLATIONS[currentLang];
+        var activeList = filterActiveNewsClient(liveNewsItems);
         var monthPill = document.getElementById('news-month-pill');
         if (monthPill) monthPill.textContent = translateNewsMonthLabel(liveNewsMonthRaw);
 
         var yearBadge = document.getElementById('news-year-badge');
         if (yearBadge) {
           var mNum = extractWestMonthNum(liveNewsMonthRaw).padStart(2, '0');
-          var yStr = '2026';
-          if (liveNewsItems && liveNewsItems.length && liveNewsItems[0].date) {
-            var yMatch = String(liveNewsItems[0].date).match(/\b(202[5-9]|203[0-5])\b/);
+          var yStr = String(getUtc3Date().getUTCFullYear());
+          var mYearMatch = String(liveNewsMonthRaw || '').match(/\b(202[5-9]|203[0-5])\b/);
+          if (mYearMatch) {
+            yStr = mYearMatch[1];
+          } else if (activeList.length && activeList[0].date) {
+            var yMatch = String(activeList[0].date).match(/\b(202[5-9]|203[0-5])\b/);
             if (yMatch) yStr = yMatch[1];
           }
           yearBadge.textContent = mNum + ' / ' + yStr;
         }
 
         if (!newsBox) return;
-        if (!liveNewsItems || !liveNewsItems.length) {
+        if (!activeList.length) {
           newsBox.innerHTML =
             '<div class="rounded-xl bg-obsidian border border-borderline px-4 py-6 text-center text-xs font-medium text-slate-400">' +
               esc(t.newsEmpty) +
@@ -3818,8 +3833,8 @@
         }
 
         var html = '';
-        for (var i = 0; i < liveNewsItems.length; i++) {
-          var ev = liveNewsItems[i];
+        for (var i = 0; i < activeList.length; i++) {
+          var ev = activeList[i];
           var hiddenCls = i >= 6 ? ' bfx-hidden-news' : '';
           var titleTxt = translateNewsTitle(ev.title);
           var dateTxt = translateNewsDate(ev.date);
@@ -3835,7 +3850,7 @@
         newsBox.innerHTML = html;
 
         if (newsMoreBtn) {
-          if (liveNewsItems.length <= 6) {
+          if (activeList.length <= 6) {
             newsMoreBtn.classList.add('hidden');
           } else {
             newsMoreBtn.classList.remove('hidden');
@@ -4135,8 +4150,10 @@
       }
 
       function loadSiteConfig() {
-        var q = viewToken ? ('?view=' + encodeURIComponent(viewToken)) : '';
-        origFetch.call(window, API_BASE + '/api/config' + q)
+        var qs = [];
+        if (viewToken) qs.push('view=' + encodeURIComponent(viewToken));
+        qs.push('_t=' + Date.now());
+        origFetch.call(window, API_BASE + '/api/config?' + qs.join('&'), { cache: 'no-store' })
           .then(function (r) { return r.json(); })
           .then(function (cfg) {
             if (!cfg || !cfg.ok) return;
